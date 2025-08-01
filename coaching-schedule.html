@@ -1,0 +1,501 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Coaching Schedule Selection
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+  --text: #28002d;
+  --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+  --primary: #28002d;
+  --font-body: Fraunces;
+  --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+  --background: #fdfdf0;
+  --font-header: Inter;
+  --border-radius: 8px;
+}
+
+.rounded-default {
+  border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px)
+}
+
+.rounded-sm {
+  border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-header);
+}
+
+a {
+  color: var(--secondary);
+}
+
+a:hover {
+  color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn:focus-visible {
+  outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+  border-radius: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border-radius: 8px;
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+  color: var(--text);
+  background-color: transparent;
+  border-radius: 8px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: calc(var(--border-radius) * 2);
+  background-color: #ffffff;
+}
+
+.form-control {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.navbar {
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--secondary);
+}
+
+.alert-success {
+  color: hsl(from var(--primary) h s 20%);
+  border-color: hsl(from var(--primary) h s 85%);
+  background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+  color: hsl(from var(--primary) calc(h - 88) s 25%);
+  border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+  background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+  color: hsl(from var(--secondary) h s 20%);
+  border-color: hsl(from var(--secondary) h s 85%);
+  background-color: hsl(from var(--secondary) h s 92%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   .step-container {
+  display: none;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.step-container.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.selection-card {
+  transition: all 0.2s ease;
+  border: 2px solid hsl(from var(--text) h s l / 0.1);
+}
+
+.selection-card:hover {
+  border-color: var(--primary);
+  background-color: hsl(from var(--primary) h s 98%);
+}
+
+.selection-card.selected {
+  background-color: hsl(from var(--primary) h s 97%);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px hsl(from var(--primary) h s l / 0.2);
+}
+
+.day-selector {
+  transition: all 0.2s ease;
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+}
+
+.day-selector.selected {
+  background-color: #fe4700;
+  color: #fff;
+  border-color: #fe4700;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+  </style>
+ </head>
+ <body class="bg-background min-h-screen">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <a class="flex items-center" href="landing-page.html">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+    <div>
+    </div>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+   <div class="max-w-3xl mx-auto">
+    <div class="card p-6 md:p-8">
+     <!-- Step 1: Time Preference Selection -->
+     <div class="step-container active" id="step1">
+      <h1 class="text-2xl md:text-3xl font-bold font-header mb-2 text-center">
+       Select Your Preferred Time
+      </h1>
+      <p class="text-center text-gray-600 mb-8">
+       Choose the time window you'd like to be available for coaching.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+       <button class="selection-card p-6 rounded-lg text-center" data-time="5-7PM ET">
+        <i class="h-10 w-10 text-primary mx-auto mb-3" data-lucide="sunset">
+        </i>
+        <h3 class="text-xl font-bold font-header">
+         Early Evening
+        </h3>
+        <p class="text-gray-600">
+         5 PM - 7 PM ET
+        </p>
+       </button>
+       <button class="selection-card p-6 rounded-lg text-center" data-time="7-9PM ET">
+        <i class="h-10 w-10 text-primary mx-auto mb-3" data-lucide="moon">
+        </i>
+        <h3 class="text-xl font-bold font-header">
+         Late Evening
+        </h3>
+        <p class="text-gray-600">
+         7 PM - 9 PM ET
+        </p>
+       </button>
+      </div>
+      <div class="text-center">
+       <button class="btn-primary py-3 px-8" disabled="" id="to-step2-btn">
+        Continue
+       </button>
+      </div>
+     </div>
+     <!-- Step 2: Day Selection -->
+     <div class="step-container" id="step2">
+      <button class="btn-ghost mb-4 flex items-center" id="back-to-step1-btn">
+       <i class="h-4 w-4 mr-2" data-lucide="arrow-left">
+       </i>
+       Back
+      </button>
+      <h1 class="text-2xl md:text-3xl font-bold font-header mb-2 text-center">
+       Select Your Preferred Days
+      </h1>
+      <p class="text-center text-gray-600 mb-8">
+       You've selected
+       <span class="font-bold text-primary" id="selected-time-display">
+       </span>
+       . Now, choose the days you're available.
+      </p>
+      <div class="grid grid-cols-3 md:grid-cols-7 gap-3 mb-8">
+       <button class="day-selector p-3 rounded-lg font-medium text-center" data-day="Mon">
+        Mon
+       </button>
+       <button class="day-selector p-3 rounded-lg font-medium text-center" data-day="Tue">
+        Tue
+       </button>
+       <button class="day-selector p-3 rounded-lg font-medium text-center" data-day="Wed">
+        Wed
+       </button>
+       <button class="day-selector p-3 rounded-lg font-medium text-center" data-day="Thu">
+        Thu
+       </button>
+       <button class="day-selector p-3 rounded-lg font-medium text-center" data-day="Fri">
+        Fri
+       </button>
+       <button class="day-selector p-3 rounded-lg font-medium text-center" data-day="Sat">
+        Sat
+       </button>
+       <button class="day-selector p-3 rounded-lg font-medium text-center" data-day="Sun">
+        Sun
+       </button>
+      </div>
+      <div class="text-center">
+       <button class="btn-primary py-3 px-8" disabled="" id="to-step3-btn">
+        Continue
+       </button>
+      </div>
+     </div>
+     <!-- Step 3: Coach Preferences -->
+     <div class="step-container" id="step3">
+      <button class="btn-ghost mb-4 flex items-center" id="back-to-step2-btn">
+       <i class="h-4 w-4 mr-2" data-lucide="arrow-left">
+       </i>
+       Back
+      </button>
+      <h1 class="text-2xl md:text-3xl font-bold font-header mb-2 text-center">
+       Coach Preferences (Optional)
+      </h1>
+      <p class="text-center text-gray-600 mb-8">
+       Help us find the best coach for you. You can share challenges, topics you'd like to discuss, or preferred personality traits.
+      </p>
+      <textarea class="form-control w-full p-3 h-32" id="coach-preferences" placeholder="e.g., I'm looking for a coach who can help with anxiety and is a good listener...">      </textarea>
+      <div class="flex flex-col md:flex-row gap-4 justify-center mt-8">
+       <button class="btn-ghost py-3 px-8 order-2 md:order-1" id="to-step4-btn-skip">
+        Skip for now
+       </button>
+       <button class="btn-primary py-3 px-8 order-1 md:order-2" id="to-step4-btn">
+        Continue
+       </button>
+      </div>
+     </div>
+     <!-- Step 4: Confirmation -->
+     <div class="step-container" id="step4">
+      <div class="text-center">
+       <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i class="h-8 w-8 text-green-600" data-lucide="calendar-check">
+        </i>
+       </div>
+       <h1 class="text-2xl md:text-3xl font-bold font-header mb-4">
+        Your Schedule is Set!
+       </h1>
+       <div class="bg-gray-50 p-6 rounded-lg mb-8 max-w-md mx-auto text-left">
+        <h3 class="font-bold mb-3 text-center">
+         Your Weekly Coaching Availability:
+        </h3>
+        <div class="text-gray-600" id="confirmed-schedule">
+         <!-- Confirmed slots will be displayed here -->
+        </div>
+       </div>
+       <div class="bg-blue-50 p-4 rounded-lg mb-8 text-sm">
+        <div class="flex items-center justify-center mb-2">
+         <i class="h-4 w-4 text-blue-600 mr-2" data-lucide="message-circle">
+         </i>
+         <span class="font-medium text-blue-800">
+          What's Next?
+         </span>
+        </div>
+        <p class="text-blue-700">
+         Your coach will send you a welcome message within your next scheduled session. You can adjust your schedule anytime from your dashboard.
+        </p>
+       </div>
+       <div class="space-y-4">
+        <button class="btn-secondary w-full max-w-sm mx-auto flex items-center justify-center py-3">
+         <i class="h-5 w-5 mr-2" data-lucide="calendar-plus">
+         </i>
+         Add to Google Calendar
+        </button>
+        <a class="btn-primary w-full max-w-sm mx-auto block py-3" href="member-dashboard.html">
+         Go to Dashboard
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Scripts -->
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+
+  let selectedTime = null;
+  let selectedDays = [];
+
+  const steps = {
+    step1: document.getElementById('step1'),
+    step2: document.getElementById('step2'),
+    step3: document.getElementById('step3'),
+    step4: document.getElementById('step4')
+  };
+
+  const timeSelectors = document.querySelectorAll('#step1 .selection-card');
+  const daySelectors = document.querySelectorAll('#step2 .day-selector');
+  const toStep2Btn = document.getElementById('to-step2-btn');
+  const toStep3Btn = document.getElementById('to-step3-btn');
+  const toStep4Btn = document.getElementById('to-step4-btn');
+  const toStep4BtnSkip = document.getElementById('to-step4-btn-skip');
+  const backToStep1Btn = document.getElementById('back-to-step1-btn');
+  const backToStep2Btn = document.getElementById('back-to-step2-btn');
+
+  function showStep(stepId) {
+    Object.values(steps).forEach(step => step.classList.remove('active'));
+    steps[stepId].classList.add('active');
+  }
+
+  // Step 1 Logic
+  timeSelectors.forEach(button => {
+    button.addEventListener('click', () => {
+      timeSelectors.forEach(btn => btn.classList.remove('selected'));
+      button.classList.add('selected');
+      selectedTime = button.dataset.time;
+      toStep2Btn.disabled = false;
+    });
+  });
+
+  toStep2Btn.addEventListener('click', () => {
+    document.getElementById('selected-time-display').textContent = selectedTime;
+    showStep('step2');
+  });
+
+  // Step 2 Logic
+  backToStep1Btn.addEventListener('click', () => showStep('step1'));
+
+  daySelectors.forEach(button => {
+    button.addEventListener('click', () => {
+      button.classList.toggle('selected');
+      const day = button.dataset.day;
+      if (selectedDays.includes(day)) {
+        selectedDays = selectedDays.filter(d => d !== day);
+      } else {
+        selectedDays.push(day);
+      }
+      toStep3Btn.disabled = selectedDays.length === 0;
+    });
+  });
+
+  toStep3Btn.addEventListener('click', () => showStep('step3'));
+
+  // Step 3 Logic
+  backToStep2Btn.addEventListener('click', () => showStep('step2'));
+
+  function proceedToConfirmation() {
+    const scheduleHtml = `
+            <div class="flex items-start mb-2">
+                <i data-lucide="clock" class="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0"></i>
+                <div>
+                    <div class="font-medium">Time Slot</div>
+                    <div class="text-gray-600">${selectedTime}</div>
+                </div>
+            </div>
+            <div class="flex items-start">
+                <i data-lucide="calendar-days" class="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0"></i>
+                <div>
+                    <div class="font-medium">Days</div>
+                    <div class="text-gray-600">${selectedDays.join(', ')}</div>
+                </div>
+            </div>
+        `;
+    document.getElementById('confirmed-schedule').innerHTML = scheduleHtml;
+    lucide.createIcons();
+    showStep('step4');
+  }
+
+  toStep4Btn.addEventListener('click', proceedToConfirmation);
+  toStep4BtnSkip.addEventListener('click', proceedToConfirmation);
+
+});
+  </script>
+ 
+
+</body></html>
+                

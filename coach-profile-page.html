@@ -1,0 +1,918 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Coach Profile
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+    --text: #28002d;
+    --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+    --primary: #28002d;
+    --font-body: Fraunces;
+    --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+    --background: #fdfdf0;
+    --font-header: Inter;
+    --border-radius: 8px;
+}
+
+
+.rounded-default {
+    border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+    border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+    border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+    border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+    color: var(--text);
+    font-family: var(--font-body);
+    background-color: var(--background);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+    font-family: var(--font-header);
+}
+
+a {
+    color: var(--secondary);
+}
+
+a:hover {
+    color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+    font-weight: 600;
+    border-radius: var(--border-radius);
+}
+
+.btn:focus-visible {
+    outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+    color: #ffffff;
+    background-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+    color: #ffffff;
+    border-radius: 9999px;
+    background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+    color: var(--text);
+    background-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+    border: 1px solid hsl(from var(--text) h s l / 0.1);
+    border-radius: calc(var(--border-radius) * 2);
+    background-color: #ffffff;
+}
+
+.form-control {
+    border: 1px solid hsl(from var(--text) h s l / 0.1);
+    border-radius: var(--border-radius);
+    background-color: #ffffff;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+    border-color: var(--secondary);
+}
+
+.navbar {
+    background-color: #ffffff;
+}
+
+.nav-link {
+    color: var(--text);
+}
+
+.nav-link:hover {
+    color: var(--secondary);
+}
+
+.alert-success {
+    color: hsl(from var(--primary) h s 20%);
+    border-color: hsl(from var(--primary) h s 85%);
+    background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+    color: hsl(from var(--primary) calc(h - 88) s 25%);
+    border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+    background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+    color: hsl(from var(--secondary) h s 20%);
+    border-color: hsl(from var(--secondary) h s 85%);
+    background-color: hsl(from var(--secondary) h s 92%);
+}
+
+.metric-card {
+    background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+    border: 1px solid hsl(from var(--text) h s l / 0.08);
+    transition: all 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px hsl(from var(--text) h s l / 0.1);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-active {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-needs-followup {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-inactive {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.trend-up {
+    color: #059669;
+}
+
+.trend-down {
+    color: #dc2626;
+}
+
+.communication-tools {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   .skeleton {
+    background: linear-gradient(
+        90deg,
+        hsl(from var(--text) h s 95%) 25%,
+        hsl(from var(--text) h s 90%) 37%,
+        hsl(from var(--text) h s 95%) 63%
+    );
+    background-size: 400% 100%;
+    animation: skeleton-loading 1.4s ease infinite;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0 50%;
+    }
+}
+  </style>
+ </head>
+ <body class="bg-background min-h-screen">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a class="flex items-center" href="/">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+    <!-- User Menu -->
+    <div class="relative">
+     <button class="flex items-center space-x-2 focus:outline-none" id="user-menu-button">
+      <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+       <i class="h-5 w-5 text-primary" data-lucide="user">
+       </i>
+      </div>
+      <span class="hidden md:inline-block font-medium">
+       Admin
+      </span>
+      <i class="h-4 w-4 text-gray-500" data-lucide="chevron-down">
+      </i>
+     </button>
+     <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden z-50" id="user-menu">
+      <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="/">
+       <i class="h-4 w-4 inline mr-2" data-lucide="log-out">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-6">
+   <!-- Page Header -->
+   <div class="mb-6">
+    <div class="flex items-center space-x-4 text-sm mb-4">
+     <a class="flex items-center text-gray-600 hover:text-primary" href="admin-dashboard.html">
+      <i class="h-4 w-4 mr-1" data-lucide="layout-dashboard">
+      </i>
+      Dashboard
+     </a>
+     <i class="h-4 w-4 text-gray-400" data-lucide="chevron-right">
+     </i>
+     <a class="flex items-center text-gray-600 hover:text-primary" href="admin-calendar.html">
+      <i class="h-4 w-4 mr-1" data-lucide="calendar">
+      </i>
+      Calendar
+     </a>
+     <i class="h-4 w-4 text-gray-400" data-lucide="chevron-right">
+     </i>
+     <span class="text-primary font-medium">Coach Profile</span>
+    </div>
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+     <h1 class="text-3xl font-bold font-header">
+      Coach Profile
+     </h1>
+    </div>
+   </div>
+
+   <!-- Loading State -->
+   <div class="hidden" id="loading-state">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+     <div class="lg:col-span-1 space-y-6">
+      <div class="card p-6 skeleton h-64"></div>
+      <div class="card p-6 skeleton h-48"></div>
+     </div>
+     <div class="lg:col-span-2 space-y-6">
+      <div class="card p-6 skeleton h-72"></div>
+      <div class="card p-6 skeleton h-96"></div>
+     </div>
+    </div>
+   </div>
+
+   <!-- Profile Content -->
+   <div class="space-y-6" id="profile-content">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+     <!-- Left Column - Profile Overview -->
+     <div class="lg:col-span-1 space-y-6">
+      <!-- Coach Profile Card -->
+      <div class="card p-6">
+       <div class="text-center mb-6">
+        <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+         <span class="text-primary font-bold text-3xl">MC</span>
+        </div>
+        <h2 class="text-xl font-bold font-header mb-1">Michael Chen</h2>
+        <p class="text-sm text-gray-600 mb-1">michael.chen@mindright.com</p>
+        <p class="text-sm text-gray-600 mb-3">(555) 123-4567</p>
+        <div class="flex items-center justify-center">
+         <span class="status-badge status-active">
+          <i class="h-3 w-3 mr-1" data-lucide="check-circle"></i>
+          Active Coach
+         </span>
+        </div>
+       </div>
+       
+       <!-- Quick Stats -->
+       <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="metric-card p-3 rounded-lg">
+         <p class="text-xs text-gray-500">Avg. Rating</p>
+         <p class="text-lg font-bold text-primary">4.9/5.0</p>
+         <div class="flex items-center justify-center mt-1">
+          <i class="h-3 w-3 text-green-500 mr-1" data-lucide="trending-up"></i>
+          <span class="text-xs text-green-600">+0.2</span>
+         </div>
+        </div>
+        <div class="metric-card p-3 rounded-lg">
+         <p class="text-xs text-gray-500">Utilization</p>
+         <p class="text-lg font-bold text-primary">98%</p>
+         <div class="flex items-center justify-center mt-1">
+          <i class="h-3 w-3 text-green-500 mr-1" data-lucide="trending-up"></i>
+          <span class="text-xs text-green-600">+3%</span>
+         </div>
+        </div>
+        <div class="metric-card p-3 rounded-lg">
+         <p class="text-xs text-gray-500">Members</p>
+         <p class="text-lg font-bold text-primary">24</p>
+         <div class="flex items-center justify-center mt-1">
+          <i class="h-3 w-3 text-blue-500 mr-1" data-lucide="users"></i>
+          <span class="text-xs text-gray-600">Active</span>
+         </div>
+        </div>
+        <div class="metric-card p-3 rounded-lg">
+         <p class="text-xs text-gray-500">Completion</p>
+         <p class="text-lg font-bold text-primary">95%</p>
+         <div class="flex items-center justify-center mt-1">
+          <i class="h-3 w-3 text-green-500 mr-1" data-lucide="check"></i>
+          <span class="text-xs text-green-600">High</span>
+         </div>
+        </div>
+       </div>
+      </div>
+
+             <!-- Communication Tools -->
+       <div class="card p-6">
+        <h3 class="text-lg font-bold font-header mb-4 flex items-center">
+         <i class="h-5 w-5 mr-2" data-lucide="phone"></i>
+         Communication
+        </h3>
+        <div class="space-y-3">
+         <button class="w-full btn btn-primary py-2 px-4 flex items-center justify-center" onclick="showCommunicationModal()">
+          <i class="h-4 w-4 mr-2" data-lucide="message-circle"></i>
+          Send Message
+         </button>
+         <button class="w-full btn btn-ghost border border-gray-200 py-2 px-4 flex items-center justify-center" onclick="sendNudge()">
+          <i class="h-4 w-4 mr-2" data-lucide="bell"></i>
+          Send Nudge
+         </button>
+         <button class="w-full btn btn-ghost border border-gray-200 py-2 px-4 flex items-center justify-center" onclick="viewCoachPerformance()">
+          <i class="h-4 w-4 mr-2" data-lucide="bar-chart-3"></i>
+          View Reports
+         </button>
+        </div>
+       
+       <div class="mt-4 pt-4 border-t border-gray-200">
+        <p class="text-xs text-gray-500 mb-2">Last Communication</p>
+        <p class="text-sm font-medium">2 hours ago</p>
+        <p class="text-xs text-gray-600">Checked in with all members</p>
+       </div>
+      </div>
+     </div>
+
+     <!-- Right Columns - Main Content -->
+     <div class="lg:col-span-3 space-y-6">
+      <!-- Performance Metrics -->
+      <div class="card p-6">
+       <h3 class="text-lg font-bold font-header mb-6 flex items-center">
+        <i class="h-5 w-5 mr-2" data-lucide="bar-chart-3"></i>
+        Performance Analytics
+       </h3>
+       
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="metric-card p-4 rounded-lg">
+         <div class="flex items-center justify-between mb-2">
+          <h4 class="font-medium text-gray-700">Response Time</h4>
+          <i class="h-4 w-4 text-blue-500" data-lucide="clock"></i>
+         </div>
+         <p class="text-2xl font-bold text-primary">12 min</p>
+         <p class="text-xs text-gray-500 mt-1">Avg. response time</p>
+         <div class="flex items-center mt-2">
+          <i class="h-3 w-3 text-green-500 mr-1" data-lucide="trending-down"></i>
+          <span class="text-xs text-green-600">-3 min from last month</span>
+         </div>
+        </div>
+        
+        <div class="metric-card p-4 rounded-lg">
+         <div class="flex items-center justify-between mb-2">
+          <h4 class="font-medium text-gray-700">Member Satisfaction</h4>
+          <i class="h-4 w-4 text-green-500" data-lucide="heart"></i>
+         </div>
+         <p class="text-2xl font-bold text-primary">96%</p>
+         <p class="text-xs text-gray-500 mt-1">Average satisfaction</p>
+         <div class="flex items-center mt-2">
+          <i class="h-3 w-3 text-green-500 mr-1" data-lucide="trending-up"></i>
+          <span class="text-xs text-green-600">+2% from last month</span>
+         </div>
+        </div>
+        
+        <div class="metric-card p-4 rounded-lg">
+         <div class="flex items-center justify-between mb-2">
+          <h4 class="font-medium text-gray-700">Session Completion</h4>
+          <i class="h-4 w-4 text-purple-500" data-lucide="check-circle"></i>
+         </div>
+         <p class="text-2xl font-bold text-primary">95%</p>
+         <p class="text-xs text-gray-500 mt-1">Completion rate</p>
+         <div class="flex items-center mt-2">
+          <i class="h-3 w-3 text-green-500 mr-1" data-lucide="trending-up"></i>
+          <span class="text-xs text-green-600">+1% from last month</span>
+         </div>
+        </div>
+       </div>
+
+               <!-- Historical Rating Trend Chart -->
+        <div class="bg-gray-50 rounded-lg p-4">
+         <h4 class="font-medium mb-3">Rating Trend (Last 6 Months)</h4>
+         <div class="h-32 relative">
+          <svg class="w-full h-full" preserveAspectRatio="xMidYMid meet" viewBox="0 0 400 100">
+           <!-- Grid lines -->
+           <defs>
+            <pattern height="20" id="grid" patternUnits="userSpaceOnUse" width="66.67">
+             <path d="M 66.67 0 L 0 0 0 20" fill="none" stroke="#e5e7eb" stroke-width="0.5"></path>
+            </pattern>
+           </defs>
+           <rect fill="url(#grid)" height="100%" width="100%"></rect>
+           
+           <!-- Y-axis labels (ratings) -->
+           <text fill="#6b7280" font-size="8" x="5" y="15">5.0</text>
+           <text fill="#6b7280" font-size="8" x="5" y="35">4.5</text>
+           <text fill="#6b7280" font-size="8" x="5" y="55">4.0</text>
+           <text fill="#6b7280" font-size="8" x="5" y="75">3.5</text>
+           <text fill="#6b7280" font-size="8" x="5" y="95">3.0</text>
+           
+           <!-- Trend line -->
+           <polyline fill="none" points="50,75 100,65 150,60 200,45 250,35 300,25" stroke="#28002d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline>
+           
+           <!-- Data points -->
+           <circle cx="50" cy="75" fill="#28002d" r="3"></circle>
+           <circle cx="100" cy="65" fill="#28002d" r="3"></circle>
+           <circle cx="150" cy="60" fill="#28002d" r="3"></circle>
+           <circle cx="200" cy="45" fill="#28002d" r="3"></circle>
+           <circle cx="250" cy="35" fill="#28002d" r="3"></circle>
+           <circle cx="300" cy="25" fill="#28002d" r="3"></circle>
+           
+           <!-- Month labels -->
+           <text fill="#6b7280" font-size="10" text-anchor="middle" x="50" y="115">Jan</text>
+           <text fill="#6b7280" font-size="10" text-anchor="middle" x="100" y="115">Feb</text>
+           <text fill="#6b7280" font-size="10" text-anchor="middle" x="150" y="115">Mar</text>
+           <text fill="#6b7280" font-size="10" text-anchor="middle" x="200" y="115">Apr</text>
+           <text fill="#6b7280" font-size="10" text-anchor="middle" x="250" y="115">May</text>
+           <text fill="#6b7280" font-size="10" text-anchor="middle" x="300" y="115">Jun</text>
+           
+           <!-- Rating values on hover points -->
+           <text fill="#28002d" font-size="8" font-weight="bold" text-anchor="middle" x="50" y="70">3.5</text>
+           <text fill="#28002d" font-size="8" font-weight="bold" text-anchor="middle" x="100" y="60">3.8</text>
+           <text fill="#28002d" font-size="8" font-weight="bold" text-anchor="middle" x="150" y="55">4.0</text>
+           <text fill="#28002d" font-size="8" font-weight="bold" text-anchor="middle" x="200" y="40">4.3</text>
+           <text fill="#28002d" font-size="8" font-weight="bold" text-anchor="middle" x="250" y="30">4.7</text>
+           <text fill="#28002d" font-size="8" font-weight="bold" text-anchor="middle" x="300" y="20">4.9</text>
+          </svg>
+         </div>
+         
+         <!-- Summary stats -->
+         <div class="grid grid-cols-3 gap-4 mt-4 pt-4 border-t border-gray-200">
+          <div class="text-center">
+           <p class="text-xs text-gray-500">Improvement</p>
+           <p class="text-sm font-bold text-green-600">+1.4 points</p>
+          </div>
+          <div class="text-center">
+           <p class="text-xs text-gray-500">Best Month</p>
+           <p class="text-sm font-bold text-primary">June (4.9)</p>
+          </div>
+          <div class="text-center">
+           <p class="text-xs text-gray-500">Trend</p>
+           <div class="flex items-center justify-center">
+            <i class="h-3 w-3 text-green-500 mr-1" data-lucide="trending-up"></i>
+            <span class="text-sm font-bold text-green-600">Upward</span>
+           </div>
+          </div>
+         </div>
+        </div>
+      </div>
+
+             <!-- Schedule Management -->
+       <div class="card p-6">
+        <div class="flex items-center justify-between mb-6">
+         <h3 class="text-lg font-bold font-header flex items-center">
+          <i class="h-5 w-5 mr-2" data-lucide="calendar"></i>
+          Schedule Management
+         </h3>
+         <button class="btn btn-ghost border border-gray-200 py-2 px-4 flex items-center" onclick="showScheduleModal()">
+          <i class="h-4 w-4 mr-2" data-lucide="edit"></i>
+          Manage Schedule
+         </button>
+        </div>
+       
+       <!-- Current Schedule -->
+       <div class="mb-6">
+        <h4 class="font-medium mb-3">Current Schedule</h4>
+        <div class="space-y-2">
+         <div class="flex justify-between items-center bg-green-50 border-l-4 border-green-400 p-3 rounded">
+          <span class="font-medium">Monday</span>
+          <span class="text-sm">5-7 PM ET</span>
+         </div>
+         <div class="flex justify-between items-center bg-green-50 border-l-4 border-green-400 p-3 rounded">
+          <span class="font-medium">Wednesday</span>
+          <span class="text-sm">7-9 PM ET</span>
+         </div>
+         <div class="flex justify-between items-center bg-green-50 border-l-4 border-green-400 p-3 rounded">
+          <span class="font-medium">Friday</span>
+          <span class="text-sm">5-7 PM ET</span>
+         </div>
+        </div>
+       </div>
+       
+       <!-- Availability Calendar -->
+       <div class="mt-6 pt-6 border-t border-gray-200">
+        <h4 class="font-medium mb-3">Weekly Availability</h4>
+        <div class="overflow-x-auto">
+         <table class="w-full text-sm">
+          <thead>
+           <tr class="bg-gray-50">
+            <th class="p-2 text-left">Time</th>
+            <th class="p-2 text-center">Mon</th>
+            <th class="p-2 text-center">Tue</th>
+            <th class="p-2 text-center">Wed</th>
+            <th class="p-2 text-center">Thu</th>
+            <th class="p-2 text-center">Fri</th>
+           </tr>
+          </thead>
+          <tbody>
+           <tr>
+            <td class="p-2 font-medium">5-7 PM</td>
+            <td class="p-2 text-center"><span class="status-badge status-active">Scheduled</span></td>
+            <td class="p-2 text-center"><span class="text-gray-400">Available</span></td>
+            <td class="p-2 text-center"><span class="text-gray-400">Available</span></td>
+            <td class="p-2 text-center"><span class="text-gray-400">Available</span></td>
+            <td class="p-2 text-center"><span class="status-badge status-active">Scheduled</span></td>
+           </tr>
+           <tr>
+            <td class="p-2 font-medium">7-9 PM</td>
+            <td class="p-2 text-center"><span class="text-gray-400">Available</span></td>
+            <td class="p-2 text-center"><span class="text-gray-400">Available</span></td>
+            <td class="p-2 text-center"><span class="status-badge status-active">Scheduled</span></td>
+            <td class="p-2 text-center"><span class="text-gray-400">Available</span></td>
+            <td class="p-2 text-center"><span class="text-gray-400">Available</span></td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+       </div>
+      </div>
+
+      <!-- Member Assignments -->
+      <div class="card">
+       <div class="p-6">
+        <div class="flex items-center justify-between mb-4">
+         <h3 class="text-lg font-bold font-header flex items-center">
+          <i class="h-5 w-5 mr-2" data-lucide="users"></i>
+          Assigned Members (24)
+         </h3>
+         <div class="flex items-center space-x-2">
+          <input class="form-control text-sm py-2 px-3" id="member-search" placeholder="Search members..." type="text"/>
+          <select class="form-control text-sm py-2 px-3">
+           <option>All Status</option>
+           <option>Active</option>
+           <option>Needs Follow-up</option>
+           <option>Inactive</option>
+          </select>
+         </div>
+        </div>
+        
+        <!-- Member Stats -->
+        <div class="grid grid-cols-4 gap-4 mb-6">
+         <div class="text-center">
+          <p class="text-2xl font-bold text-green-600">20</p>
+          <p class="text-xs text-gray-500">Active</p>
+         </div>
+         <div class="text-center">
+          <p class="text-2xl font-bold text-yellow-600">3</p>
+          <p class="text-xs text-gray-500">Need Follow-up</p>
+         </div>
+         <div class="text-center">
+          <p class="text-2xl font-bold text-red-600">1</p>
+          <p class="text-xs text-gray-500">Inactive</p>
+         </div>
+         <div class="text-center">
+          <p class="text-2xl font-bold text-primary">4.8</p>
+          <p class="text-xs text-gray-500">Avg. Satisfaction</p>
+         </div>
+        </div>
+       </div>
+       
+               <!-- Members Table -->
+        <div class="overflow-x-auto">
+         <table class="w-full text-sm text-left">
+          <thead class="bg-gray-50">
+           <tr>
+            <th class="px-6 py-3 font-medium text-gray-500">Member</th>
+            <th class="px-6 py-3 font-medium text-gray-500">Status</th>
+            <th class="px-6 py-3 font-medium text-gray-500">Last Interaction</th>
+            <th class="px-6 py-3 font-medium text-gray-500">Satisfaction</th>
+            <th class="px-6 py-3 font-medium text-gray-500">Messages</th>
+           </tr>
+          </thead>
+         <tbody class="divide-y">
+          <tr class="hover:bg-gray-50">
+           <td class="px-6 py-4">
+            <div class="flex items-center">
+             <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+              <span class="text-blue-600 font-medium text-sm">JD</span>
+             </div>
+             <div>
+              <p class="font-medium">James Davis</p>
+              <p class="text-xs text-gray-500">james.d@email.com</p>
+             </div>
+            </div>
+           </td>
+           <td class="px-6 py-4">
+            <span class="status-badge status-active">Active</span>
+           </td>
+           <td class="px-6 py-4">
+            <p class="font-medium">2h ago</p>
+            <p class="text-xs text-gray-500">Responded to check-in</p>
+           </td>
+           <td class="px-6 py-4">
+            <div class="flex items-center">
+             <span class="font-bold">5/5</span>
+             <div class="flex ml-2">
+              <i class="h-3 w-3 text-yellow-400" data-lucide="star"></i>
+              <i class="h-3 w-3 text-yellow-400" data-lucide="star"></i>
+              <i class="h-3 w-3 text-yellow-400" data-lucide="star"></i>
+              <i class="h-3 w-3 text-yellow-400" data-lucide="star"></i>
+              <i class="h-3 w-3 text-yellow-400" data-lucide="star"></i>
+             </div>
+            </div>
+           </td>
+                       <td class="px-6 py-4">
+             <p class="font-medium">12</p>
+             <p class="text-xs text-gray-500">This week</p>
+            </td>
+           </tr>
+          
+          <tr class="hover:bg-gray-50">
+           <td class="px-6 py-4">
+            <div class="flex items-center">
+             <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3">
+              <span class="text-green-600 font-medium text-sm">MG</span>
+             </div>
+             <div>
+              <p class="font-medium">Maria Garcia</p>
+              <p class="text-xs text-gray-500">maria.g@email.com</p>
+             </div>
+            </div>
+           </td>
+           <td class="px-6 py-4">
+            <span class="status-badge status-active">Active</span>
+           </td>
+           <td class="px-6 py-4">
+            <p class="font-medium">8h ago</p>
+            <p class="text-xs text-gray-500">Sent progress update</p>
+           </td>
+           <td class="px-6 py-4">
+            <div class="flex items-center">
+             <span class="font-bold">4/5</span>
+             <div class="flex ml-2">
+              <i class="h-3 w-3 text-yellow-400" data-lucide="star"></i>
+              <i class="h-3 w-3 text-yellow-400" data-lucide="star"></i>
+              <i class="h-3 w-3 text-yellow-400" data-lucide="star"></i>
+              <i class="h-3 w-3 text-yellow-400" data-lucide="star"></i>
+              <i class="h-3 w-3 text-gray-300" data-lucide="star"></i>
+             </div>
+            </div>
+           </td>
+                       <td class="px-6 py-4">
+             <p class="font-medium">8</p>
+             <p class="text-xs text-gray-500">This week</p>
+            </td>
+           </tr>
+          
+          <tr class="hover:bg-gray-50">
+           <td class="px-6 py-4">
+            <div class="flex items-center">
+             <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mr-3">
+              <span class="text-red-600 font-medium text-sm">RL</span>
+             </div>
+             <div>
+              <p class="font-medium">Robert Lee</p>
+              <p class="text-xs text-gray-500">robert.l@email.com</p>
+             </div>
+            </div>
+           </td>
+           <td class="px-6 py-4">
+            <span class="status-badge status-needs-followup">Needs Follow-up</span>
+           </td>
+           <td class="px-6 py-4">
+            <p class="font-medium">2d ago</p>
+            <p class="text-xs text-gray-500">No response to check-in</p>
+           </td>
+           <td class="px-6 py-4">
+            <span class="text-gray-400">N/A</span>
+           </td>
+                       <td class="px-6 py-4">
+             <p class="font-medium">2</p>
+             <p class="text-xs text-gray-500">This week</p>
+            </td>
+           </tr>
+         </tbody>
+        </table>
+       </div>
+       
+       <!-- Pagination -->
+       <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+        <p class="text-sm text-gray-500">Showing 1-3 of 24 members</p>
+        <div class="flex items-center space-x-2">
+         <button class="btn btn-ghost text-xs py-1 px-2">Previous</button>
+         <button class="btn btn-ghost text-xs py-1 px-2 bg-primary text-white">1</button>
+         <button class="btn btn-ghost text-xs py-1 px-2">2</button>
+         <button class="btn btn-ghost text-xs py-1 px-2">Next</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+
+  <!-- Communication Modal -->
+  <div class="fixed inset-0 bg-black bg-opacity-50 hidden z-50" id="communication-modal">
+   <div class="flex items-center justify-center p-4 min-h-screen">
+    <div class="bg-white rounded-lg p-6 w-full max-w-md">
+     <h3 class="text-lg font-bold mb-4">Send Message to Coach</h3>
+     <form>
+      <div class="mb-4">
+       <label class="block text-sm font-medium mb-2">Message Type</label>
+       <select class="form-control w-full">
+        <option>General Message</option>
+        <option>Schedule Reminder</option>
+        <option>Check-in Nudge</option>
+        <option>Performance Update</option>
+       </select>
+      </div>
+      <div class="mb-4">
+       <label class="block text-sm font-medium mb-2">Message</label>
+       <textarea class="form-control w-full h-24" placeholder="Type your message..."></textarea>
+      </div>
+      <div class="mb-4">
+       <label class="flex items-center">
+        <input class="mr-2" type="checkbox"/>
+        <span class="text-sm">Send via SMS</span>
+       </label>
+      </div>
+      <div class="flex justify-end space-x-2">
+       <button class="btn btn-ghost py-2 px-4" onclick="hideCommunicationModal()" type="button">Cancel</button>
+       <button class="btn btn-primary py-2 px-4" type="submit">Send Message</button>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div>
+
+  <!-- Schedule Edit Modal -->
+  <div class="fixed inset-0 bg-black bg-opacity-50 hidden z-50" id="schedule-modal">
+   <div class="flex items-center justify-center p-4 min-h-screen">
+    <div class="bg-white rounded-lg p-6 w-full max-w-lg">
+     <h3 class="text-lg font-bold mb-4">Edit Coach Schedule</h3>
+     <form>
+      <div class="mb-4">
+       <label class="block text-sm font-medium mb-2">Available Time Slots</label>
+       <div class="space-y-2">
+        <label class="flex items-center">
+         <input checked="" class="mr-2" type="checkbox"/>
+         <span class="text-sm">Monday 5-7 PM ET</span>
+        </label>
+        <label class="flex items-center">
+         <input class="mr-2" type="checkbox"/>
+         <span class="text-sm">Tuesday 5-7 PM ET</span>
+        </label>
+        <label class="flex items-center">
+         <input checked="" class="mr-2" type="checkbox"/>
+         <span class="text-sm">Wednesday 7-9 PM ET</span>
+        </label>
+        <label class="flex items-center">
+         <input class="mr-2" type="checkbox"/>
+         <span class="text-sm">Thursday 5-7 PM ET</span>
+        </label>
+        <label class="flex items-center">
+         <input checked="" class="mr-2" type="checkbox"/>
+         <span class="text-sm">Friday 5-7 PM ET</span>
+        </label>
+       </div>
+      </div>
+      <div class="mb-4">
+       <label class="block text-sm font-medium mb-2">Notes</label>
+       <textarea class="form-control w-full h-16" placeholder="Any schedule change notes..."></textarea>
+      </div>
+      <div class="flex justify-end space-x-2">
+       <button class="btn btn-ghost py-2 px-4" onclick="hideScheduleModal()" type="button">Cancel</button>
+       <button class="btn btn-primary py-2 px-4" type="submit">Update Schedule</button>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div>
+
+  <script>
+   document.addEventListener('DOMContentLoaded', function() {
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+    
+    // User menu functionality
+    const userMenuButton = document.getElementById('user-menu-button');
+    const userMenu = document.getElementById('user-menu');
+    userMenuButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => userMenu.classList.add('hidden'));
+
+    // Member search functionality
+    const memberSearch = document.getElementById('member-search');
+    if (memberSearch) {
+      memberSearch.addEventListener('input', function() {
+        // In a real app, this would filter the member list
+        console.log('Searching for:', this.value);
+      });
+    }
+
+    // Simulate loading state (uncomment to test)
+    /*
+    const loadingState = document.getElementById('loading-state');
+    const profileContent = document.getElementById('profile-content');
+    
+    loadingState.classList.remove('hidden');
+    profileContent.classList.add('hidden');
+    
+    setTimeout(() => {
+        loadingState.classList.add('hidden');
+        profileContent.classList.remove('hidden');
+    }, 1500);
+    */
+   });
+
+   // Modal functions
+   function showCommunicationModal() {
+    document.getElementById('communication-modal').classList.remove('hidden');
+   }
+
+   function hideCommunicationModal() {
+    document.getElementById('communication-modal').classList.add('hidden');
+   }
+
+   function showScheduleModal() {
+    document.getElementById('schedule-modal').classList.remove('hidden');
+   }
+
+   function hideScheduleModal() {
+    document.getElementById('schedule-modal').classList.add('hidden');
+   }
+
+       function sendNudge() {
+     alert('Nudge notification sent to coach');
+    }
+
+    function viewCoachPerformance() {
+     alert('Opening detailed performance reports for this coach');
+    }
+  </script>
+ 
+</body></html>
+                

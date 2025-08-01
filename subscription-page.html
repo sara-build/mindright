@@ -1,0 +1,1201 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Choose Your Subscription Plan
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+  --text: #28002d;
+  --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+  --primary: #28002d;
+  --font-body: Fraunces;
+  --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+  --background: #fdfdf0;
+  --font-header: Inter;
+  --border-radius: 8px;
+}
+
+.rounded-default {
+  border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+  border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <style>
+   /* Hide duplicate order summary on mobile, show only on desktop */
+@media (max-width: 768px) {
+  .order-summary-card-desktop {
+    display: none !important;
+  }
+
+  .order-summary-card {
+    order: -1;
+    margin-bottom: 1.5rem;
+    display: block !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .order-summary-card {
+    display: none !important;
+  }
+
+  .order-summary-card-desktop {
+    display: block !important;
+  }
+}
+  </style>
+  <style>
+   /* Responsive: Show order summary first on mobile in payment section */
+@media (max-width: 768px) {
+  .payment-section-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .order-summary-card {
+    order: -1;
+    margin-bottom: 1.5rem;
+  }
+
+  .payment-form-card {
+    order: 0;
+  }
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-header);
+}
+
+a {
+  color: var(--secondary);
+}
+
+a:hover {
+  color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: var(--border-radius);
+}
+
+.btn:focus-visible {
+  outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border-radius: 9999px;
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+  color: var(--text);
+  background-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: calc(var(--border-radius) * 2);
+  background-color: #ffffff;
+}
+
+.form-control {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.navbar {
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--secondary);
+}
+
+.alert-success {
+  color: hsl(from var(--primary) h s 20%);
+  border-color: hsl(from var(--primary) h s 85%);
+  background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+  color: hsl(from var(--primary) calc(h - 88) s 25%);
+  border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+  background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+  color: hsl(from var(--secondary) h s 20%);
+  border-color: hsl(from var(--secondary) h s 85%);
+  background-color: hsl(from var(--secondary) h s 92%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   /* Custom styles for subscription page */
+.plan-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-card:hover {
+  transform: translateY(-5px);
+}
+
+.plan-card.selected {
+  border-color: var(--primary);
+  border-width: 2px;
+  box-shadow: 0 10px 15px -3px hsl(from var(--primary) h s l / 0.1);
+}
+
+.recommended-badge {
+  position: absolute;
+  top: -12px;
+  right: 10px;
+  background-color: #fe4700;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+/* Payment section styles */
+.payment-section {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.payment-section.active {
+  max-height: 2000px;
+  opacity: 1;
+}
+
+/* Stripe element styling */
+.stripe-element {
+  padding: 12px;
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: white;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stripe-element:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+/* Loading spinner */
+.loading-spinner {
+  border: 3px solid hsl(from var(--text) h s l / 0.1);
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Apple Pay button */
+.apple-pay-button {
+  background-color: black;
+  color: white;
+  border-radius: var(--border-radius);
+  padding: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* FAQ accordion */
+.faq-item {
+  border-bottom: 1px solid hsl(from var(--text) h s l / 0.1);
+}
+
+.faq-question {
+  cursor: pointer;
+  padding: 1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 0 0;
+}
+
+.faq-answer.open {
+  max-height: 200px;
+  padding-bottom: 1rem;
+}
+
+/* Error message */
+.error-message {
+  background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+  border: 1px solid hsl(from var(--primary) calc(h - 88) s 85%);
+  color: hsl(from var(--primary) calc(h - 88) s 25%);
+  padding: 0.75rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Fix for check icons alignment */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.check-item i {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.check-item span {
+  margin-left: 0.5rem;
+}
+
+/* Button alignment */
+.plan-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-features {
+  flex-grow: 1;
+}
+
+/* Responsive order for mobile */
+@media (max-width: 768px) {
+  .plans-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plan-standard {
+    order: -1;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Toggle Switch for Auto-Recharge */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 28px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked+.slider {
+  background-color: #22c55e;
+}
+
+input:focus+.slider {
+  box-shadow: 0 0 1px var(--primary);
+}
+
+input:checked+.slider:before {
+  transform: translateX(20px);
+}
+  </style>
+ </head>
+ <body class="bg-background min-h-screen">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a class="flex items-center" href="landing-page.html">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+   <div class="max-w-6xl mx-auto grid gap-8">
+    <!-- Loading State -->
+    <div class="text-center py-16 hidden" id="loading-state">
+     <div class="loading-spinner mx-auto mb-4">
+     </div>
+     <h2 class="text-xl font-bold mb-2">
+      Loading Payment Options
+     </h2>
+     <p class="text-gray-600">
+      Please wait while we prepare your subscription options...
+     </p>
+    </div>
+    <!-- Plan Selection State -->
+    <div id="plan-selection-state">
+     <!-- Header -->
+     <div class="text-center mb-8">
+      <div class="bg-primary/10 p-4 rounded-lg inline-block mb-4">
+       <i class="h-8 w-8 text-primary" data-lucide="gift">
+       </i>
+      </div>
+      <h1 class="text-3xl font-bold mb-2">
+       You're one step away!
+      </h1>
+      <p class="text-gray-600 max-w-2xl mx-auto">
+       You're about to receive a personal, trained mental health coach. Choose the plan that's right for you to get started.
+      </p>
+     </div>
+     <!-- Plans Grid -->
+     <div class="plans-grid grid md:grid-cols-3 gap-6 mb-10">
+      <!-- Basic Plan -->
+      <div class="plan-card p-6 bg-white rounded-lg relative transition hover:shadow-lg" data-plan="basic" data-price="50">
+       <div class="plan-content">
+        <h3 class="text-xl font-bold mb-2">
+         Basic
+        </h3>
+        <div class="text-4xl font-bold mb-4">
+         $50
+         <span class="text-xl font-normal text-gray-500">
+          /mo
+         </span>
+        </div>
+        <p class="text-gray-600 mb-6">
+         Perfect for those just starting their mental health journey.
+        </p>
+        <div class="plan-features mb-8">
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           20 MindRight Moments
+          </span>
+         </div>
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           SMS Coaching Support
+          </span>
+         </div>
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           Weekly Schedule Selection
+          </span>
+         </div>
+        </div>
+       </div>
+       <button class="btn btn-primary w-full py-3 select-plan-btn">
+        Select Plan
+       </button>
+      </div>
+      <!-- Standard Plan (Recommended) -->
+      <div class="plan-card plan-standard p-6 bg-white rounded-lg relative transition hover:shadow-lg selected" data-plan="standard" data-price="100">
+       <div class="recommended-badge">
+        RECOMMENDED
+       </div>
+       <div class="plan-content">
+        <h3 class="text-xl font-bold mb-2">
+         Standard
+        </h3>
+        <div class="text-4xl font-bold mb-4">
+         $100
+         <span class="text-xl font-normal text-gray-500">
+          /mo
+         </span>
+        </div>
+        <p class="text-gray-600 mb-6">
+         Our most popular plan with enhanced support options.
+        </p>
+        <div class="plan-features mb-8">
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           50 MindRight Moments
+          </span>
+         </div>
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           Enhanced SMS Coaching
+          </span>
+         </div>
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           Priority Schedule Selection
+          </span>
+         </div>
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           Referral Program Benefits
+          </span>
+         </div>
+        </div>
+       </div>
+       <button class="btn btn-primary w-full py-3 select-plan-btn">
+        Select Plan
+       </button>
+      </div>
+      <!-- Premium Plan -->
+      <div class="plan-card p-6 bg-white rounded-lg relative transition hover:shadow-lg" data-plan="premium" data-price="150">
+       <div class="plan-content">
+        <h3 class="text-xl font-bold mb-2">
+         Premium
+        </h3>
+        <div class="text-4xl font-bold mb-4">
+         $150
+         <span class="text-xl font-normal text-gray-500">
+          /mo
+         </span>
+        </div>
+        <p class="text-gray-600 mb-6">
+         Comprehensive support for those seeking maximum benefits.
+        </p>
+        <div class="plan-features mb-8">
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           100 MindRight Moments
+          </span>
+         </div>
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           Premium SMS Coaching
+          </span>
+         </div>
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           VIP Schedule Selection
+          </span>
+         </div>
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           Enhanced Referral Benefits
+          </span>
+         </div>
+         <div class="check-item">
+          <i class="h-5 w-5 text-green-500" data-lucide="check">
+          </i>
+          <span>
+           Priority Support
+          </span>
+         </div>
+        </div>
+       </div>
+       <button class="btn btn-primary w-full py-3 select-plan-btn">
+        Select Plan
+       </button>
+      </div>
+     </div>
+     <!-- FAQ Section -->
+     <div class="bg-white rounded-lg p-6 shadow-sm mb-4">
+      <h3 class="text-xl font-bold mb-6">
+       Frequently Asked Questions
+      </h3>
+      <div class="faq-item">
+       <div class="faq-question">
+        <span>
+         What are MindRight Moments?
+        </span>
+        <i class="h-5 w-5 transition-transform" data-lucide="chevron-down">
+        </i>
+       </div>
+       <div class="faq-answer">
+        <p class="text-gray-600">
+         MindRight Moments are credits that track the SMS messages you send to your coach. You are only charged for messages you send, not for your coach's responses. Each plan comes with a specific allocation of Moments that refresh monthly.
+        </p>
+       </div>
+      </div>
+      <div class="faq-item">
+       <div class="faq-question">
+        <span>
+         How does billing work?
+        </span>
+        <i class="h-5 w-5 transition-transform" data-lucide="chevron-down">
+        </i>
+       </div>
+       <div class="faq-answer">
+        <p class="text-gray-600">
+         Your subscription is billed monthly on the same date you sign up. You can change or cancel your plan at any time through your member dashboard.
+        </p>
+       </div>
+      </div>
+      <div class="faq-item">
+       <div class="faq-question">
+        <span>
+         Can I change my plan later?
+        </span>
+        <i class="h-5 w-5 transition-transform" data-lucide="chevron-down">
+        </i>
+       </div>
+       <div class="faq-answer">
+        <p class="text-gray-600">
+         Yes, you can upgrade or downgrade your plan at any time through your member dashboard. Changes will take effect on your next billing cycle.
+        </p>
+       </div>
+      </div>
+      <div class="faq-item">
+       <div class="faq-question">
+        <span>
+         What happens if I run out of MindRight Moments?
+        </span>
+        <i class="h-5 w-5 transition-transform" data-lucide="chevron-down">
+        </i>
+       </div>
+       <div class="faq-answer">
+        <p class="text-gray-600">
+         If you run out of MindRight Moments before your monthly refresh, you can purchase additional Moments through your dashboard or wait until your next billing cycle when they automatically refresh. You can also set up auto-recharge to automatically add more moments when your balance is low.
+        </p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Payment Section -->
+    <div class="payment-section mt-8" id="payment-section">
+     <div class="grid md:grid-cols-3 gap-8 payment-section-grid">
+      <!-- Order Summary (move to first position on mobile) -->
+      <div class="bg-white rounded-lg p-6 shadow-sm h-fit order-summary-card">
+       <h3 class="text-xl font-bold mb-4">
+        Order Summary
+       </h3>
+       <div class="mb-4 pb-4 border-b border-gray-200">
+        <div class="flex justify-between mb-2">
+         <span class="font-medium" id="summary-plan-name">
+          Standard Plan
+         </span>
+         <span id="summary-plan-price">
+          $100.00
+         </span>
+        </div>
+        <div class="text-sm text-gray-600" id="summary-plan-details">
+         50 MindRight Moments
+         <br/>
+         Enhanced SMS Coaching
+         <br/>
+         Priority Schedule Selection
+         <br/>
+         Referral Program Benefits
+        </div>
+       </div>
+       <div class="mb-4 pb-4 border-b border-gray-200">
+        <div class="flex justify-between font-medium">
+         <span>
+          Subtotal
+         </span>
+         <span id="summary-subtotal">
+          $100.00
+         </span>
+        </div>
+       </div>
+       <div class="flex justify-between font-bold text-lg mb-4">
+        <span>
+         Total
+        </span>
+        <span id="summary-total">
+         $100.00
+        </span>
+       </div>
+       <div class="text-sm text-gray-600 hidden" id="summary-auto-recharge">
+        <div class="flex items-center text-green-700 bg-green-50 p-2 rounded-md">
+         <i class="h-4 w-4 mr-2 flex-shrink-0" data-lucide="zap">
+         </i>
+         <span>
+          Auto-Recharge is
+          <strong>
+           ON
+          </strong>
+         </span>
+        </div>
+       </div>
+       <div class="mt-6 text-sm text-gray-600">
+        <p>
+         Your subscription will renew automatically each month. You can cancel or change your plan at any time from your dashboard.
+        </p>
+       </div>
+       <div class="mt-4 flex items-center text-sm text-gray-600">
+        <i class="h-4 w-4 mr-2 text-green-500" data-lucide="shield-check">
+        </i>
+        <span>
+         Secure payment processing by Stripe
+        </span>
+       </div>
+      </div>
+      <!-- Payment Form (2 columns) -->
+      <div class="md:col-span-2 bg-white rounded-lg p-6 shadow-sm payment-form-card">
+       <!-- Auto-Recharge Setup -->
+       <div class="mb-8 p-4 border border-gray-200 rounded-lg bg-gray-50/50">
+        <div class="flex items-center justify-between mb-4">
+         <div>
+          <h2 class="text-xl font-bold">
+           Auto-Recharge
+          </h2>
+          <p class="text-sm text-gray-600">
+           Never run out of MindRight Moments.
+          </p>
+         </div>
+         <label class="switch">
+          <input id="auto-recharge-toggle" type="checkbox"/>
+          <span class="slider">
+          </span>
+         </label>
+        </div>
+        <div class="hidden space-y-4" id="auto-recharge-settings">
+         <p class="text-sm text-gray-700">
+          We'll automatically add more Moments to your account using your saved payment method whenever your balance drops below a certain threshold.
+         </p>
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="recharge-amount">
+           Recharge Amount
+          </label>
+          <select class="form-control w-full" id="recharge-amount">
+           <option value="20">
+            20 Moments ($50)
+           </option>
+           <option selected="" value="50">
+            50 Moments ($100)
+           </option>
+           <option value="100">
+            100 Moments ($150)
+           </option>
+          </select>
+         </div>
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="recharge-threshold">
+           When balance is below
+          </label>
+          <select class="form-control w-full" id="recharge-threshold">
+           <option value="5">
+            5 Moments
+           </option>
+           <option selected="" value="10">
+            10 Moments
+           </option>
+           <option value="15">
+            15 Moments
+           </option>
+          </select>
+         </div>
+        </div>
+       </div>
+       <h2 class="text-2xl font-bold mb-6">
+        Payment Information
+       </h2>
+       <!-- Payment Error State (initially hidden) -->
+       <div class="error-message mb-4 hidden" id="payment-error">
+        <i class="h-5 w-5 mr-2 text-red-500 flex-shrink-0" data-lucide="alert-triangle">
+        </i>
+        <span>
+         Your payment could not be processed. Please check your card details and try again.
+        </span>
+       </div>
+       <!-- Apple Pay Button -->
+       <div class="mb-6">
+        <button class="apple-pay-button w-full">
+         <img alt="Apple Pay" class="h-6 w-auto mr-2" src="https://www.apple.com/v/apple-pay/u/images/overview/logo_apple_pay__j28ofdkqcci2_large_2x.png"/>
+         Pay with Apple Pay
+        </button>
+       </div>
+       <div class="flex items-center mb-6">
+        <div class="flex-grow h-px bg-gray-200">
+        </div>
+        <span class="px-4 text-gray-500 text-sm">
+         OR PAY WITH CARD
+        </span>
+        <div class="flex-grow h-px bg-gray-200">
+        </div>
+       </div>
+       <!-- Credit Card Form -->
+       <form id="payment-form">
+        <div class="mb-4">
+         <label class="block text-sm font-medium text-gray-700 mb-1" for="card-name">
+          Name on Card
+         </label>
+         <input class="form-control w-full" id="card-name" placeholder="John Smith" type="text"/>
+        </div>
+        <div class="mb-4">
+         <label class="block text-sm font-medium text-gray-700 mb-1" for="card-element">
+          Card Information
+         </label>
+         <div class="stripe-element" id="card-element">
+          <!-- Stripe Element Placeholder -->
+          <div class="p-2 flex items-center justify-between">
+           <span class="text-gray-500">
+            4242 4242 4242 4242
+           </span>
+           <div class="flex space-x-2">
+            <i class="h-5 w-5 text-gray-400" data-lucide="credit-card">
+            </i>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="card-expiry">
+           Expiration Date
+          </label>
+          <div class="stripe-element" id="card-expiry">
+           <div class="p-2">
+            <span class="text-gray-500">
+             MM / YY
+            </span>
+           </div>
+          </div>
+         </div>
+         <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="card-cvc">
+           Security Code
+          </label>
+          <div class="stripe-element" id="card-cvc">
+           <div class="p-2">
+            <span class="text-gray-500">
+             CVC
+            </span>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="mb-6">
+         <label class="block text-sm font-medium text-gray-700 mb-1" for="billing-zip">
+          Billing ZIP Code
+         </label>
+         <input class="form-control w-full" id="billing-zip" placeholder="12345" type="text"/>
+        </div>
+        <!-- Payment Processing State (initially hidden) -->
+        <div class="flex items-center justify-center py-4 hidden" id="payment-processing">
+         <div class="loading-spinner mr-3">
+         </div>
+         <span>
+          Processing your payment...
+         </span>
+        </div>
+        <button class="btn btn-primary w-full py-3" id="submit-payment" type="submit">
+         Complete Payment
+        </button>
+       </form>
+      </div>
+      <!-- Order Summary (duplicate for desktop only, hidden on mobile) -->
+      <div class="bg-white rounded-lg p-6 shadow-sm h-fit order-summary-card-desktop hidden md:block">
+       <h3 class="text-xl font-bold mb-4">
+        Order Summary
+       </h3>
+       <div class="mb-4 pb-4 border-b border-gray-200">
+        <div class="flex justify-between mb-2">
+         <span class="font-medium" id="summary-plan-name">
+          Standard Plan
+         </span>
+         <span id="summary-plan-price">
+          $100.00
+         </span>
+        </div>
+        <div class="text-sm text-gray-600" id="summary-plan-details">
+         50 MindRight Moments
+         <br/>
+         Enhanced SMS Coaching
+         <br/>
+         Priority Schedule Selection
+        </div>
+       </div>
+       <div class="mb-4 pb-4 border-b border-gray-200">
+        <div class="flex justify-between font-medium">
+         <span>
+          Subtotal
+         </span>
+         <span id="summary-subtotal">
+          $100.00
+         </span>
+        </div>
+       </div>
+       <div class="flex justify-between font-bold text-lg mb-4">
+        <span>
+         Total
+        </span>
+        <span id="summary-total">
+         $100.00
+        </span>
+       </div>
+       <div class="text-sm text-gray-600 hidden" id="summary-auto-recharge">
+        <div class="flex items-center text-green-700 bg-green-50 p-2 rounded-md">
+         <i class="h-4 w-4 mr-2 flex-shrink-0" data-lucide="zap">
+         </i>
+         <span>
+          Auto-Recharge is
+          <strong>
+           ON
+          </strong>
+         </span>
+        </div>
+       </div>
+       <div class="mt-6 text-sm text-gray-600">
+        <p>
+         Your subscription will renew automatically each month. You can cancel or change your plan at any time from your dashboard.
+        </p>
+       </div>
+       <div class="mt-4 flex items-center text-sm text-gray-600">
+        <i class="h-4 w-4 mr-2 text-green-500" data-lucide="shield-check">
+        </i>
+        <span>
+         Secure payment processing by Stripe
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="mt-6 flex items-center justify-between">
+      <button class="btn btn-ghost flex items-center" id="back-to-plans">
+       <i class="h-5 w-5 mr-2" data-lucide="arrow-left">
+       </i>
+       Back to Plans
+      </button>
+      <a class="btn btn-ghost flex items-center text-sm" href="enrollment-page.html">
+       <i class="h-4 w-4 mr-1" data-lucide="chevron-left">
+       </i>
+       Go Back to Enrollment
+      </a>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer -->
+  <footer class="mt-16 py-6 bg-white border-t border-gray-200">
+   <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+    <p>
+     © 2024 MindRight Health. All rights reserved.
+    </p>
+    <div class="mt-2 space-x-4">
+     <a class="hover:text-primary transition-colors" href="#">
+      Privacy Policy
+     </a>
+     <a class="hover:text-primary transition-colors" href="#">
+      Terms of Service
+     </a>
+     <a class="hover:text-primary transition-colors" href="#">
+      Help Center
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Scripts -->
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  // Initialize Lucide icons
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+
+  // Elements
+  const planSelectionState = document.getElementById('plan-selection-state');
+  const loadingState = document.getElementById('loading-state');
+  const paymentSection = document.getElementById('payment-section');
+  const paymentError = document.getElementById('payment-error');
+  const paymentProcessing = document.getElementById('payment-processing');
+  const planCards = document.querySelectorAll('.plan-card');
+  const selectPlanButtons = document.querySelectorAll('.select-plan-btn');
+  const backToPlansButton = document.getElementById('back-to-plans');
+  const submitPaymentButton = document.getElementById('submit-payment');
+  const applePayButton = document.querySelector('.apple-pay-button');
+  const autoRechargeToggle = document.getElementById('auto-recharge-toggle');
+  const autoRechargeSettings = document.getElementById('auto-recharge-settings');
+  const summaryAutoRecharge = document.getElementById('summary-auto-recharge');
+
+  // Summary elements
+  const summaryPlanName = document.getElementById('summary-plan-name');
+  const summaryPlanPrice = document.getElementById('summary-plan-price');
+  const summaryPlanDetails = document.getElementById('summary-plan-details');
+  const summarySubtotal = document.getElementById('summary-subtotal');
+  const summaryTotal = document.getElementById('summary-total');
+
+  // Plan details mapping
+  const planDetails = {
+    'basic': {
+      name: 'Basic Plan',
+      price: '$50.00',
+      details: '20 MindRight Moments<br>SMS Coaching Support<br>Weekly Schedule Selection'
+    },
+    'standard': {
+      name: 'Standard Plan',
+      price: '$100.00',
+      details: '50 MindRight Moments<br>Enhanced SMS Coaching<br>Priority Schedule Selection<br>Referral Program Benefits'
+    },
+    'premium': {
+      name: 'Premium Plan',
+      price: '$150.00',
+      details: '100 MindRight Moments<br>Premium SMS Coaching<br>VIP Schedule Selection<br>Enhanced Referral Benefits<br>Priority Support'
+    }
+  };
+
+  // Set initial selected plan in summary
+  updateOrderSummary('standard');
+
+  // Plan selection
+  planCards.forEach(card => {
+    card.addEventListener('click', function () {
+      planCards.forEach(c => c.classList.remove('selected'));
+      this.classList.add('selected');
+      const planType = this.getAttribute('data-plan');
+      updateOrderSummary(planType);
+    });
+  });
+
+  // Select plan buttons
+  selectPlanButtons.forEach(button => {
+    button.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const selectedCard = this.closest('.plan-card');
+      planCards.forEach(c => c.classList.remove('selected'));
+      selectedCard.classList.add('selected');
+      const planType = selectedCard.getAttribute('data-plan');
+      updateOrderSummary(planType);
+      paymentSection.classList.add('active');
+      setTimeout(() => {
+        paymentSection.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }, 100);
+    });
+  });
+
+  // Back to plans button
+  backToPlansButton.addEventListener('click', function () {
+    paymentSection.classList.remove('active');
+    planSelectionState.scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+
+  // Auto-Recharge Toggle
+  autoRechargeToggle.addEventListener('change', function () {
+    if (this.checked) {
+      autoRechargeSettings.classList.remove('hidden');
+      summaryAutoRecharge.classList.remove('hidden');
+    } else {
+      autoRechargeSettings.classList.add('hidden');
+      summaryAutoRecharge.classList.add('hidden');
+    }
+  });
+
+  // Submit payment
+  submitPaymentButton.addEventListener('click', function (e) {
+    e.preventDefault();
+    submitPaymentButton.disabled = true;
+    paymentProcessing.classList.remove('hidden');
+    paymentError.classList.add('hidden');
+    setTimeout(() => {
+      const success = Math.random() > 0.3;
+      if (success) {
+        window.location.href = 'coaching-schedule.html';
+      } else {
+        paymentProcessing.classList.add('hidden');
+        paymentError.classList.remove('hidden');
+        submitPaymentButton.disabled = false;
+      }
+    }, 2000);
+  });
+
+  // Apple Pay button
+  applePayButton.addEventListener('click', function () {
+    applePayButton.disabled = true;
+    paymentProcessing.classList.remove('hidden');
+    paymentError.classList.add('hidden');
+    setTimeout(() => {
+      window.location.href = 'coaching-schedule.html';
+    }, 1500);
+  });
+
+  // FAQ accordion
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  faqQuestions.forEach(question => {
+    question.addEventListener('click', function () {
+      const answer = this.nextElementSibling;
+      const icon = this.querySelector('i');
+      const isOpen = answer.classList.contains('open');
+
+      document.querySelectorAll('.faq-answer.open').forEach(openAnswer => {
+        if (openAnswer !== answer) {
+          openAnswer.classList.remove('open');
+          openAnswer.previousElementSibling.querySelector('i').style.transform = 'rotate(0)';
+        }
+      });
+
+      answer.classList.toggle('open');
+      icon.style.transform = answer.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)';
+    });
+  });
+
+  // Helper function to update order summary
+  function updateOrderSummary(planType) {
+    const plan = planDetails[planType];
+    summaryPlanName.textContent = plan.name;
+    summaryPlanPrice.textContent = plan.price;
+    summaryPlanDetails.innerHTML = plan.details;
+    summarySubtotal.textContent = plan.price;
+    summaryTotal.textContent = plan.price;
+  }
+
+  // Open first FAQ by default
+  if (faqQuestions.length > 0) {
+    const firstQuestion = faqQuestions[0];
+    const firstAnswer = firstQuestion.nextElementSibling;
+    const firstIcon = firstQuestion.querySelector('i');
+    firstAnswer.classList.add('open');
+    firstIcon.style.transform = 'rotate(180deg)';
+  }
+});
+  </script>
+ 
+
+</body></html>
+                

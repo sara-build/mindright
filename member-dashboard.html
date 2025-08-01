@@ -1,0 +1,574 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Member Dashboard
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+  --text: #28002d;
+  --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+  --primary: #28002d;
+  --font-body: Fraunces;
+  --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+  --background: #fdfdf0;
+  --font-header: Inter;
+  --border-radius: 8px;
+}
+
+.rounded-default {
+  border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+  border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-header);
+}
+
+a {
+  color: var(--secondary);
+}
+
+a:hover {
+  color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn:focus-visible {
+  outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+  border-radius: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--primary) h s calc(l * 0.9));
+  border-radius: 8px;
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border-radius: 8px;
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+  border-radius: 8px;
+}
+
+.btn-ghost {
+  color: var(--text);
+  background-color: transparent;
+  border-radius: 8px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: hsl(from var(--text) h s l / 0.05);
+  border-radius: 8px;
+}
+
+.card {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: calc(var(--border-radius) * 2);
+  background-color: #ffffff;
+}
+
+.form-control {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.navbar {
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--secondary);
+}
+
+.alert-success {
+  color: hsl(from var(--primary) h s 20%);
+  border-color: hsl(from var(--primary) h s 85%);
+  background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+  color: hsl(from var(--primary) calc(h - 88) s 25%);
+  border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+  background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+  color: hsl(from var(--secondary) h s 20%);
+  border-color: hsl(from var(--secondary) h s 85%);
+  background-color: hsl(from var(--secondary) h s 92%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   /* Custom styles for dashboard */
+.card {
+  transition: all 0.2s ease;
+  background-color: white;
+  border-radius: calc(var(--border-radius) * 2);
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: hsl(from var(--text) h s l / 0.6);
+}
+
+/* Loading state animation */
+.skeleton {
+  background: linear-gradient(90deg,
+      hsl(from var(--text) h s 95%) 25%,
+      hsl(from var(--text) h s 90%) 37%,
+      hsl(from var(--text) h s 95%) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Error state styling */
+.error-container {
+  border: 1px solid hsl(from var(--primary) calc(h - 88) s 85%);
+  background-color: hsl(from var(--primary) calc(h - 88) s 97%);
+}
+  </style>
+ </head>
+ <body class="bg-background min-h-screen">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a class="flex items-center" href="landing-page.html">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+    <!-- User Menu -->
+    <div class="relative">
+     <button class="flex items-center space-x-2 focus:outline-none" id="user-menu-button">
+      <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+       <i class="h-5 w-5 text-primary" data-lucide="user">
+       </i>
+      </div>
+      <span class="hidden md:inline-block font-medium">
+       Sarah Johnson
+      </span>
+      <i class="h-4 w-4 text-gray-500" data-lucide="chevron-down">
+      </i>
+     </button>
+     <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden z-50" id="user-menu">
+      <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="landing-page.html">
+       <i class="h-4 w-4 inline mr-2" data-lucide="log-out">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-6">
+   <!-- Tab Navigation -->
+   <div class="mb-6 border-b border-gray-200">
+    <nav aria-label="Tabs" class="-mb-px flex space-x-8">
+     <a class="border-primary text-primary whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="member-dashboard.html">
+      Dashboard
+     </a>
+     <a class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="billing-page.html">
+      Billing
+     </a>
+     <a class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="account-settings-page.html">
+      Settings
+     </a>
+     <a class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="support-page.html">
+      Support
+     </a>
+    </nav>
+   </div>
+   <!-- Loading State -->
+   <div class="hidden" id="loading-state">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+     <div class="lg:col-span-8 space-y-6">
+      <div class="skeleton h-64 rounded-lg">
+      </div>
+      <div class="skeleton h-80 rounded-lg">
+      </div>
+     </div>
+     <div class="lg:col-span-4 space-y-6">
+      <div class="skeleton h-48 rounded-lg">
+      </div>
+      <div class="skeleton h-48 rounded-lg">
+      </div>
+      <div class="skeleton h-48 rounded-lg">
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Error State -->
+   <div class="hidden" id="error-state">
+    <div class="max-w-xl mx-auto error-container rounded-lg p-6 text-center">
+     <i class="h-12 w-12 mx-auto mb-4 text-red-500" data-lucide="alert-triangle">
+     </i>
+     <h2 class="text-xl font-bold mb-2">
+      Unable to Load Dashboard
+     </h2>
+     <p class="text-gray-700 mb-6">
+      We're having trouble retrieving your data. Please try again or contact support if the problem persists.
+     </p>
+     <button class="btn btn-primary py-2 px-6" id="retry-button">
+      <i class="h-4 w-4 mr-2" data-lucide="refresh-cw">
+      </i>
+      Retry
+     </button>
+    </div>
+   </div>
+   <!-- Data Loaded State -->
+   <div id="data-loaded-state">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+     <!-- Main Content Column -->
+     <div class="lg:col-span-8 space-y-6">
+      <!-- Community Updates Card -->
+      <div class="card p-6">
+       <h2 class="text-lg font-bold font-header mb-4">
+        Community Updates
+       </h2>
+       <div class="space-y-4">
+        <div>
+         <div class="flex items-center mb-1">
+          <span class="font-medium">
+           New Wellness Resources
+          </span>
+          <span class="ml-auto text-xs text-gray-500">
+           2 days ago
+          </span>
+         </div>
+         <p class="text-sm text-gray-600">
+          Check out our new collection of mindfulness exercises in the resources section.
+          <a class="text-primary font-semibold" href="#">
+           Read more...
+          </a>
+         </p>
+        </div>
+        <div class="border-t pt-4">
+         <div class="flex items-center mb-1">
+          <span class="font-medium">
+           Follow us on Social Media!
+          </span>
+         </div>
+         <p class="text-sm text-gray-600 mb-3">
+          Stay connected and get daily wellness tips from our community.
+         </p>
+         <div class="flex space-x-4">
+          <a class="text-gray-500 hover:text-primary" href="#">
+           <i data-lucide="instagram">
+           </i>
+          </a>
+          <a class="text-gray-500 hover:text-primary" href="#">
+           <i data-lucide="facebook">
+           </i>
+          </a>
+          <a class="text-gray-500 hover:text-primary" href="#">
+           <i data-lucide="twitter">
+           </i>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Referral Card - Primary Feature -->
+      <div class="card p-6">
+       <h2 class="text-xl font-bold font-header mb-2">
+        Refer and Earn
+       </h2>
+       <p class="text-gray-600 mb-6">
+        Give your friends 20% off their first month and get 20% off your next month for each successful referral.
+       </p>
+       <div class="flex flex-col md:flex-row items-center justify-center mb-6">
+        <img alt="Person with arms raised in celebration" class="w-32 h-32 object-cover rounded-full md:mr-6" src="https://images.unsplash.com/photo-1617818118199-eca81dc4b579?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w3MTE1MTF8MHwxfHNlYXJjaHwyfHxtaW5kZnVsbmVzcyUyMHdlbGxuZXNzfGVufDB8fHx8MTc1Mzc0MjkwNXww&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"/>
+        <div class="text-center md:text-left mt-4 md:mt-0">
+         <h3 class="text-2xl font-bold text-primary mb-2">
+          Give 20%, Get 20%
+         </h3>
+         <p class="text-gray-600 mb-4">
+          You've earned
+          <span class="font-bold">
+           $20
+          </span>
+          in discounts so far!
+         </p>
+         <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+          <button class="btn btn-ghost text-sm py-1 px-3 border border-gray-200 rounded-full flex items-center">
+           <i class="h-4 w-4 mr-1" data-lucide="copy">
+           </i>
+           Copy Link
+          </button>
+          <button class="btn btn-ghost text-sm py-1 px-3 border border-gray-200 rounded-full flex items-center">
+           <i class="h-4 w-4 mr-1" data-lucide="mail">
+           </i>
+           Email
+          </button>
+          <button class="btn btn-ghost text-sm py-1 px-3 border border-gray-200 rounded-full flex items-center">
+           <i class="h-4 w-4 mr-1" data-lucide="message-circle">
+           </i>
+           Text
+          </button>
+         </div>
+        </div>
+       </div>
+       <a class="btn btn-primary py-3 px-6 w-full md:w-auto md:mx-auto block text-center" href="https://growsurf.com/mindright" style="background-color: #fe4700; border-color: #fe4700;" target="_blank">
+        Access Referral Portal
+       </a>
+      </div>
+     </div>
+     <!-- Sidebar Column -->
+     <div class="lg:col-span-4 space-y-6">
+      <!-- Usage Stats Card -->
+      <div class="card p-6">
+       <h2 class="text-lg font-bold font-header mb-4">
+        Your Usage
+       </h2>
+       <div class="mb-6">
+        <div class="stat-value">
+         35
+        </div>
+        <div class="stat-label">
+         MindRight Moments
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+         <div class="bg-primary rounded-full h-2" style="width: 70%">
+         </div>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">
+         35/50 moments remaining this month
+        </p>
+       </div>
+       <div>
+        <div class="stat-value">
+         42
+        </div>
+        <div class="stat-label">
+         SMS Messages
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+         <div class="bg-secondary rounded-full h-2" style="width: 42%">
+         </div>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">
+         42 messages exchanged this month
+        </p>
+       </div>
+      </div>
+      <!-- Coaching Schedule Card -->
+      <div class="card p-6">
+       <h2 class="text-lg font-bold font-header mb-6">
+        Coaching Schedule
+       </h2>
+       <div class="space-y-4 mb-6">
+        <div class="flex items-center justify-between">
+         <div class="flex items-center">
+          <i class="h-4 w-4 text-primary mr-3" data-lucide="calendar-days">
+          </i>
+          <span class="font-medium">
+           Monday
+          </span>
+         </div>
+         <span class="text-sm text-gray-600">
+          5-7 PM ET
+         </span>
+        </div>
+        <div class="flex items-center justify-between">
+         <div class="flex items-center">
+          <i class="h-4 w-4 text-primary mr-3" data-lucide="calendar-days">
+          </i>
+          <span class="font-medium">
+           Wednesday
+          </span>
+         </div>
+         <span class="text-sm text-gray-600">
+          7-9 PM ET
+         </span>
+        </div>
+        <div class="flex items-center justify-between">
+         <div class="flex items-center">
+          <i class="h-4 w-4 text-primary mr-3" data-lucide="calendar-days">
+          </i>
+          <span class="font-medium">
+           Friday
+          </span>
+         </div>
+         <span class="text-sm text-gray-600">
+          5-7 PM ET
+         </span>
+        </div>
+       </div>
+                 <a class="btn btn-secondary text-sm py-2 px-4 w-full" href="schedule-change-request.html">
+           Request Change
+          </a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer -->
+  <footer class="mt-16 py-6 bg-white border-t border-gray-200">
+   <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+    <p>
+     © 2024 MindRight Health. All rights reserved.
+    </p>
+    <div class="mt-2 space-x-4">
+     <a class="hover:text-primary transition-colors" href="#">
+      Privacy Policy
+     </a>
+     <a class="hover:text-primary transition-colors" href="#">
+      Terms of Service
+     </a>
+     <a class="hover:text-primary transition-colors" href="#">
+      Help Center
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Scripts -->
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  // Initialize Lucide icons
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+
+  // Toggle user menu
+  const userMenuButton = document.getElementById('user-menu-button');
+  const userMenu = document.getElementById('user-menu');
+
+  userMenuButton.addEventListener('click', function (event) {
+    event.stopPropagation();
+    userMenu.classList.toggle('hidden');
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', function (event) {
+    if (!userMenuButton.contains(event.target) && !userMenu.contains(event.target)) {
+      userMenu.classList.add('hidden');
+    }
+  });
+
+  // Retry button functionality
+  document.getElementById('retry-button').addEventListener('click', function () {
+    document.getElementById('error-state').classList.add('hidden');
+    document.getElementById('loading-state').classList.remove('hidden');
+
+    // Simulate loading
+    setTimeout(function () {
+      document.getElementById('loading-state').classList.add('hidden');
+      document.getElementById('data-loaded-state').classList.remove('hidden');
+    }, 1500);
+  });
+});
+  </script>
+ 
+
+</body></html>
+                

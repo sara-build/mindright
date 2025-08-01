@@ -1,0 +1,617 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - First-Time Enrollment
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+  --text: #28002d;
+  --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+  --primary: #28002d;
+  --font-body: Fraunces;
+  --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+  --background: #fdfdf0;
+  --font-header: Inter;
+  --border-radius: 8px;
+}
+
+.rounded-default {
+  border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+  border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-header);
+}
+
+a {
+  color: var(--secondary);
+}
+
+a:hover {
+  color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn:focus-visible {
+  outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+  border-radius: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border-radius: 8px;
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+  color: var(--text);
+  background-color: transparent;
+  border-radius: 8px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: calc(var(--border-radius) * 2);
+  background-color: #ffffff;
+}
+
+.form-control {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.navbar {
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--secondary);
+}
+
+.alert-success {
+  color: hsl(from var(--primary) h s 20%);
+  border-color: hsl(from var(--primary) h s 85%);
+  background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+  color: hsl(from var(--primary) calc(h - 88) s 25%);
+  border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+  background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+  color: hsl(from var(--secondary) h s 20%);
+  border-color: hsl(from var(--secondary) h s 85%);
+  background-color: hsl(from var(--secondary) h s 92%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   /* Custom styles for enrollment form */
+.step-card {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.step-card.active {
+  transform: translateX(0);
+  opacity: 1;
+  display: block;
+}
+
+.step-card.inactive {
+  transform: translateX(20px);
+  opacity: 0;
+  display: none;
+}
+
+.step-card.previous {
+  transform: translateX(-20px);
+  opacity: 0;
+  display: none;
+}
+
+/* Floating label styles */
+.form-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.form-control {
+  width: 100%;
+  height: 3.5rem;
+  padding: 1.25rem 0.75rem 0.5rem;
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.form-label {
+  position: absolute;
+  left: 0.75rem;
+  top: 1rem;
+  font-size: 1rem;
+  color: hsl(from var(--text) h s l / 0.6);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  transform-origin: left top;
+}
+
+.form-control:focus~.form-label,
+.form-control:not(:placeholder-shown)~.form-label,
+.form-control[value]:not([value=""])~.form-label {
+  transform: translateY(-0.75rem) scale(0.85);
+  color: var(--secondary);
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+
+select.form-control:focus~.form-label,
+select.form-control:not([value=""])~.form-label {
+  transform: translateY(-0.75rem) scale(0.85);
+  color: var(--secondary);
+}
+
+.otp-inputs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.otp-input {
+  width: 3rem;
+  height: 3.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: white;
+}
+
+/* Auto-save indicator */
+.autosave-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(from var(--text) h s l / 0.6);
+  font-size: 0.875rem;
+  margin-top: 1rem;
+}
+  </style>
+ </head>
+ <body class="bg-background min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a class="flex items-center" href="landing-page.html">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+    <!-- Right side - empty for enrollment flow -->
+    <div>
+    </div>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="flex-1 flex items-center justify-center p-4 md:p-6">
+   <div class="w-full max-w-2xl">
+    <div class="card shadow-md p-6 md:p-8">
+     <!-- Step Cards Container -->
+     <div class="relative">
+      <!-- Condensed Single Step: Personal Information (with Email, Discovery, Partner) -->
+      <div class="step-card active" id="single-step">
+       <h2 class="text-2xl font-bold font-header mb-2">
+        Let's get your account set up
+       </h2>
+       <p class="text-gray-600 mb-6">
+        Please provide your personal details so we can personalize your coaching experience. This information is confidential.
+       </p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-group">
+         <input class="form-control" id="full-name" placeholder=" " type="text"/>
+         <label class="form-label" for="full-name">
+          Full Name
+         </label>
+        </div>
+        <div class="form-group">
+         <input class="form-control" id="preferred-name" placeholder=" " type="text"/>
+         <label class="form-label" for="preferred-name">
+          Preferred Name (Optional)
+         </label>
+        </div>
+        <div class="form-group md:col-span-2">
+         <input class="form-control" id="email" placeholder=" " type="email"/>
+         <label class="form-label" for="email">
+          Email Address
+         </label>
+        </div>
+       </div>
+       <div class="form-group">
+        <input class="form-control" id="date-of-birth" placeholder=" " type="date"/>
+        <label class="form-label" for="date-of-birth">
+         Date of Birth
+        </label>
+       </div>
+       <div class="form-group">
+        <input class="form-control" id="address" placeholder=" " type="text"/>
+        <label class="form-label" for="address">
+         Address
+        </label>
+       </div>
+       <div class="mb-6 flex items-center">
+        <input class="h-5 w-5 text-primary rounded border-gray-300 focus:ring-primary" id="is-student" type="checkbox"/>
+        <label class="ml-2 text-gray-700" for="is-student">
+         I am currently a student
+        </label>
+       </div>
+       <div class="hidden" id="student-fields">
+        <div class="form-group">
+         <input class="form-control" id="school-name" placeholder=" " type="text"/>
+         <label class="form-label" for="school-name">
+          School Name
+         </label>
+        </div>
+       </div>
+       <h3 class="text-lg font-bold font-header mt-6 mb-4">
+        Optional Information
+       </h3>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-group">
+         <select class="form-control" id="gender" placeholder=" ">
+          <option disabled="" selected="" value="">
+          </option>
+          <option value="female">
+           Female
+          </option>
+          <option value="male">
+           Male
+          </option>
+          <option value="non-binary">
+           Non-binary
+          </option>
+          <option value="self-describe">
+           Prefer to self-describe
+          </option>
+          <option value="not-disclose">
+           Prefer not to say
+          </option>
+         </select>
+         <label class="form-label" for="gender">
+          Gender
+         </label>
+        </div>
+        <div class="form-group">
+         <select class="form-control" id="sexual-orientation" placeholder=" ">
+          <option disabled="" selected="" value="">
+          </option>
+          <option value="heterosexual">
+           Heterosexual
+          </option>
+          <option value="homosexual">
+           Homosexual
+          </option>
+          <option value="bisexual">
+           Bisexual
+          </option>
+          <option value="pansexual">
+           Pansexual
+          </option>
+          <option value="asexual">
+           Asexual
+          </option>
+          <option value="queer">
+           Queer
+          </option>
+          <option value="questioning">
+           Questioning
+          </option>
+          <option value="not-disclose">
+           Prefer not to say
+          </option>
+         </select>
+         <label class="form-label" for="sexual-orientation">
+          Sexual Orientation
+         </label>
+        </div>
+        <div class="form-group">
+         <select class="form-control" id="race" placeholder=" ">
+          <option disabled="" selected="" value="">
+          </option>
+          <option value="asian">
+           Asian
+          </option>
+          <option value="black">
+           Black or African American
+          </option>
+          <option value="hispanic">
+           Hispanic or Latino
+          </option>
+          <option value="native">
+           Native American or Alaska Native
+          </option>
+          <option value="pacific-islander">
+           Native Hawaiian or Other Pacific Islander
+          </option>
+          <option value="white">
+           White
+          </option>
+          <option value="multiracial">
+           Multiracial
+          </option>
+          <option value="not-disclose">
+           Prefer not to say
+          </option>
+         </select>
+         <label class="form-label" for="race">
+          Race / Ethnicity
+         </label>
+        </div>
+        <div class="form-group">
+         <input class="form-control" id="occupation" placeholder=" " type="text"/>
+         <label class="form-label" for="occupation">
+          Occupation
+         </label>
+        </div>
+       </div>
+       <div class="form-group">
+        <textarea class="form-control h-auto" id="hope-to-gain" placeholder=" " rows="3"></textarea>
+        <label class="form-label" for="hope-to-gain">
+         What do you hope to gain from MindRight?
+        </label>
+       </div>
+       <h3 class="text-lg font-bold font-header mt-6 mb-4">
+        Emergency Contact (Optional)
+       </h3>
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="form-group md:col-span-1">
+         <input class="form-control" id="ec-name" placeholder=" " type="text"/>
+         <label class="form-label" for="ec-name">
+          Name
+         </label>
+        </div>
+        <div class="form-group md:col-span-1">
+         <input class="form-control" id="ec-relationship" placeholder=" " type="text"/>
+         <label class="form-label" for="ec-relationship">
+          Relationship
+         </label>
+        </div>
+        <div class="form-group md:col-span-1">
+         <input class="form-control" id="ec-phone" placeholder=" " type="tel"/>
+         <label class="form-label" for="ec-phone">
+          Phone Number
+         </label>
+        </div>
+       </div>
+       <h3 class="text-lg font-bold font-header mt-6 mb-4">
+        How did you hear about us?
+       </h3>
+       <div class="form-group">
+        <select class="form-control" id="discovery-source" placeholder=" ">
+         <option disabled="" selected="" value="">
+         </option>
+         <option value="friend">
+          Friend or Family Referral
+         </option>
+         <option value="social">
+          Social Media
+         </option>
+         <option value="search">
+          Search Engine
+         </option>
+         <option value="ad">
+          Online Advertisement
+         </option>
+         <option value="partner">
+          Partner Organization
+         </option>
+         <option value="other">
+          Other
+         </option>
+        </select>
+        <label class="form-label" for="discovery-source">
+         How did you hear about us?
+        </label>
+       </div>
+       <h3 class="text-lg font-bold font-header mt-6 mb-4">
+        Partner Organization
+       </h3>
+       <div class="form-group">
+        <select class="form-control" id="partner-organization" placeholder=" ">
+         <option disabled="" selected="" value="">
+         </option>
+         <option value="none">
+          None - Individual Signup
+         </option>
+         <option value="university">
+          University Health Services
+         </option>
+         <option value="employer">
+          Employer Wellness Program
+         </option>
+         <option value="community">
+          Community Health Center
+         </option>
+         <option value="insurance">
+          Insurance Provider
+         </option>
+         <option value="other">
+          Other Organization
+         </option>
+        </select>
+        <label class="form-label" for="partner-organization">
+         Partner Organization
+        </label>
+       </div>
+       <div class="mt-8">
+        <a class="btn-primary w-full py-3 block text-center" href="subscription-page.html">
+         Complete Enrollment
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Auto-save Indicator -->
+    <div class="autosave-indicator">
+     <svg class="text-green-500 mr-2" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14">
+      </path>
+      <polyline points="22 4 12 14.01 9 11.01">
+      </polyline>
+     </svg>
+     Your progress is automatically saved
+    </div>
+   </div>
+  </main>
+  <!-- Footer -->
+  <footer class="mt-16 py-6 bg-white border-t border-gray-200">
+   <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+    <p>
+     © 2024 MindRight Health. All rights reserved.
+    </p>
+    <div class="mt-2 space-x-4">
+     <a class="hover:text-primary transition-colors" href="#">
+      Privacy Policy
+     </a>
+     <a class="hover:text-primary transition-colors" href="#">
+      Terms of Service
+     </a>
+     <a class="hover:text-primary transition-colors" href="#">
+      Help Center
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Scripts -->
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+  // Conditional Fields Logic
+  document.getElementById('is-student').addEventListener('change', function () {
+    document.getElementById('student-fields').classList.toggle('hidden', !this.checked);
+  });
+  // Fix for select elements not triggering label animation
+  document.querySelectorAll('select.form-control').forEach(select => {
+    select.addEventListener('change', function () {
+      if (this.value) {
+        this.setAttribute('value', this.value);
+      } else {
+        this.removeAttribute('value');
+      }
+    });
+  });
+});
+  </script>
+ 
+
+</body></html>
+                

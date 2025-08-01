@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>MindRight - Admin Login</title>
+    
+    <!-- Import Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Import Tailwind Config -->
+    <script>// Tailwind CSS configuration file
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+                secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+                accent: "hsl(from var(--accent) h s l)", // accent color
+                background: "hsl(from var(--background) h s l)", // body background color
+                foreground: "hsl(from var(--text) h s l)", // text color
+            },
+            fontFamily: {
+                header: ["var(--font-header)", "sans-serif"],
+                body: ["var(--font-body)", "sans-serif"],
+            },
+            borderRadius: {
+                default: 'var(--border-radius)',
+            },
+        },
+    },
+};</script>
+    
+    <!-- Import Theme CSS -->
+    <style>@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+    --text: #28002d;
+    --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+    --primary: #28002d;
+    --font-body: Fraunces;
+    --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+    --background: #fdfdf0;
+    --font-header: Inter;
+    --border-radius: 8px;
+}
+
+
+.rounded-default {
+    border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+    border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+    border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+    border-radius: calc(var(--border-radius) - 2px);
+}
+</style>
+    
+    <!-- Import Styles CSS -->
+    <style>body {
+    color: var(--text);
+    font-family: var(--font-body);
+    background-color: var(--background);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+    font-family: var(--font-header);
+}
+
+a {
+    color: var(--secondary);
+}
+
+a:hover {
+    color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+    font-weight: 600;
+    border-radius: var(--border-radius);
+}
+
+.btn:focus-visible {
+    outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+    color: #ffffff;
+    background-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+    color: #ffffff;
+    border-radius: 9999px;
+    background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+    color: var(--text);
+    background-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+    border: 1px solid hsl(from var(--text) h s l / 0.1);
+    border-radius: calc(var(--border-radius) * 2);
+    background-color: #ffffff;
+}
+
+.form-control {
+    border: 1px solid hsl(from var(--text) h s l / 0.1);
+    border-radius: var(--border-radius);
+    background-color: #ffffff;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+    border-color: var(--secondary);
+}
+
+.navbar {
+    background-color: #ffffff;
+}
+
+.nav-link {
+    color: var(--text);
+}
+
+.nav-link:hover {
+    color: var(--secondary);
+}
+
+.alert-success {
+    color: hsl(from var(--primary) h s 20%);
+    border-color: hsl(from var(--primary) h s 85%);
+    background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+    color: hsl(from var(--primary) calc(h - 88) s 25%);
+    border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+    background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+    color: hsl(from var(--secondary) h s 20%);
+    border-color: hsl(from var(--secondary) h s 85%);
+    background-color: hsl(from var(--secondary) h s 92%);
+}</style>
+    
+    <!-- Import Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Reusing styles from existing login page for consistency */
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+                    <a class="flex items-center" href="landing-page.html">
+            <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+        </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center p-4 md:p-6">
+        <div class="w-full max-w-md">
+            <div class="card shadow-md p-6 md:p-8">
+                <h1 class="text-2xl font-bold font-header text-center mb-2">Admin Operations</h1>
+                <p class="text-gray-600 text-center mb-6">Sign in to access the internal dashboard.</p>
+                
+                <!-- Authentication Error State (Initially hidden) -->
+                <div class="hidden bg-red-50 border border-red-200 text-red-800 p-4 rounded-lg mb-6 flex items-start" id="error-state">
+                    <i class="h-5 w-5 mr-3 flex-shrink-0 mt-0.5" data-lucide="alert-triangle"></i>
+                    <div>
+                        <h3 class="font-medium">Authentication Failed</h3>
+                        <p class="text-sm">The admin credentials you entered are incorrect. Please try again.</p>
+                    </div>
+                </div>
+
+                <!-- Admin Credential Entry Form -->
+                <form action="admin-dashboard.html">
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2" for="admin-username">Username or Email</label>
+                        <input class="form-control w-full py-3 px-4" id="admin-username" placeholder="admin@mindright.health" required="" type="text"/>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2" for="admin-password">Password</label>
+                        <input class="form-control w-full py-3 px-4" id="admin-password" placeholder="••••••••" required="" type="password"/>
+                        <div class="flex justify-end mt-2">
+                            <a class="text-sm text-primary" href="#">Forgot password?</a>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary w-full py-3" type="submit">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+            
+            <div class="text-center mt-6">
+                            <a class="btn btn-ghost inline-flex items-center" href="landing-page.html">
+                <i class="h-4 w-4 mr-2" data-lucide="arrow-left"></i>
+                Back to Landing Page
+            </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 bg-white border-t border-gray-200">
+        <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+            <p>© 2024 MindRight Health. All rights reserved.</p>
+            <div class="mt-2 space-x-4">
+                <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+                <a class="hover:text-primary transition-colors" href="#">Help Center</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+
+            // Example of how to show the error state for demonstration
+            // const form = document.querySelector('form');
+            // form.addEventListener('submit', function(e) {
+            //     e.preventDefault();
+            //     // Add logic here to check credentials
+            //     const showError = true; // Replace with actual validation
+            //     if (showError) {
+            //         document.getElementById('error-state').classList.remove('hidden');
+            //     } else {
+            //         window.location.href = '/admin/dashboard.html';
+            //     }
+            // });
+        });
+    </script>
+
+</body></html>
+                

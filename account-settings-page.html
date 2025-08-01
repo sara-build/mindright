@@ -1,0 +1,385 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Account Settings
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+  --text: #28002d;
+  --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+  --primary: #28002d;
+  --font-body: Fraunces;
+  --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+  --background: #fdfdf0;
+  --font-header: Inter;
+  --border-radius: 8px;
+}
+
+.rounded-default {
+  border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+  border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-header);
+}
+
+a {
+  color: var(--secondary);
+}
+
+a:hover {
+  color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: var(--border-radius);
+}
+
+.btn:focus-visible {
+  outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border-radius: 9999px;
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+  color: var(--text);
+  background-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: calc(var(--border-radius) * 2);
+  background-color: #ffffff;
+}
+
+.form-control {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.navbar {
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--secondary);
+}
+
+.alert-success {
+  color: hsl(from var(--primary) h s 20%);
+  border-color: hsl(from var(--primary) h s 85%);
+  background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+  color: hsl(from var(--primary) calc(h - 88) s 25%);
+  border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+  background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+  color: hsl(from var(--secondary) h s 20%);
+  border-color: hsl(from var(--secondary) h s 85%);
+  background-color: hsl(from var(--secondary) h s 92%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   /* Floating label styles */
+.form-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.form-control {
+  width: 100%;
+  height: 3.5rem;
+  padding: 1.25rem 0.75rem 0.5rem;
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.form-label {
+  position: absolute;
+  left: 0.75rem;
+  top: 1rem;
+  font-size: 1rem;
+  color: hsl(from var(--text) h s l / 0.6);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  transform-origin: left top;
+}
+
+.form-control:focus~.form-label,
+.form-control:not(:placeholder-shown)~.form-label {
+  transform: translateY(-0.75rem) scale(0.85);
+  color: var(--secondary);
+}
+  </style>
+ </head>
+ <body class="bg-background min-h-screen">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a class="flex items-center" href="landing-page.html">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+    <!-- User Menu -->
+    <div class="relative">
+     <button class="flex items-center space-x-2 focus:outline-none" id="user-menu-button">
+      <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+       <i class="h-5 w-5 text-primary" data-lucide="user">
+       </i>
+      </div>
+      <span class="hidden md:inline-block font-medium">
+       Sarah Johnson
+      </span>
+      <i class="h-4 w-4 text-gray-500" data-lucide="chevron-down">
+      </i>
+     </button>
+     <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden z-50" id="user-menu">
+      <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="/">
+       <i class="h-4 w-4 inline mr-2" data-lucide="log-out">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-6">
+   <!-- Main Tab Navigation -->
+   <div class="mb-6 border-b border-gray-200">
+    <nav aria-label="Tabs" class="-mb-px flex space-x-8">
+     <a class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="member-dashboard.html">
+      Dashboard
+     </a>
+     <a class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="billing-page.html">
+      Billing
+     </a>
+     <a class="border-primary text-primary whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="account-settings-page.html">
+      Settings
+     </a>
+     <a class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="support-page.html">
+      Support
+     </a>
+    </nav>
+   </div>
+   <div class="max-w-3xl mx-auto">
+    <div class="card p-6 md:p-8">
+     <h1 class="text-2xl font-bold font-header mb-6">
+      Account Settings
+     </h1>
+     <!-- Personal Information Form -->
+     <div>
+      <h2 class="text-lg font-bold font-header mb-4">
+       Personal Information
+      </h2>
+      <form>
+       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+        <div class="form-group">
+         <input class="form-control" id="full-name" placeholder=" " type="text" value="Sarah Johnson"/>
+         <label class="form-label" for="full-name">
+          Full Name
+         </label>
+        </div>
+        <div class="form-group">
+         <input class="form-control" id="preferred-name" placeholder=" " type="text" value="Sarah"/>
+         <label class="form-label" for="preferred-name">
+          Preferred Name
+         </label>
+        </div>
+        <div class="form-group">
+         <input class="form-control" id="date-of-birth" placeholder=" " type="date" value="1995-05-20"/>
+         <label class="form-label" for="date-of-birth">
+          Date of Birth
+         </label>
+        </div>
+        <div class="form-group">
+         <input class="form-control" id="email" placeholder=" " type="email" value="sarah.j@example.com"/>
+         <label class="form-label" for="email">
+          Email Address
+         </label>
+        </div>
+        <div class="form-group sm:col-span-2">
+         <input class="form-control bg-gray-100 cursor-not-allowed" id="phone" readonly="" type="tel" value="+1 (555) 123-4567"/>
+         <label class="form-label" for="phone">
+          Phone Number
+         </label>
+        </div>
+       </div>
+       <div class="text-right">
+        <button class="btn btn-primary py-2 px-6" type="submit">
+         Save Changes
+        </button>
+       </div>
+      </form>
+     </div>
+     <!-- Danger Zone -->
+     <div class="mt-8 pt-6 border-t border-red-200">
+      <h2 class="text-lg font-bold text-red-700 font-header mb-4">
+       Danger Zone
+      </h2>
+      <div class="space-y-4">
+       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border border-yellow-300 bg-yellow-50 rounded-lg">
+        <div>
+         <h3 class="font-semibold">
+          Pause Service
+         </h3>
+         <p class="text-sm text-gray-600 max-w-md">
+          Your account and billing will be temporarily suspended until you're ready to resume.
+         </p>
+        </div>
+        <button class="btn btn-ghost text-yellow-800 hover:bg-yellow-100 mt-2 sm:mt-0 flex-shrink-0">
+         Pause Service
+        </button>
+       </div>
+       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border border-red-300 bg-red-50 rounded-lg">
+        <div>
+         <h3 class="font-semibold">
+          End Service
+         </h3>
+         <p class="text-sm text-gray-600 max-w-md">
+          This will permanently delete your account, schedule, and personal data. This action cannot be undone.
+         </p>
+        </div>
+        <button class="btn btn-ghost text-red-700 hover:bg-red-100 mt-2 sm:mt-0 flex-shrink-0">
+         End Service
+        </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+  const userMenuButton = document.getElementById('user-menu-button');
+  const userMenu = document.getElementById('user-menu');
+  userMenuButton.addEventListener('click', (e) => {
+    e.stopPropagation();
+    userMenu.classList.toggle('hidden');
+  });
+  document.addEventListener('click', () => userMenu.classList.add('hidden'));
+
+  // Pre-fill labels
+  document.querySelectorAll('.form-control').forEach(input => {
+    if (input.value) {
+      input.placeholder = ' ';
+    }
+  });
+});
+  </script>
+ 
+
+</body></html>
+                

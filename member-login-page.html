@@ -1,0 +1,559 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Member Login
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+  --text: #28002d;
+  --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+  --primary: #28002d;
+  --font-body: Fraunces;
+  --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+  --background: #fdfdf0;
+  --font-header: Inter;
+  --border-radius: 8px;
+}
+
+.rounded-default {
+  border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+  border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-header);
+}
+
+a {
+  color: var(--secondary);
+}
+
+a:hover {
+  color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: var(--border-radius);
+}
+
+.btn:focus-visible {
+  outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border-radius: 9999px;
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+  color: var(--text);
+  background-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: calc(var(--border-radius) * 2);
+  background-color: #ffffff;
+}
+
+.form-control {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.navbar {
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--secondary);
+}
+
+.alert-success {
+  color: hsl(from var(--primary) h s 20%);
+  border-color: hsl(from var(--primary) h s 85%);
+  background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+  color: hsl(from var(--primary) calc(h - 88) s 25%);
+  border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+  background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+  color: hsl(from var(--secondary) h s 20%);
+  border-color: hsl(from var(--secondary) h s 85%);
+  background-color: hsl(from var(--secondary) h s 92%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   /* Custom styles for login page */
+.otp-inputs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.otp-input {
+  width: 3rem;
+  height: 3.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: white;
+}
+
+.otp-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px hsl(from var(--primary) h s l / 0.2);
+  outline: none;
+}
+
+.phone-input-container {
+  display: flex;
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background-color: white;
+}
+
+.country-code {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  background-color: hsl(from var(--text) h s l / 0.05);
+  border-right: 1px solid hsl(from var(--text) h s l / 0.1);
+  font-weight: 500;
+  width: 60px;
+  justify-content: center;
+}
+
+.phone-input {
+  flex: 1;
+  border: none;
+  padding: 0.75rem;
+  outline: none;
+}
+
+.phone-input-container:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px hsl(from var(--primary) h s l / 0.2);
+}
+
+.state {
+  display: none;
+}
+
+.state.active {
+  display: block;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mode-toggle {
+  display: flex;
+  background-color: hsl(from var(--text) h s l / 0.05);
+  border-radius: var(--border-radius);
+  padding: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.mode-toggle button {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: calc(var(--border-radius) - 2px);
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.mode-toggle button.active {
+  background-color: white;
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+  </style>
+ </head>
+ <body class="bg-background min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a class="flex items-center" href="landing-page.html">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="flex-1 flex items-center justify-center p-4 md:p-6">
+   <div class="w-full max-w-md">
+    <div class="card shadow-md p-6 md:p-8">
+     <!-- Phone Number Entry State -->
+     <div class="state active" id="phone-state">
+      <div class="mode-toggle">
+       <button class="active" data-mode="signin" id="signin-mode-btn">
+        Sign In
+       </button>
+       <button data-mode="signup" id="signup-mode-btn">
+        Sign Up
+       </button>
+      </div>
+      <h1 class="text-2xl font-bold font-header text-center mb-2" id="form-title">
+       Member Sign In
+      </h1>
+      <p class="text-gray-600 text-center mb-6" id="form-subtitle">
+       Enter your phone number to sign in to your account.
+      </p>
+      <form id="phone-form">
+       <div class="mb-6">
+        <label class="block text-sm font-medium mb-2 sr-only" for="phone">
+         Phone Number
+        </label>
+        <div class="phone-input-container">
+         <div class="country-code">
+          +1
+         </div>
+         <input class="phone-input" id="phone" pattern="[0-9]{10}" placeholder="(555) 123-4567" required="" type="tel"/>
+        </div>
+       </div>
+       <button class="btn btn-primary w-full py-3" id="phone-submit-btn" type="submit">
+        Sign In
+       </button>
+      </form>
+     </div>
+     <!-- OTP Verification State -->
+     <div class="state" id="otp-state">
+      <h2 class="text-xl font-bold font-header text-center mb-2">
+       Verify your phone
+      </h2>
+      <p class="text-gray-600 text-center mb-6">
+       Enter the 6-digit code sent to
+       <span class="font-medium" id="phone-display">
+        +1 (555) 123-4567
+       </span>
+      </p>
+      <form id="otp-form">
+       <div class="mb-6">
+        <div class="otp-inputs">
+         <input class="otp-input" maxlength="1" pattern="[0-9]" required="" type="text"/>
+         <input class="otp-input" maxlength="1" pattern="[0-9]" required="" type="text"/>
+         <input class="otp-input" maxlength="1" pattern="[0-9]" required="" type="text"/>
+         <input class="otp-input" maxlength="1" pattern="[0-9]" required="" type="text"/>
+         <input class="otp-input" maxlength="1" pattern="[0-9]" required="" type="text"/>
+         <input class="otp-input" maxlength="1" pattern="[0-9]" required="" type="text"/>
+        </div>
+        <p class="text-center mt-4 text-sm">
+         <span class="text-gray-600">
+          Didn't receive a code?
+         </span>
+         <a class="text-primary font-medium ml-1" href="#">
+          Resend
+         </a>
+        </p>
+       </div>
+       <button class="btn btn-primary w-full py-3" type="submit">
+        Verify Code
+       </button>
+       <button class="btn btn-ghost w-full mt-3 flex items-center justify-center" id="back-to-phone" type="button">
+        <i class="h-4 w-4 mr-2" data-lucide="arrow-left">
+        </i>
+        Back
+       </button>
+      </form>
+     </div>
+     <!-- Welcome Message State (Sign Up only) -->
+     <div class="state" id="welcome-state">
+      <div class="text-center">
+       <img alt="MindRight Logo" class="h-10 w-auto mx-auto mb-6" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+       <h2 class="text-2xl font-bold font-header mb-4">
+        Welcome to MindRight Health!
+       </h2>
+       <p class="text-gray-600 mb-8">
+        You're one step closer to accessing personalized mental health coaching.
+       </p>
+       <div class="bg-gray-50 rounded-lg p-6 text-left space-y-4 mb-8">
+        <h3 class="font-bold text-center mb-4">
+         What to expect
+        </h3>
+        <div class="flex items-start">
+         <i class="h-6 w-6 text-primary mr-4 mt-1" data-lucide="user-check">
+         </i>
+         <div>
+          <h4 class="font-semibold">
+           Basic Information
+          </h4>
+          <p class="text-sm text-gray-600">
+           We'll ask a few questions to get to know you better.
+          </p>
+         </div>
+        </div>
+        <div class="flex items-start">
+         <i class="h-6 w-6 text-primary mr-4 mt-1" data-lucide="clipboard-list">
+         </i>
+         <div>
+          <h4 class="font-semibold">
+           Quick Review
+          </h4>
+          <p class="text-sm text-gray-600">
+           Choose your plan and coaching schedule.
+          </p>
+         </div>
+        </div>
+        <div class="flex items-start">
+         <i class="h-6 w-6 text-primary mr-4 mt-1" data-lucide="shield-check">
+         </i>
+         <div>
+          <h4 class="font-semibold">
+           Safe &amp; Secure
+          </h4>
+          <p class="text-sm text-gray-600">
+           Your information is always kept confidential.
+          </p>
+         </div>
+        </div>
+       </div>
+       <a class="btn btn-primary w-full py-3" href="enrollment-page.html">
+        Start Enrollment
+       </a>
+      </div>
+     </div>
+     <!-- Authentication Error State -->
+     <div class="state" id="error-state">
+      <div class="bg-red-50 border border-red-200 text-red-800 p-4 rounded-lg mb-6 flex items-start">
+       <i class="h-5 w-5 mr-3 flex-shrink-0 mt-0.5" data-lucide="alert-triangle">
+       </i>
+       <div>
+        <h3 class="font-medium">
+         Verification Failed
+        </h3>
+        <p class="text-sm">
+         The code you entered is incorrect or has expired. Please try again.
+        </p>
+       </div>
+      </div>
+      <button class="btn btn-primary w-full py-3" id="try-again-btn" type="button">
+       Try Again
+      </button>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer -->
+  <footer class="py-6 bg-white border-t border-gray-200">
+   <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+    <p>
+     © 2024 MindRight Health. All rights reserved.
+    </p>
+    <div class="mt-2 space-x-4">
+     <a class="hover:text-primary transition-colors" href="#">
+      Privacy Policy
+     </a>
+     <a class="hover:text-primary transition-colors" href="#">
+      Terms of Service
+     </a>
+     <a class="hover:text-primary transition-colors" href="#">
+      Help Center
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Scripts -->
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  lucide.createIcons();
+
+  let currentMode = 'signin'; // 'signin' or 'signup'
+  const states = {
+    phone: document.getElementById('phone-state'),
+    otp: document.getElementById('otp-state'),
+    welcome: document.getElementById('welcome-state'),
+    error: document.getElementById('error-state')
+  };
+
+  function showState(stateToShow) {
+    Object.values(states).forEach(state => state.classList.remove('active'));
+    states[stateToShow].classList.add('active');
+  }
+
+  // Mode Toggle Logic
+  const signinBtn = document.getElementById('signin-mode-btn');
+  const signupBtn = document.getElementById('signup-mode-btn');
+  const formTitle = document.getElementById('form-title');
+  const formSubtitle = document.getElementById('form-subtitle');
+  const phoneSubmitBtn = document.getElementById('phone-submit-btn');
+
+  function setMode(mode) {
+    currentMode = mode;
+    if (mode === 'signin') {
+      signinBtn.classList.add('active');
+      signupBtn.classList.remove('active');
+      formTitle.textContent = 'Member Sign In';
+      formSubtitle.textContent = 'Enter your phone number to sign in to your account.';
+      phoneSubmitBtn.textContent = 'Sign In';
+    } else {
+      signupBtn.classList.add('active');
+      signinBtn.classList.remove('active');
+      formTitle.textContent = 'Create Your Account';
+      formSubtitle.textContent = 'Enter your phone number to get started.';
+      phoneSubmitBtn.textContent = 'Continue';
+    }
+  }
+
+  signinBtn.addEventListener('click', () => setMode('signin'));
+  signupBtn.addEventListener('click', () => setMode('signup'));
+
+  // Form Submission Logic
+  document.getElementById('phone-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const phoneInput = document.getElementById('phone');
+    document.getElementById('phone-display').textContent = phoneInput.value || '+1 (555) 123-4567';
+    showState('otp');
+  });
+
+  document.getElementById('otp-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Simulate OTP verification
+    const isOtpCorrect = true; // In real app, this would be a server response
+    if (isOtpCorrect) {
+      if (currentMode === 'signin') {
+        window.location.href = 'member-dashboard.html';
+      } else {
+        showState('welcome');
+      }
+    } else {
+      showState('error');
+    }
+  });
+
+  // Back & Retry Buttons
+  document.getElementById('back-to-phone').addEventListener('click', () => showState('phone'));
+  document.getElementById('try-again-btn').addEventListener('click', () => showState('otp'));
+
+  // OTP input auto-advance
+  const otpInputs = document.querySelectorAll('.otp-input');
+  otpInputs.forEach((input, index) => {
+    input.addEventListener('input', () => {
+      if (input.value.length === 1 && index < otpInputs.length - 1) {
+        otpInputs[index + 1].focus();
+      }
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && input.value.length === 0 && index > 0) {
+        otpInputs[index - 1].focus();
+      }
+    });
+  });
+});
+  </script>
+ 
+
+</body></html>
+                

@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Admin Dashboard
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Tailwind Config -->
+  <script>
+   tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)",
+        secondary: "hsl(from var(--secondary) h s l)",
+        accent: "hsl(from var(--accent) h s l)",
+        background: "hsl(from var(--background) h s l)",
+        foreground: "hsl(from var(--text) h s l)",
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Fonts -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&display=swap');
+
+:root {
+  --text: #28002d;
+  --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+  --primary: #28002d;
+  --font-body: Fraunces;
+  --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+  --background: #fdfdf0;
+  --font-header: Inter;
+  --border-radius: 8px;
+}
+
+.rounded-default {
+  border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+  border-radius: calc(var(--border-radius) - 2px);
+}
+
+body {
+  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-header);
+}
+
+a {
+  color: var(--secondary);
+}
+
+a:hover {
+  color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  transition: all 0.2s ease;
+}
+
+.btn:focus-visible {
+  outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border-radius: 9999px;
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+  color: var(--text);
+  background-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: calc(var(--border-radius) * 2);
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.form-control {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.navbar {
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--secondary);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: hsl(from var(--text) h s l / 0.6);
+}
+
+.status-online {
+  background-color: #dcfce7;
+  color: #166534;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.status-busy {
+  background-color: #fee2e2;
+  color: #991b1b;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+ </head>
+ <body class="bg-background min-h-screen">
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a class="flex items-center" href="landing-page.html">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+    <!-- User Menu -->
+    <div class="relative">
+     <button class="flex items-center space-x-2 focus:outline-none" id="user-menu-button">
+      <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+       <i class="h-5 w-5 text-primary" data-lucide="user">
+       </i>
+      </div>
+      <span class="hidden md:inline-block font-medium">
+       Admin
+      </span>
+      <i class="h-4 w-4 text-gray-500" data-lucide="chevron-down">
+      </i>
+     </button>
+     <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden z-50" id="user-menu">
+      <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="/">
+       <i class="h-4 w-4 inline mr-2" data-lucide="log-out">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-6">
+   <!-- Header -->
+   <div class="mb-8">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+     <div>
+      <h1 class="text-3xl font-bold font-header text-gray-900 mb-2">
+       Operations Dashboard
+      </h1>
+      <p class="text-gray-600">
+       Monitor business performance and text message activity
+      </p>
+     </div>
+     <div class="flex flex-wrap items-center gap-3">
+      <select class="form-control py-2 px-4 text-sm" id="date-range-select">
+       <option>
+        Last 30 Days
+       </option>
+       <option>
+        Last 90 Days
+       </option>
+       <option>
+        Year to Date
+       </option>
+      </select>
+      <button class="btn btn-ghost py-2 px-4 flex items-center">
+       <i class="h-4 w-4 mr-2" data-lucide="refresh-cw">
+       </i>
+       <span>
+        Refresh
+       </span>
+      </button>
+      <a class="btn btn-primary py-2 px-4 flex items-center" href="admin-calendar.html">
+       <i class="h-4 w-4 mr-2" data-lucide="calendar">
+       </i>
+       <span>
+        View Calendar
+       </span>
+      </a>
+     </div>
+    </div>
+   </div>
+   <!-- Key Metrics Grid -->
+   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-8">
+    <!-- Total Subscribers -->
+    <div class="card p-4">
+     <div class="flex items-center justify-between mb-3">
+      <div class="p-2 bg-blue-50 rounded-lg">
+       <i class="h-5 w-5 text-blue-600" data-lucide="users">
+       </i>
+      </div>
+     </div>
+     <div>
+      <p class="text-xs text-gray-500 font-medium mb-1">
+       Total Subscribers
+      </p>
+      <div class="text-xl font-bold text-gray-900 mb-2">
+       1,248
+      </div>
+      <div class="flex items-center text-xs">
+       <span class="text-green-600 font-medium flex items-center">
+        <i class="h-3 w-3 mr-1" data-lucide="trending-up">
+        </i>
+        +8.7%
+       </span>
+       <span class="text-gray-500 ml-2">
+        vs last month
+       </span>
+      </div>
+     </div>
+    </div>
+    <!-- New Subscribers -->
+    <div class="card p-4">
+     <div class="flex items-center justify-between mb-3">
+      <div class="p-2 bg-emerald-50 rounded-lg">
+       <i class="h-5 w-5 text-emerald-600" data-lucide="user-plus">
+       </i>
+      </div>
+     </div>
+     <div>
+      <p class="text-xs text-gray-500 font-medium mb-1">
+       New Subscribers
+      </p>
+      <div class="text-xl font-bold text-gray-900 mb-2">
+       98
+      </div>
+      <div class="flex items-center text-xs">
+       <span class="text-green-600 font-medium flex items-center">
+        <i class="h-3 w-3 mr-1" data-lucide="trending-up">
+        </i>
+        +15
+       </span>
+       <span class="text-gray-500 ml-2">
+        this week
+       </span>
+      </div>
+     </div>
+    </div>
+    <!-- Revenue (MRR) -->
+    <div class="card p-4">
+     <div class="flex items-center justify-between mb-3">
+      <div class="p-2 bg-purple-50 rounded-lg">
+       <i class="h-5 w-5 text-purple-600" data-lucide="dollar-sign">
+       </i>
+      </div>
+     </div>
+     <div>
+      <p class="text-xs text-gray-500 font-medium mb-1">
+       Revenue (MRR)
+      </p>
+      <div class="text-xl font-bold text-gray-900 mb-2">
+       $42,580
+      </div>
+      <div class="flex items-center text-xs">
+       <span class="text-green-600 font-medium flex items-center">
+        <i class="h-3 w-3 mr-1" data-lucide="trending-up">
+        </i>
+        +12.3%
+       </span>
+       <span class="text-gray-500 ml-2">
+        vs last month
+       </span>
+      </div>
+     </div>
+    </div>
+    <!-- Coach Utilization -->
+    <div class="card p-4">
+     <div class="flex items-center justify-between mb-3">
+      <div class="p-2 bg-amber-50 rounded-lg">
+       <i class="h-5 w-5 text-amber-600" data-lucide="activity">
+       </i>
+      </div>
+     </div>
+     <div>
+      <p class="text-xs text-gray-500 font-medium mb-1">
+       Coach Utilization
+      </p>
+      <div class="text-xl font-bold text-gray-900 mb-2">
+       87.2%
+      </div>
+      <div class="flex items-center text-xs">
+       <span class="text-green-600 font-medium flex items-center">
+        <i class="h-3 w-3 mr-1" data-lucide="trending-up">
+        </i>
+        +3.5%
+       </span>
+       <span class="text-gray-500 ml-2">
+        vs last month
+       </span>
+      </div>
+     </div>
+    </div>
+    <!-- Average Member Rating -->
+    <div class="card p-4">
+     <div class="flex items-center justify-between mb-3">
+      <div class="p-2 bg-yellow-50 rounded-lg">
+       <i class="h-5 w-5 text-yellow-600" data-lucide="star">
+       </i>
+      </div>
+     </div>
+     <div>
+      <p class="text-xs text-gray-500 font-medium mb-1">
+       Avg. Member Rating
+      </p>
+      <div class="text-xl font-bold text-gray-900 mb-2">
+       4.8
+       <span class="text-sm text-gray-500 font-normal">
+        /5.0
+       </span>
+      </div>
+      <div class="flex items-center text-xs">
+       <span class="text-red-600 font-medium flex items-center">
+        <i class="h-3 w-3 mr-1" data-lucide="trending-down">
+        </i>
+        -0.2
+       </span>
+       <span class="text-gray-500 ml-2">
+        vs last month
+       </span>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Charts Section -->
+   <div class="dashboard-grid md:grid md:grid-cols-12 md:gap-4 mb-8">
+    <!-- Text Messages Chart (Primary Revenue Driver) -->
+    <div class="md:col-span-8 card p-6 mb-4 md:mb-0">
+     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+      <div>
+       <h2 class="text-xl font-bold font-header text-gray-900 mb-1">
+        Text Message Activity
+       </h2>
+       <p class="text-sm text-gray-600">
+        Primary revenue driver - incoming text volume
+       </p>
+      </div>
+      <div class="flex items-center space-x-4 mt-3 sm:mt-0">
+       <div class="flex items-center">
+        <div class="w-3 h-3 rounded-full bg-primary mr-2">
+        </div>
+        <span class="text-xs text-gray-600 font-medium">
+         This Month
+        </span>
+       </div>
+       <div class="flex items-center">
+        <div class="w-3 h-3 rounded-full bg-gray-300 mr-2">
+        </div>
+        <span class="text-xs text-gray-600 font-medium">
+         Last Month
+        </span>
+       </div>
+      </div>
+     </div>
+     <!-- Chart SVG -->
+     <div class="h-64 relative mb-6">
+      <svg class="w-full h-full" viewBox="0 0 800 200">
+       <!-- Grid lines -->
+       <defs>
+        <pattern height="40" id="grid" patternUnits="userSpaceOnUse" width="100">
+         <path d="M 100 0 L 0 0 0 40" fill="none" stroke="#f3f4f6" stroke-width="1">
+         </path>
+        </pattern>
+       </defs>
+       <rect fill="url(#grid)" height="100%" width="100%">
+       </rect>
+       <!-- Last month line -->
+       <path d="M50,160 L150,150 L250,140 L350,145 L450,135 L550,130 L650,125 L750,120" fill="none" stroke="#d1d5db" stroke-width="2">
+       </path>
+       <!-- Current month line -->
+       <path d="M50,140 L150,130 L250,115 L350,110 L450,100 L550,85 L650,75 L750,60" fill="none" stroke="var(--primary)" stroke-width="3">
+       </path>
+       <!-- Data points -->
+       <circle cx="150" cy="130" fill="var(--primary)" r="4">
+       </circle>
+       <circle cx="250" cy="115" fill="var(--primary)" r="4">
+       </circle>
+       <circle cx="350" cy="110" fill="var(--primary)" r="4">
+       </circle>
+       <circle cx="450" cy="100" fill="var(--primary)" r="4">
+       </circle>
+       <circle cx="550" cy="85" fill="var(--primary)" r="4">
+       </circle>
+       <circle cx="650" cy="75" fill="var(--primary)" r="4">
+       </circle>
+       <circle cx="750" cy="60" fill="var(--primary)" r="4">
+       </circle>
+      </svg>
+     </div>
+     <!-- Quick Stats -->
+     <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+      <div class="bg-gray-50 p-4 rounded-lg text-center">
+       <p class="text-xs text-gray-500 font-medium mb-1">
+        Today
+       </p>
+       <div class="text-lg font-bold text-gray-900">
+        1,247
+       </div>
+       <p class="text-xs text-green-600 font-medium mt-1">
+        +5.2%
+       </p>
+      </div>
+      <div class="bg-gray-50 p-4 rounded-lg text-center">
+       <p class="text-xs text-gray-500 font-medium mb-1">
+        This Week
+       </p>
+       <div class="text-lg font-bold text-gray-900">
+        8,934
+       </div>
+       <p class="text-xs text-green-600 font-medium mt-1">
+        +8.1%
+       </p>
+      </div>
+      <div class="bg-gray-50 p-4 rounded-lg text-center">
+       <p class="text-xs text-gray-500 font-medium mb-1">
+        This Month
+       </p>
+       <div class="text-lg font-bold text-gray-900">
+        35,147
+       </div>
+       <p class="text-xs text-green-600 font-medium mt-1">
+        +15.3%
+       </p>
+      </div>
+      <div class="bg-gray-50 p-4 rounded-lg text-center">
+       <p class="text-xs text-gray-500 font-medium mb-1">
+        Avg/Day
+       </p>
+       <div class="text-lg font-bold text-gray-900">
+        1,138
+       </div>
+       <p class="text-xs text-green-600 font-medium mt-1">
+        +12.7%
+       </p>
+      </div>
+     </div>
+    </div>
+    <!-- Revenue Breakdown -->
+    <div class="md:col-span-4 card p-6 mb-4 md:mb-0">
+     <div class="flex items-center justify-between mb-6">
+      <h2 class="text-lg font-bold font-header text-gray-900">
+       Revenue by Plan
+      </h2>
+      <span class="text-sm text-gray-500">
+       Monthly breakdown
+      </span>
+     </div>
+     <!-- Bar Chart -->
+     <div class="space-y-4 mb-6">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center">
+        <div class="w-4 h-4 bg-primary rounded mr-3">
+        </div>
+        <span class="text-sm text-gray-700">
+         $100 Plan
+        </span>
+       </div>
+       <div class="text-right">
+        <div class="text-lg font-bold text-gray-900">
+         $28,400
+        </div>
+        <div class="text-xs text-gray-500">
+         284 members
+        </div>
+       </div>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2">
+       <div class="bg-primary h-2 rounded-full" style="width: 67%">
+       </div>
+      </div>
+      <div class="flex items-center justify-between">
+       <div class="flex items-center">
+        <div class="w-4 h-4 bg-secondary rounded mr-3">
+        </div>
+        <span class="text-sm text-gray-700">
+         $50 Plan
+        </span>
+       </div>
+       <div class="text-right">
+        <div class="text-lg font-bold text-gray-900">
+         $8,950
+        </div>
+        <div class="text-xs text-gray-500">
+         179 members
+        </div>
+       </div>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2">
+       <div class="bg-secondary h-2 rounded-full" style="width: 21%">
+       </div>
+      </div>
+      <div class="flex items-center justify-between">
+       <div class="flex items-center">
+        <div class="w-4 h-4 bg-accent rounded mr-3">
+        </div>
+        <span class="text-sm text-gray-700">
+         $150 Plan
+        </span>
+       </div>
+       <div class="text-right">
+        <div class="text-lg font-bold text-gray-900">
+         $5,230
+        </div>
+        <div class="text-xs text-gray-500">
+         35 members
+        </div>
+       </div>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2">
+       <div class="bg-accent h-2 rounded-full" style="width: 12%">
+       </div>
+      </div>
+     </div>
+     <!-- Summary Stats -->
+     <div class="space-y-3">
+      <div class="bg-gray-50 p-3 rounded-lg text-center">
+       <div class="text-sm text-gray-500">
+        Total MRR
+       </div>
+       <div class="text-lg font-bold text-gray-900">
+        $42,580
+       </div>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-lg text-center">
+       <div class="text-sm text-gray-500">
+        Avg. per User
+       </div>
+       <div class="text-lg font-bold text-gray-900">
+        $85.50
+       </div>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-lg text-center">
+       <div class="text-sm text-gray-500">
+        Growth Rate
+       </div>
+       <div class="text-lg font-bold text-green-600">
+        +12.3%
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Coach Utilization Table -->
+   <div class="card p-6">
+    <div class="flex items-center justify-between mb-6">
+     <h2 class="text-lg font-bold font-header text-gray-900">
+      Coach Utilization
+     </h2>
+     <button class="text-sm text-primary hover:text-primary/80 font-medium">
+      View All Coaches
+     </button>
+    </div>
+    <div class="overflow-x-auto">
+     <table class="w-full">
+      <thead>
+       <tr class="border-b border-gray-100">
+        <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider pb-3">
+         Coach
+        </th>
+        <th class="text-center text-xs font-semibold text-gray-500 uppercase tracking-wider pb-3">
+         Utilization
+        </th>
+        <th class="text-center text-xs font-semibold text-gray-500 uppercase tracking-wider pb-3">
+         Members
+        </th>
+        <th class="text-center text-xs font-semibold text-gray-500 uppercase tracking-wider pb-3">
+         Rating
+        </th>
+        <th class="text-center text-xs font-semibold text-gray-500 uppercase tracking-wider pb-3">
+         Status
+        </th>
+       </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-50">
+       <tr class="hover:bg-gray-50 transition-colors">
+        <td class="py-4">
+         <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-sm font-semibold mr-3">
+           MC
+          </div>
+          <span class="font-medium text-gray-900">
+           Michael Chen
+          </span>
+         </div>
+        </td>
+        <td class="py-4 text-center">
+         <span class="text-green-600 font-semibold">
+          98%
+         </span>
+        </td>
+        <td class="py-4 text-center text-gray-700">
+         24
+        </td>
+        <td class="py-4 text-center">
+         <div class="flex items-center justify-center">
+          <i class="h-3 w-3 text-yellow-500 mr-1" data-lucide="star">
+          </i>
+          <span class="text-gray-900 font-medium">
+           4.9
+          </span>
+         </div>
+        </td>
+        <td class="py-4 text-center">
+         <span class="status-online flex items-center justify-center">
+          <div class="w-2 h-2 rounded-full bg-green-500 mr-2">
+          </div>
+          Checked in
+         </span>
+        </td>
+       </tr>
+       <tr class="hover:bg-gray-50 transition-colors">
+        <td class="py-4">
+         <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-sm font-semibold mr-3">
+           JW
+          </div>
+          <span class="font-medium text-gray-900">
+           Jessica Williams
+          </span>
+         </div>
+        </td>
+        <td class="py-4 text-center">
+         <span class="text-green-600 font-semibold">
+          92%
+         </span>
+        </td>
+        <td class="py-4 text-center text-gray-700">
+         22
+        </td>
+        <td class="py-4 text-center">
+         <div class="flex items-center justify-center">
+          <i class="h-3 w-3 text-yellow-500 mr-1" data-lucide="star">
+          </i>
+          <span class="text-gray-900 font-medium">
+           4.8
+          </span>
+         </div>
+        </td>
+        <td class="py-4 text-center">
+         <span class="status-online flex items-center justify-center">
+          <div class="w-2 h-2 rounded-full bg-green-500 mr-2">
+          </div>
+          Checked in
+         </span>
+        </td>
+       </tr>
+       <tr class="hover:bg-gray-50 transition-colors">
+        <td class="py-4">
+         <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-white text-sm font-semibold mr-3">
+           AR
+          </div>
+          <span class="font-medium text-gray-900">
+           Alex Rodriguez
+          </span>
+         </div>
+        </td>
+        <td class="py-4 text-center">
+         <span class="text-green-600 font-semibold">
+          91%
+         </span>
+        </td>
+        <td class="py-4 text-center text-gray-700">
+         20
+        </td>
+        <td class="py-4 text-center">
+         <div class="flex items-center justify-center">
+          <i class="h-3 w-3 text-yellow-500 mr-1" data-lucide="star">
+          </i>
+          <span class="text-gray-900 font-medium">
+           4.7
+          </span>
+         </div>
+        </td>
+        <td class="py-4 text-center">
+         <span class="status-busy flex items-center justify-center">
+          <div class="w-2 h-2 rounded-full bg-red-500 mr-2">
+          </div>
+          Not checked in
+         </span>
+        </td>
+       </tr>
+       <tr class="hover:bg-gray-50 transition-colors">
+        <td class="py-4">
+         <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center text-white text-sm font-semibold mr-3">
+           SL
+          </div>
+          <span class="font-medium text-gray-900">
+           Sarah Lee
+          </span>
+         </div>
+        </td>
+        <td class="py-4 text-center">
+         <span class="text-yellow-600 font-semibold">
+          78%
+         </span>
+        </td>
+        <td class="py-4 text-center text-gray-700">
+         16
+        </td>
+        <td class="py-4 text-center">
+         <div class="flex items-center justify-center">
+          <i class="h-3 w-3 text-yellow-500 mr-1" data-lucide="star">
+          </i>
+          <span class="text-gray-900 font-medium">
+           4.6
+          </span>
+         </div>
+        </td>
+        <td class="py-4 text-center">
+         <span class="status-online flex items-center justify-center">
+          <div class="w-2 h-2 rounded-full bg-green-500 mr-2">
+          </div>
+          Checked in
+         </span>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </div>
+  </main>
+  <!-- Scripts -->
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  // Initialize Lucide icons
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+
+  // User menu functionality
+  const userMenuButton = document.getElementById('user-menu-button');
+  const userMenu = document.getElementById('user-menu');
+
+  if (userMenuButton && userMenu) {
+    userMenuButton.addEventListener('click', function (event) {
+      event.stopPropagation();
+      userMenu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!userMenuButton.contains(event.target) && !userMenu.contains(event.target)) {
+        userMenu.classList.add('hidden');
+      }
+    });
+  }
+
+  // Simulate real-time updates
+  setInterval(() => {
+    const todayCount = document.querySelector('.stat-value');
+    if (todayCount && todayCount.textContent.includes('1,247')) {
+      const currentValue = parseInt(todayCount.textContent.replace(',', ''));
+      todayCount.textContent = (currentValue + Math.floor(Math.random() * 5)).toLocaleString();
+    }
+  }, 15000);
+});
+  </script>
+ 
+</body></html>
+                

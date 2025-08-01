@@ -1,0 +1,3297 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Admin Calendar View
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+    --text: #28002d;
+    --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+    --primary: #28002d;
+    --font-body: Fraunces;
+    --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+    --background: #fdfdf0;
+    --font-header: Inter;
+    --border-radius: 8px;
+}
+
+
+.rounded-default {
+    border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+    border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+    border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+    border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+    color: var(--text);
+    font-family: var(--font-body);
+    background-color: var(--background);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+    font-family: var(--font-header);
+}
+
+a {
+    color: var(--secondary);
+}
+
+a:hover {
+    color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+    font-weight: 600;
+    border-radius: var(--border-radius);
+}
+
+.btn:focus-visible {
+    outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+    color: #ffffff;
+    background-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+    color: #ffffff;
+    border-radius: 9999px;
+    background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+    color: var(--text);
+    background-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+    border: 1px solid hsl(from var(--text) h s l / 0.1);
+    border-radius: calc(var(--border-radius) * 2);
+    background-color: #ffffff;
+}
+
+.form-control {
+    border: 1px solid hsl(from var(--text) h s l / 0.1);
+    border-radius: var(--border-radius);
+    background-color: #ffffff;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+    border-color: var(--secondary);
+}
+
+.navbar {
+    background-color: #ffffff;
+}
+
+.nav-link {
+    color: var(--text);
+}
+
+.nav-link:hover {
+    color: var(--secondary);
+}
+
+.alert-success {
+    color: hsl(from var(--primary) h s 20%);
+    border-color: hsl(from var(--primary) h s 85%);
+    background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+    color: hsl(from var(--primary) calc(h - 88) s 25%);
+    border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+    background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+    color: hsl(from var(--secondary) h s 20%);
+    border-color: hsl(from var(--secondary) h s 85%);
+    background-color: hsl(from var(--secondary) h s 92%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   /* Custom styles for admin calendar */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: 100px repeat(5, 1fr);
+    background-color: hsl(from var(--text) h s l / 0.1);
+    border: 1px solid hsl(from var(--text) h s l / 0.1);
+}
+
+/* Touch-friendly mobile interactions */
+.touch-manipulation {
+    touch-action: manipulation;
+}
+
+.calendar-header, .calendar-cell, .time-slot-header {
+    background-color: white;
+    padding: 0.75rem;
+}
+
+.calendar-header {
+    text-align: center;
+    font-weight: 600;
+    border-bottom: 1px solid hsl(from var(--text) h s l / 0.1);
+}
+.time-slot-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border-right: 1px solid hsl(from var(--text) h s l / 0.1);
+}
+
+.calendar-cell {
+    border-bottom: 1px solid hsl(from var(--text) h s l / 0.1);
+    border-right: 1px solid hsl(from var(--text) h s l / 0.1);
+    min-height: 120px;
+    padding: 0.75rem;
+    vertical-align: top;
+}
+
+/* Simplified Coach Cards */
+.coach-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    position: relative;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.coach-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.coach-card.underutilized {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+
+
+
+.coach-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+.utilization-bar {
+    width: 100%;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    margin: 0.5rem 0;
+    overflow: hidden;
+}
+
+.utilization-fill {
+    height: 100%;
+    background: #10b981;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.coach-card.underutilized .utilization-fill {
+    background: #f59e0b;
+}
+
+
+
+.utilization-text {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    line-height: 20px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+}
+
+.status-indicator.checked-in {
+    background: #10b981;
+}
+
+.status-indicator.not-checked {
+    background: #ef4444;
+}
+
+
+
+.action-hint {
+    font-size: 0.6875rem;
+    color: #f59e0b;
+    font-weight: 500;
+    margin-top: 0.25rem;
+}
+
+.conflict-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+}
+
+/* Daily View Styles */
+.stat-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.stat-card.checked-in {
+    border-color: #10b981;
+    background: #f0fdf4;
+}
+
+.stat-card.not-checked {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.stat-card.total {
+    border-color: var(--primary);
+    background: #faf5ff;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+.coach-status-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+}
+
+.coach-status-item.needs-nudge {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.coach-info .coach-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.coach-meta {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-badge.checked-in {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.not-checked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+
+.nudge-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.nudge-btn:hover {
+    background: #dc2626;
+}
+
+.nudge-btn.secondary {
+    background: #f59e0b;
+}
+
+.nudge-btn.secondary:hover {
+    background: #d97706;
+}
+
+.coach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.coach-status-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.coach-status-card.checked-in {
+    border-color: #10b981;
+    background: #f0fdf4;
+}
+
+.coach-status-card.not-checked {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+
+
+.coach-status-card .coach-name {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.status-time {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+/* Monthly View Enhancements */
+.coverage-bar {
+    width: 100%;
+    height: 4px;
+    background: #e5e7eb;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+}
+
+.coverage-fill {
+    height: 100%;
+    background: #10b981;
+    border-radius: 2px;
+}
+
+.coverage-text {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.view-btn.active, .view-mode-btn.active {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Enhanced monthly view */
+.monthly-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.monthly-cell {
+    border-right: 1px solid hsl(from var(--text) h s l / 0.1);
+    border-bottom: 1px solid hsl(from var(--text) h s l / 0.1);
+    min-height: 100px;
+    padding: 0.5rem;
+}
+.monthly-cell:nth-child(7n) {
+    border-right: none;
+}
+
+/* Coach popover */
+#coach-popover {
+    display: none;
+    position: absolute;
+    z-index: 100;
+}
+
+/* Filter improvements */
+.form-control {
+    min-width: 140px;
+}
+
+#member-search {
+    min-width: 180px;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .calendar-grid {
+        font-size: 0.75rem;
+    }
+    
+    .coach-card {
+        padding: 0.75rem;
+    }
+    
+    .calendar-cell {
+        min-height: 100px;
+        padding: 0.5rem;
+    }
+    
+    .coach-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+    }
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   /* Calendar Grid Styles */
+.calendar-day-cell {
+    padding: 1.25rem 1rem;
+    border-right: 1px solid #e5e7eb;
+    min-height: 140px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.calendar-day-cell:last-child {
+    border-right: none;
+}
+
+.calendar-day-cell:hover {
+    background: #f9fafb;
+    box-shadow: inset 0 0 0 1px #d1d5db;
+}
+
+.calendar-day-cell.weekend {
+    background: #fafafa;
+}
+
+.calendar-day-cell.weekend:hover {
+    background: #f3f4f6;
+}
+
+/* Weekly calendar grid improvements */
+.weekly-calendar-grid {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.weekly-header-row {
+    border-bottom: 2px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.weekly-time-cell, .weekly-header-cell {
+    padding: 1rem;
+    font-weight: 600;
+    text-align: center;
+    color: #374151;
+    border-right: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.weekly-time-cell:last-child, .weekly-header-cell:last-child {
+    border-right: none;
+}
+
+.weekly-row {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.weekly-row:last-child {
+    border-bottom: none;
+}
+
+.day-summary {
+    text-align: center;
+}
+
+.coaches-count {
+    display: block;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.status-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 0.375rem;
+    margin-bottom: 0.75rem;
+}
+
+.status-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: 2px solid white;
+}
+
+.status-dot.checked {
+    background: #059669;
+}
+
+.status-dot.not-checked {
+    background: #dc2626;
+}
+
+
+
+.utilization-indicator {
+    padding: 0.375rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    border: 1px solid transparent;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.utilization-indicator.low {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.utilization-indicator.medium {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.utilization-indicator.high {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.conflict-indicator {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: #ef4444;
+    font-weight: 500;
+}
+
+/* Monthly View Styles */
+.monthly-day {
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    min-height: 100px;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.monthly-day:hover {
+    background: #f9fafb;
+}
+
+.monthly-day.weekend {
+    background: #fafafa;
+}
+
+.monthly-day.other-month {
+    background: #f3f4f6;
+    color: #9ca3af;
+}
+
+.monthly-day.current-day {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    border-width: 2px;
+}
+
+.day-number {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.day-metrics {
+    font-size: 0.75rem;
+}
+
+.day-metrics.future {
+    color: #6b7280;
+    font-style: italic;
+}
+
+.metric-bar {
+    width: 100%;
+    height: 4px;
+    background: #e5e7eb;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+}
+
+.coverage-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.coverage-fill.low {
+    background: #ef4444;
+}
+
+.coverage-fill.medium {
+    background: #f59e0b;
+}
+
+.coverage-fill.high {
+    background: #10b981;
+}
+
+.metric-text {
+    color: #6b7280;
+    font-size: 0.6875rem;
+}
+
+/* Daily View Styles */
+.stat-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.stat-card.checked-in {
+    border-color: #10b981;
+    background: #f0fdf4;
+}
+
+.stat-card.not-checked {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.stat-card.total {
+    border-color: var(--primary);
+    background: #faf5ff;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--text);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.coach-status-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.coach-status-item:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.coach-status-item.needs-nudge {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.coach-info .coach-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #374151;
+}
+
+.coach-meta {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.nudge-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nudge-btn:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+/* Remove old styles */
+.calendar-cell {
+    display: none;
+}
+
+.coach-card, .utilization-bar, .utilization-fill, 
+.utilization-text, .status-indicator, .action-hint, .conflict-badge {
+    display: none;
+}
+
+/* Custom Filter Styles */
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.filter-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.custom-select {
+    position: relative;
+    min-width: 140px;
+}
+
+.custom-select select {
+    appearance: none;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.custom-select select:hover {
+    border-color: #d1d5db;
+}
+
+.custom-select select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(40, 0, 45, 0.1);
+}
+
+.custom-select .select-arrow {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #6b7280;
+    pointer-events: none;
+}
+
+.clear-filters-btn {
+    background: #f3f4f6;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 1.25rem;
+}
+
+.clear-filters-btn:hover {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.clear-filters-btn i {
+    width: 14px;
+    height: 14px;
+}
+
+/* Clean Daily View Styles */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* Coach Row Layout */
+.coach-row {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+
+.coach-row:hover {
+    background: #f9fafb;
+}
+
+.coach-row.not-checked {
+    background: #fef2f2;
+}
+
+.coach-row.checked-in {
+    background: #f0fdf4;
+}
+
+
+
+/* Coach Info */
+.coach-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.coach-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #111827;
+    margin-bottom: 0.125rem;
+}
+
+.coach-meta {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+/* Removed status badges and action icons for cleaner design */
+
+/* Show More Toggle */
+.show-more-toggle {
+    width: 100%;
+    padding: 0.75rem;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 6px;
+    color: #6b7280;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.show-more-toggle:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+    color: #374151;
+}
+
+.show-more-toggle i {
+    width: 16px;
+    height: 16px;
+}
+
+/* Time Slot Sections */
+.time-slot-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.slot-header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.slot-title-main {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.total-coaches {
+    font-size: 0.875rem;
+    color: #6b7280;
+    background: #f9fafb;
+    padding: 0.375rem 0.75rem;
+    border-radius: 20px;
+    border: 1px solid #e5e7eb;
+}
+
+/* Coach Grid */
+.coaches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Individual Coach Cards */
+.coach-status-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.coach-status-card:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+}
+
+.coach-status-card.checked-in {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+.coach-status-card.not-checked {
+    border-color: #ef4444;
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+}
+
+
+
+.coach-avatar {
+    width: 40px;
+    height: 40px;
+    background: #f3f4f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.coach-status-card.checked-in .coach-avatar {
+    background: #dcfce7;
+    color: #065f46;
+}
+
+.coach-status-card.not-checked .coach-avatar {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+
+.coach-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.coach-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #374151;
+    margin-bottom: 0.25rem;
+}
+
+.coach-status {
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.coach-status-card.checked-in .coach-status {
+    color: #065f46;
+}
+
+.coach-status-card.not-checked .coach-status {
+    color: #991b1b;
+}
+
+
+
+.coach-members {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-bottom: 0.125rem;
+}
+
+.coach-last-active {
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+.coach-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.coach-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: rgba(0,0,0,0.05);
+    color: #6b7280;
+}
+
+.coach-action-btn:hover {
+    background: rgba(0,0,0,0.1);
+    transform: scale(1.05);
+}
+
+.coach-action-btn.nudge-coach {
+    background: #ef4444;
+    color: white;
+}
+
+.coach-action-btn.nudge-coach:hover {
+    background: #dc2626;
+}
+
+.coach-action-btn.view-profile:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.coach-action-btn i {
+    width: 14px;
+    height: 14px;
+}
+
+/* Show More Button */
+.show-more-coaches {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: 1 / -1;
+}
+
+.show-more-btn {
+    background: #f9fafb;
+    border: 2px dashed #d1d5db;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.show-more-btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+    color: #374151;
+}
+
+.show-more-btn i {
+    width: 16px;
+    height: 16px;
+}
+
+/* Slot Bulk Actions */
+.slot-bulk-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    border-top: 1px solid #f3f4f6;
+}
+
+.bulk-action-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.bulk-action-btn.nudge-slot {
+    background: #ef4444;
+    color: white;
+}
+
+.bulk-action-btn.nudge-slot:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+}
+
+.bulk-action-btn.export-slot {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+.bulk-action-btn.export-slot:hover {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.bulk-action-btn i {
+    width: 14px;
+    height: 14px;
+}
+
+.view-btn.active, .view-mode-btn.active {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Coach popover */
+#coach-popover {
+    display: none;
+    position: absolute;
+    z-index: 100;
+}
+
+/* Filter improvements */
+.form-control {
+    min-width: 140px;
+}
+
+#member-search {
+    min-width: 180px;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .calendar-day-cell {
+        padding: 0.75rem;
+        min-height: 100px;
+    }
+    
+    .coaches-count {
+        font-size: 1rem;
+    }
+    
+    .status-dot {
+        width: 20px;
+        height: 20px;
+        font-size: 0.625rem;
+    }
+    
+    .monthly-day {
+        min-height: 80px;
+        padding: 0.5rem;
+    }
+    
+    .summary-stat {
+        padding: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .coaches-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .coach-status-card {
+        padding: 0.75rem;
+    }
+    
+    .slot-bulk-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .bulk-action-btn {
+        justify-content: center;
+    }
+    
+    .filter-group {
+        width: 100%;
+    }
+    
+    .custom-select {
+        min-width: auto;
+        width: 100%;
+    }
+
+         /* Mobile header optimizations */
+     .container {
+         padding-left: 1rem;
+         padding-right: 1rem;
+     }
+     
+     /* Mobile navbar */
+     nav .container {
+         padding-left: 1rem;
+         padding-right: 1rem;
+     }
+    
+    /* Mobile calendar header */
+    .flex.flex-col.md\\:flex-row.items-center.justify-between.gap-4 {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .flex.items-center.gap-4 {
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+    }
+    
+    /* Mobile navigation controls */
+    .flex.items-center .p-2 {
+        padding: 0.75rem;
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    .flex.items-center .p-2 i {
+        width: 20px;
+        height: 20px;
+    }
+    
+    #current-period-display {
+        width: auto;
+        padding: 0.5rem;
+        text-align: center;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    
+    /* Mobile view toggle buttons */
+    .flex.bg-gray-100.rounded-lg.p-1.text-sm {
+        width: 100%;
+        padding: 0.25rem;
+    }
+    
+    .view-btn {
+        flex: 1;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.875rem;
+        min-height: 44px;
+    }
+    
+    /* Mobile legend */
+    .flex.flex-wrap.items-center.gap-4.mt-4.text-xs.text-gray-600 {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+    }
+    
+    .flex.items-center.gap-2 {
+        font-size: 0.875rem;
+    }
+    
+    .w-3.h-3 {
+        width: 1rem;
+        height: 1rem;
+    }
+    
+    /* Mobile weekly calendar grid */
+    .weekly-calendar-grid {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .grid.grid-cols-8 {
+        min-width: 768px;
+    }
+    
+    .weekly-header-cell, .weekly-time-cell {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+        min-width: 80px;
+    }
+    
+    .calendar-day-cell {
+        padding: 0.5rem;
+        min-height: 120px;
+        min-width: 100px;
+    }
+    
+    .coaches-count {
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .status-breakdown {
+        gap: 0.25rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .status-dot {
+        width: 24px;
+        height: 24px;
+        font-size: 0.75rem;
+    }
+    
+    .utilization-indicator {
+        font-size: 0.625rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    /* Mobile daily view optimizations */
+    .grid.grid-cols-3 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .grid.grid-cols-3 > div {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 1rem;
+    }
+    
+    .grid.grid-cols-3 > div:last-child {
+        border-bottom: none;
+    }
+    
+    .text-2xl {
+        font-size: 1.75rem;
+    }
+    
+    /* Mobile coach list */
+    .coach-row {
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .coach-name {
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .coach-meta {
+        font-size: 0.875rem;
+    }
+    
+    /* Mobile time slot sections */
+    .time-slot-section {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .slot-title-main {
+        font-size: 1.125rem;
+    }
+    
+         /* Mobile filters */
+     .daily-only-filters {
+         flex-direction: column;
+         align-items: stretch;
+         gap: 1rem;
+     }
+     
+     .flex.flex-wrap.items-center.gap-3 {
+         flex-direction: column;
+         align-items: stretch;
+         gap: 0.75rem;
+     }
+     
+     .filter-group {
+         width: 100%;
+     }
+     
+     .custom-select {
+         width: 100%;
+         min-width: auto;
+     }
+     
+     .clear-filters-btn {
+         margin-top: 0;
+         width: 100%;
+         justify-content: center;
+     }
+
+     /* Mobile monthly view optimizations */
+     .monthly-grid {
+         gap: 1px;
+         background: #e5e7eb;
+         border-radius: 0.5rem;
+         overflow: hidden;
+     }
+     
+     .monthly-day {
+         min-height: 80px;
+         padding: 0.5rem;
+         background: white;
+         border: none;
+         margin: 0;
+     }
+     
+     .monthly-day.current-day {
+         border: 2px solid #3b82f6;
+         margin: -1px;
+         position: relative;
+         z-index: 1;
+     }
+     
+     /* Monthly header */
+     #monthly-view .border-b.border-gray-200.p-6 {
+         padding: 1rem;
+         flex-direction: column;
+         align-items: flex-start;
+         gap: 0.75rem;
+     }
+     
+     #monthly-view .flex.items-center.justify-between {
+         flex-direction: column;
+         align-items: flex-start;
+         width: 100%;
+         gap: 0.5rem;
+     }
+     
+     #monthly-view h3 {
+         font-size: 1.25rem;
+     }
+     
+     #monthly-view .text-sm.text-gray-500 {
+         font-size: 0.875rem;
+     }
+     
+     /* Day header cells */
+     .monthly-grid > div:nth-child(-n+7) {
+         padding: 0.5rem 0.25rem;
+         font-size: 0.75rem;
+         text-align: center;
+         background: #f9fafb;
+         border: none;
+     }
+     
+     /* Day numbers */
+     .monthly-day .text-sm {
+         font-size: 1rem;
+         font-weight: 600;
+         margin-bottom: 0.25rem;
+     }
+     
+     /* Coverage bars */
+     .coverage-bar {
+         height: 3px;
+         margin-bottom: 0.25rem;
+         border-radius: 2px;
+     }
+     
+     .coverage-text {
+         font-size: 0.625rem;
+         line-height: 1.2;
+     }
+     
+     /* Mobile utilization summary */
+     .flex.items-center.gap-3 .text-sm.text-gray-600 {
+         font-size: 0.875rem;
+         text-align: center;
+         width: 100%;
+     }
+}
+
+@media (max-width: 640px) {
+         /* Extra small mobile optimizations */
+     .container {
+         padding-left: 0.75rem;
+         padding-right: 0.75rem;
+     }
+     
+     /* Better mobile card spacing */
+     .bg-white.rounded-lg.shadow-sm {
+         margin-left: -0.25rem;
+         margin-right: -0.25rem;
+         border-radius: 0.75rem;
+     }
+     
+     main.container {
+         padding-left: 0.5rem;
+         padding-right: 0.5rem;
+     }
+    
+    /* Smaller header text */
+    .text-2xl {
+        font-size: 1.5rem;
+    }
+    
+    h1.text-2xl {
+        font-size: 1.75rem;
+    }
+    
+    /* Compact navigation */
+    .flex.items-center .p-2 {
+        padding: 0.5rem;
+        min-width: 40px;
+        min-height: 40px;
+    }
+    
+    #current-period-display {
+        font-size: 0.875rem;
+        padding: 0.25rem;
+    }
+    
+    /* Ultra compact calendar grid */
+    .grid.grid-cols-8 {
+        min-width: 640px;
+    }
+    
+    .weekly-header-cell, .weekly-time-cell {
+        padding: 0.375rem;
+        font-size: 0.6875rem;
+        min-width: 70px;
+    }
+    
+    .calendar-day-cell {
+        padding: 0.375rem;
+        min-height: 100px;
+        min-width: 85px;
+    }
+    
+    .coaches-count {
+        font-size: 0.75rem;
+        margin-bottom: 0.125rem;
+    }
+    
+    .status-dot {
+        width: 20px;
+        height: 20px;
+        font-size: 0.625rem;
+    }
+    
+    .utilization-indicator {
+        font-size: 0.5rem;
+        padding: 0.125rem 0.375rem;
+    }
+    
+    /* Compact daily stats */
+    .text-2xl {
+        font-size: 1.5rem;
+    }
+    
+    .text-xs {
+        font-size: 0.625rem;
+    }
+    
+    /* More compact coach cards */
+    .coach-status-card {
+        padding: 0.5rem;
+        gap: 0.75rem;
+    }
+    
+    .coach-avatar {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .coach-action-btn {
+        width: 28px;
+        height: 28px;
+    }
+    
+    /* Compact time slot sections */
+    .time-slot-section {
+        padding: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .slot-title-main {
+        font-size: 1rem;
+    }
+    
+         /* Mobile modal adjustments */
+     .fixed.inset-0 {
+         padding: 1rem;
+     }
+     
+     .card.max-w-md {
+         max-width: 100%;
+         width: 100%;
+     }
+
+     /* Extra compact monthly view for small screens */
+     .monthly-grid {
+         gap: 0.5px;
+     }
+     
+     .monthly-day {
+         min-height: 60px;
+         padding: 0.25rem;
+     }
+     
+     /* Compact day headers */
+     .monthly-grid > div:nth-child(-n+7) {
+         padding: 0.375rem 0.125rem;
+         font-size: 0.625rem;
+         font-weight: 600;
+     }
+     
+     /* Very compact day numbers and text */
+     .monthly-day .text-sm {
+         font-size: 0.875rem;
+         margin-bottom: 0.125rem;
+     }
+     
+     .coverage-bar {
+         height: 2px;
+         margin-bottom: 0.125rem;
+     }
+     
+     .coverage-text {
+         font-size: 0.5rem;
+         line-height: 1.1;
+     }
+     
+     /* Compact monthly header */
+     #monthly-view .border-b.border-gray-200.p-6 {
+         padding: 0.75rem;
+     }
+     
+     #monthly-view h3 {
+         font-size: 1.125rem;
+     }
+     
+     #monthly-view .text-sm.text-gray-500 {
+         font-size: 0.75rem;
+     }
+     
+     /* Better touch targets for monthly days */
+     .monthly-day {
+         cursor: pointer;
+         transition: all 0.15s ease;
+         touch-action: manipulation;
+     }
+     
+     .monthly-day:active {
+         background: #f3f4f6;
+         transform: scale(0.98);
+     }
+}
+  </style>
+ </head>
+ <body class="bg-background min-h-screen">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a class="flex items-center" href="/">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+    <!-- User Menu -->
+    <div class="relative">
+     <button class="flex items-center space-x-2 focus:outline-none p-2 md:p-0 touch-manipulation" id="user-menu-button">
+      <div class="w-10 h-10 md:w-8 md:h-8 rounded-full bg-primary/10 flex items-center justify-center">
+       <i class="h-6 w-6 md:h-5 md:w-5 text-primary" data-lucide="user">
+       </i>
+      </div>
+      <span class="hidden md:inline-block font-medium">
+       Admin
+      </span>
+      <i class="h-5 w-5 md:h-4 md:w-4 text-gray-500" data-lucide="chevron-down">
+      </i>
+     </button>
+     <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden z-50" id="user-menu">
+      <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="/">
+       <i class="h-4 w-4 inline mr-2" data-lucide="log-out">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-6">
+   <div class="mb-6">
+    <a class="inline-flex items-center text-primary hover:underline p-2 md:p-0 touch-manipulation" href="admin-dashboard.html">
+     <i class="h-5 w-5 md:h-4 md:w-4 mr-2" data-lucide="arrow-left">
+     </i>
+     <span class="text-base md:text-sm">Back to Dashboard</span>
+    </a>
+   </div>
+   <!-- Calendar Header -->
+   <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+     <h1 class="text-2xl font-bold font-header text-center md:text-left">
+      Coaching Calendar
+     </h1>
+     <div class="flex items-center gap-4 w-full md:w-auto">
+      <div class="flex items-center justify-center flex-1 md:flex-initial">
+       <button class="p-2 hover:bg-gray-100 rounded-md touch-manipulation" id="prev-period-btn">
+        <i class="h-5 w-5" data-lucide="chevron-left">
+        </i>
+       </button>
+       <span class="font-semibold text-center min-w-0 px-2 md:w-48" id="current-period-display">
+        July 21-25, 2025
+       </span>
+       <button class="p-2 hover:bg-gray-100 rounded-md touch-manipulation" id="next-period-btn">
+        <i class="h-5 w-5" data-lucide="chevron-right">
+        </i>
+       </button>
+      </div>
+      <div class="flex bg-gray-100 rounded-lg p-1 text-sm w-full md:w-auto">
+       <button class="view-btn px-3 py-1 rounded-md flex-1 md:flex-initial touch-manipulation" data-view="daily">
+        Daily
+       </button>
+       <button class="view-btn active px-3 py-1 rounded-md flex-1 md:flex-initial touch-manipulation" data-view="weekly">
+        Weekly
+       </button>
+       <button class="view-btn px-3 py-1 rounded-md flex-1 md:flex-initial touch-manipulation" data-view="monthly">
+        Monthly
+       </button>
+      </div>
+      </div>
+     </div>
+    
+    <!-- Filters and Search - Only for Daily View -->
+    <div class="daily-only-filters flex flex-col md:flex-row items-center justify-between gap-4 mt-4 pt-4 border-t border-gray-200" style="display: none;">
+     <div class="flex flex-wrap items-center gap-3">
+      <!-- Coach Search -->
+      <div class="filter-group">
+       <label class="filter-label">Search Coaches</label>
+       <div class="custom-select" style="min-width: 200px;">
+        <input class="form-control" id="coach-search" placeholder="Search by name..." style="width: 100%; border: 2px solid #e5e7eb; border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.875rem;" type="text"/>
+       </div>
+      </div>
+      
+      <!-- Status Filter -->
+      <div class="filter-group">
+       <label class="filter-label">Status</label>
+       <div class="custom-select">
+        <select id="status-filter">
+         <option value="">All Statuses</option>
+         <option value="checked-in">Checked In</option>
+         <option value="not-checked">Not Checked In</option>
+        </select>
+        <i class="select-arrow" data-lucide="chevron-down"></i>
+    </div>
+      </div>
+      
+      <!-- Utilization Filter -->
+      <div class="filter-group">
+       <label class="filter-label">Utilization</label>
+       <div class="custom-select">
+        <select id="utilization-filter">
+         <option value="">All Utilization</option>
+         <option value="low">Low (&lt; 60%)</option>
+         <option value="medium">Medium (60-85%)</option>
+         <option value="high">High (&gt; 85%)</option>
+        </select>
+        <i class="select-arrow" data-lucide="chevron-down"></i>
+       </div>
+      </div>
+      
+      <!-- Clear Filters -->
+      <button class="clear-filters-btn" id="clear-filters">
+       <i data-lucide="x"></i>
+       Clear
+       </button>
+     </div>
+     </div>
+    
+    <div class="flex flex-wrap items-center gap-4 mt-4 text-xs text-gray-600 md:text-xs">
+     <span class="font-semibold text-sm md:text-xs">
+      Legend:
+     </span>
+     <div class="flex items-center gap-2">
+      <span class="w-4 h-4 md:w-3 md:h-3 bg-green-500 rounded-full">
+      </span>
+      <span class="text-sm md:text-xs">
+       Checked In
+      </span>
+     </div>
+
+     <div class="flex items-center gap-2">
+      <span class="w-4 h-4 md:w-3 md:h-3 bg-red-500 rounded-full">
+      </span>
+      <span class="text-sm md:text-xs">
+       Not Checked In
+      </span>
+     </div>
+    </div>
+   </div>
+   <!-- Calendar Views -->
+   <div id="calendar-views-container">
+    <!-- Weekly View -->
+    <div class="calendar-view" id="weekly-view">
+     <!-- Mobile scroll hint -->
+     <div class="block md:hidden bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4 text-sm text-blue-700">
+      <div class="flex items-center gap-2">
+       <i class="h-4 w-4" data-lucide="arrow-left-right"></i>
+       <span>Swipe left/right to view all days</span>
+      </div>
+     </div>
+     <div class="weekly-calendar-grid">
+      <div class="grid grid-cols-8 weekly-header-row">
+       <div class="weekly-header-cell">Time</div>
+       <div class="weekly-header-cell">Mon 21</div>
+       <div class="weekly-header-cell">Tue 22</div>
+       <div class="weekly-header-cell">Wed 23</div>
+       <div class="weekly-header-cell">Thu 24</div>
+       <div class="weekly-header-cell">Fri 25</div>
+       <div class="weekly-header-cell">Sat 26</div>
+       <div class="weekly-header-cell">Sun 27</div>
+      </div>
+      
+      <!-- 5-7 PM Row -->
+      <div class="grid grid-cols-8 weekly-row">
+       <div class="weekly-time-cell">5-7 PM</div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">12 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked" title="8 checked in">8</span>
+          <span class="status-dot not-checked" title="4 not checked in">4</span>
+      </div>
+         <div class="utilization-indicator medium">78% capacity</div>
+      </div>
+      </div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">15 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">11</span>
+          <span class="status-dot not-checked">4</span>
+      </div>
+         <div class="utilization-indicator high">92% capacity</div>
+      </div>
+      </div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">18 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">9</span>
+          <span class="status-dot not-checked">9</span>
+       </div>
+         <div class="utilization-indicator high">105% capacity</div>
+      </div>
+      </div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">14 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">12</span>
+          <span class="status-dot not-checked">2</span>
+       </div>
+         <div class="utilization-indicator high">87% capacity</div>
+      </div>
+      </div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">8 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">6</span>
+          <span class="status-dot not-checked">2</span>
+       </div>
+         <div class="utilization-indicator low">45% capacity</div>
+      </div>
+      </div>
+       <div class="calendar-day-cell weekend">
+        <div class="day-summary">
+         <span class="coaches-count">6 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">4</span>
+          <span class="status-dot not-checked">2</span>
+      </div>
+         <div class="utilization-indicator low">35% capacity</div>
+      </div>
+      </div>
+       <div class="calendar-day-cell weekend">
+        <div class="day-summary">
+         <span class="coaches-count">4 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">3</span>
+          <span class="status-dot not-checked">1</span>
+       </div>
+         <div class="utilization-indicator low">25% capacity</div>
+      </div>
+      </div>
+     </div>
+      
+      <!-- 7-9 PM Row -->
+      <div class="grid grid-cols-8 weekly-row">
+       <div class="weekly-time-cell">7-9 PM</div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">16 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">10</span>
+          <span class="status-dot not-checked">6</span>
+    </div>
+         <div class="utilization-indicator high">89% capacity</div>
+       </div>
+       </div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">19 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">14</span>
+          <span class="status-dot not-checked">5</span>
+       </div>
+         <div class="utilization-indicator high">95% capacity</div>
+       </div>
+       </div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">11 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">8</span>
+          <span class="status-dot not-checked">3</span>
+       </div>
+         <div class="utilization-indicator medium">73% capacity</div>
+       </div>
+       </div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">13 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">11</span>
+          <span class="status-dot not-checked">2</span>
+       </div>
+         <div class="utilization-indicator high">86% capacity</div>
+        </div>
+        </div>
+       <div class="calendar-day-cell">
+        <div class="day-summary">
+         <span class="coaches-count">7 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">5</span>
+          <span class="status-dot not-checked">2</span>
+       </div>
+         <div class="utilization-indicator low">47% capacity</div>
+        </div>
+        </div>
+       <div class="calendar-day-cell weekend">
+        <div class="day-summary">
+         <span class="coaches-count">5 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">4</span>
+          <span class="status-dot not-checked">1</span>
+       </div>
+         <div class="utilization-indicator low">31% capacity</div>
+        </div>
+       </div>
+       <div class="calendar-day-cell weekend">
+        <div class="day-summary">
+         <span class="coaches-count">3 coaches</span>
+         <div class="status-breakdown">
+          <span class="status-dot checked">2</span>
+          <span class="status-dot not-checked">1</span>
+        </div>
+         <div class="utilization-indicator low">20% capacity</div>
+       </div>
+        </div>
+       </div>
+      </div>
+     </div>
+
+    <!-- Daily View -->
+    <div class="calendar-view hidden" id="daily-view">
+     <div class="bg-white rounded-lg shadow-sm">
+      <!-- Header -->
+      <div class="border-b border-gray-200 p-6">
+       <div class="flex items-center justify-between">
+        <div>
+         <h3 class="text-xl font-semibold text-gray-900">Today's Coaches</h3>
+         <p class="text-sm text-gray-500 mt-1">Monday, July 21, 2025</p>
+    </div>
+        <div class="flex items-center gap-3">
+        </div>
+       </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-3 border-b border-gray-200">
+       <div class="p-4 text-center border-r border-gray-200">
+        <div class="text-2xl font-bold text-green-600">18</div>
+        <div class="text-xs text-gray-500 uppercase tracking-wide">Checked In</div>
+       </div>
+       <div class="p-4 text-center border-r border-gray-200">
+        <div class="text-2xl font-bold text-red-600">8</div>
+        <div class="text-xs text-gray-500 uppercase tracking-wide">Need Nudge</div>
+       </div>
+
+       <div class="p-4 text-center">
+        <div class="text-2xl font-bold text-gray-900">26</div>
+        <div class="text-xs text-gray-500 uppercase tracking-wide">Total</div>
+       </div>
+      </div>
+
+      <!-- Coach List -->
+      <div class="divide-y divide-gray-200">
+       <!-- 5-7 PM Section -->
+       <div class="p-6">
+        <div class="flex items-center justify-between mb-4">
+         <h4 class="font-medium text-gray-900">5-7 PM Slot</h4>
+         <span class="text-sm text-gray-500">12 coaches</span>
+        </div>
+        
+        <div class="space-y-3">
+         <!-- All 5-7PM Coaches -->
+         <div class="coach-row checked-in" data-coach-id="1" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">M. Chen</div>
+           <div class="coach-meta">3 members • Active 2h ago</div>
+          </div>
+         </div>
+         
+         <div class="coach-row checked-in" data-coach-id="3" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">A. Johnson</div>
+           <div class="coach-meta">2 members • Active 1h ago</div>
+          </div>
+         </div>
+         
+         <div class="coach-row not-checked" data-coach-id="2" data-status="not-checked">
+          <div class="coach-info">
+           <div class="coach-name">J. Williams</div>
+           <div class="coach-meta">4 members • Last seen yesterday</div>
+          </div>
+         </div>
+
+         
+         <div class="coach-row checked-in" data-coach-id="5" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">K. Miller</div>
+           <div class="coach-meta">6 members • Active 3h ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="6" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">S. Garcia</div>
+           <div class="coach-meta">3 members • Active 30m ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="7" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">D. Rodriguez</div>
+           <div class="coach-meta">5 members • Active 15m ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row not-checked" data-coach-id="8" data-status="not-checked">
+          <div class="coach-info">
+           <div class="coach-name">L. Anderson</div>
+           <div class="coach-meta">2 members • Last seen this morning</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="9" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">T. Thompson</div>
+           <div class="coach-meta">4 members • Active 1h ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="10" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">M. White</div>
+           <div class="coach-meta">3 members • Active 2h ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="11" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">C. Harris</div>
+           <div class="coach-meta">2 members • Active 45m ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="12" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">E. Davis</div>
+           <div class="coach-meta">4 members • Active 2h ago</div>
+          </div>
+         </div>
+        </div>
+       </div>
+
+       <!-- 7-9 PM Section -->
+       <div class="p-6">
+        <div class="flex items-center justify-between mb-4">
+         <h4 class="font-medium text-gray-900">7-9 PM Slot</h4>
+         <span class="text-sm text-gray-500">16 coaches</span>
+        </div>
+        
+        <div class="space-y-3">
+         <div class="coach-row checked-in" data-coach-id="13" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">L. Davis</div>
+           <div class="coach-meta">4 members • Active 45m ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row not-checked" data-coach-id="14" data-status="not-checked">
+          <div class="coach-info">
+           <div class="coach-name">P. Wilson</div>
+           <div class="coach-meta">3 members • Last seen this morning</div>
+          </div>
+         </div>
+
+         <div class="coach-row not-checked" data-coach-id="15" data-status="not-checked">
+          <div class="coach-info">
+           <div class="coach-name">N. Clark</div>
+           <div class="coach-meta">5 members • Last seen yesterday</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="16" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">G. Lewis</div>
+           <div class="coach-meta">2 members • Active 30m ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row not-checked" data-coach-id="17" data-status="not-checked">
+          <div class="coach-info">
+           <div class="coach-name">H. Walker</div>
+           <div class="coach-meta">4 members • Last seen this morning</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="18" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">I. Hall</div>
+           <div class="coach-meta">3 members • Active 1h ago</div>
+          </div>
+         </div>
+
+
+
+         <div class="coach-row checked-in" data-coach-id="20" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">K. Young</div>
+           <div class="coach-meta">6 members • Active 2h ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row not-checked" data-coach-id="21" data-status="not-checked">
+          <div class="coach-info">
+           <div class="coach-name">L. King</div>
+           <div class="coach-meta">3 members • Last seen yesterday</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="22" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">M. Wright</div>
+           <div class="coach-meta">4 members • Active 1h ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="23" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">N. Lopez</div>
+           <div class="coach-meta">5 members • Active 3h ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="24" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">O. Hill</div>
+           <div class="coach-meta">2 members • Active 45m ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="25" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">P. Scott</div>
+           <div class="coach-meta">3 members • Active 30m ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="26" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">Q. Green</div>
+           <div class="coach-meta">4 members • Active 1h ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row checked-in" data-coach-id="27" data-status="checked-in">
+          <div class="coach-info">
+           <div class="coach-name">R. Baker</div>
+           <div class="coach-meta">2 members • Active 2h ago</div>
+          </div>
+         </div>
+
+         <div class="coach-row not-checked" data-coach-id="28" data-status="not-checked">
+          <div class="coach-info">
+           <div class="coach-name">O. Adams</div>
+           <div class="coach-meta">6 members • Last seen this morning</div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+
+     <!-- Coach Stats Popup Modal -->
+     <div class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4" id="coach-stats-modal">
+           <div class="card max-w-md w-full">
+      <div class="p-6">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-4">
+         <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-semibold text-lg" id="coach-avatar">
+           S
+          </div>
+          <div>
+           <h3 class="font-semibold text-lg" id="coach-modal-name">Sarah Johnson</h3>
+           <p class="text-sm text-gray-500" id="coach-modal-status">Checked In</p>
+          </div>
+         </div>
+         <button class="text-gray-400 hover:text-gray-600" onclick="closeCoachModal()">
+          <i class="w-5 h-5" data-lucide="x"></i>
+         </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="space-y-4">
+         <!-- Current Utilization Level -->
+         <div class="p-4 rounded-lg border-2" id="utilization-level-card">
+          <p class="text-sm text-gray-600 mb-1">Current Utilization Level</p>
+          <p class="text-2xl font-bold" id="utilization-level-text">Medium (75%)</p>
+          <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+           <div class="h-3 rounded-full transition-all duration-300" id="utilization-level-bar" style="width: 75%"></div>
+          </div>
+         </div>
+         
+         <!-- Current vs Last Month Check-ins -->
+         <div class="grid grid-cols-2 gap-4">
+          <div class="card p-4">
+           <p class="text-sm text-gray-600 mb-1">Current Month Check-ins</p>
+           <p class="text-2xl font-bold text-primary" id="current-month-stat">62%</p>
+           <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+            <div class="bg-primary h-2 rounded-full" id="current-month-bar" style="width: 62%"></div>
+           </div>
+          </div>
+          <div class="card p-4">
+           <p class="text-sm text-gray-600 mb-1">Last Month Check-ins</p>
+           <p class="text-2xl font-bold text-primary" id="last-month-stat">68%</p>
+           <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+            <div class="bg-primary h-2 rounded-full" id="last-month-bar" style="width: 68%"></div>
+           </div>
+          </div>
+         </div>
+
+         <!-- Total Check-ins -->
+         <div class="card p-4">
+          <p class="text-sm text-gray-600 mb-1">Total Check-ins (Last 90 Days)</p>
+          <p class="text-2xl font-bold text-secondary" id="total-checkins-stat">63/90</p>
+          <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+           <div class="bg-secondary h-2 rounded-full" id="total-checkins-bar" style="width: 70%"></div>
+          </div>
+         </div>
+
+         <!-- Member Info -->
+         <div class="border-t pt-4">
+          <p class="text-sm text-gray-600 mb-2">Assigned Members</p>
+          <p class="font-medium" id="assigned-members">4 active members</p>
+          <p class="text-sm text-gray-500 mt-1" id="last-activity">Last activity: 2 hours ago</p>
+         </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3 mt-6">
+         <button class="flex-1 btn btn-secondary py-2 px-4" id="nudge-coach-modal">
+          <i class="w-4 h-4 inline mr-2" data-lucide="send"></i>
+          Send Nudge
+         </button>
+         <button class="flex-1 btn btn-ghost border border-gray-300 py-2 px-4" onclick="closeCoachModal()">
+          Close
+         </button>
+        </div>
+       </div>
+      </div>
+     ⠀</div>
+   </div>
+
+    <!-- Monthly View -->
+    <div class="calendar-view hidden" id="monthly-view">
+     <!-- Mobile monthly view hint -->
+     <div class="block md:hidden bg-purple-50 border border-purple-200 rounded-lg p-3 mb-4 text-sm text-purple-700">
+      <div class="flex items-center gap-2">
+       <i class="h-4 w-4" data-lucide="calendar-days"></i>
+       <span>Tap any day to view detailed coach information</span>
+      </div>
+     </div>
+     
+     <div class="bg-white rounded-lg shadow-sm">
+     <!-- Header -->
+     <div class="border-b border-gray-200 p-6">
+      <div class="flex items-center justify-between">
+       <div>
+        <h3 class="text-xl font-semibold text-gray-900">July 2025</h3>
+        <p class="text-sm text-gray-500 mt-1">Coach utilization overview</p>
+       </div>
+       <div class="flex items-center gap-3">
+        <div class="text-sm text-gray-600 bg-green-50 px-3 py-2 rounded-lg border border-green-200">
+         <span class="font-medium block md:inline">Overall:</span>
+         <span class="text-green-600 font-medium">82% utilization</span>
+       </div>
+       </div>
+       </div>
+       </div>
+     
+     <!-- Calendar Grid -->
+     <div class="monthly-grid">
+      <!-- Header Days -->
+      <div class="p-3 bg-gray-50 font-medium text-center text-sm text-gray-700 border-b border-gray-200">
+       <span class="hidden md:inline">Sun</span>
+       <span class="md:hidden">S</span>
+      </div>
+      <div class="p-3 bg-gray-50 font-medium text-center text-sm text-gray-700 border-b border-gray-200">
+       <span class="hidden md:inline">Mon</span>
+       <span class="md:hidden">M</span>
+      </div>
+      <div class="p-3 bg-gray-50 font-medium text-center text-sm text-gray-700 border-b border-gray-200">
+       <span class="hidden md:inline">Tue</span>
+       <span class="md:hidden">T</span>
+      </div>
+      <div class="p-3 bg-gray-50 font-medium text-center text-sm text-gray-700 border-b border-gray-200">
+       <span class="hidden md:inline">Wed</span>
+       <span class="md:hidden">W</span>
+      </div>
+      <div class="p-3 bg-gray-50 font-medium text-center text-sm text-gray-700 border-b border-gray-200">
+       <span class="hidden md:inline">Thu</span>
+       <span class="md:hidden">T</span>
+      </div>
+      <div class="p-3 bg-gray-50 font-medium text-center text-sm text-gray-700 border-b border-gray-200">
+       <span class="hidden md:inline">Fri</span>
+       <span class="md:hidden">F</span>
+      </div>
+      <div class="p-3 bg-gray-50 font-medium text-center text-sm text-gray-700 border-b border-gray-200">
+       <span class="hidden md:inline">Sat</span>
+       <span class="md:hidden">S</span>
+      </div>
+      
+      <!-- Week 1 -->
+      <div class="monthly-day other-month">
+       <div class="text-sm text-gray-400 mb-2">29</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 0%"></div></div>
+       <div class="coverage-text">No coaches</div>
+       </div>
+      <div class="monthly-day other-month">
+       <div class="text-sm text-gray-400 mb-2">30</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 0%"></div></div>
+       <div class="coverage-text">No coaches</div>
+       </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">1</div>
+       <div class="coverage-bar"><div class="coverage-fill high" style="width: 85%"></div></div>
+       <div class="coverage-text">
+        <span class="hidden md:inline">85% utilization</span>
+        <span class="md:hidden">85%</span>
+       </div>
+       </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">2</div>
+       <div class="coverage-bar"><div class="coverage-fill high" style="width: 90%"></div></div>
+       <div class="coverage-text">
+        <span class="hidden md:inline">90% utilization</span>
+        <span class="md:hidden">90%</span>
+       </div>
+       </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">3</div>
+       <div class="coverage-bar"><div class="coverage-fill medium" style="width: 76%"></div></div>
+       <div class="coverage-text">
+        <span class="hidden md:inline">76% utilization</span>
+        <span class="md:hidden">76%</span>
+       </div>
+        </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">4</div>
+       <div class="coverage-bar"><div class="coverage-fill high" style="width: 95%"></div></div>
+       <div class="coverage-text">95% utilization</div>
+        </div>
+             <div class="monthly-day">
+        <div class="text-sm font-medium mb-2">5</div>
+        <div class="coverage-bar"><div class="coverage-fill medium" style="width: 67%"></div></div>
+        <div class="coverage-text">67% utilization</div>
+       </div>
+       
+       <!-- Week 2 -->
+       <div class="monthly-day">
+        <div class="text-sm font-medium mb-2">6</div>
+        <div class="coverage-bar"><div class="coverage-fill" style="width: 71%"></div></div>
+        <div class="coverage-text">71% utilization</div>
+        </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">7</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 88%"></div></div>
+       <div class="coverage-text">88% utilization</div>
+        </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">8</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 81%"></div></div>
+       <div class="coverage-text">81% utilization</div>
+       </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">9</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 86%"></div></div>
+       <div class="coverage-text">86% utilization</div>
+        </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">10</div>
+       <div class="coverage-bar"><div class="coverage-fill high" style="width: 92%"></div></div>
+       <div class="coverage-text">92% utilization</div>
+       </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">11</div>
+       <div class="coverage-bar"><div class="coverage-fill medium" style="width: 79%"></div></div>
+       <div class="coverage-text">79% utilization</div>
+        </div>
+             <div class="monthly-day">
+        <div class="text-sm font-medium mb-2">12</div>
+        <div class="coverage-bar"><div class="coverage-fill medium" style="width: 64%"></div></div>
+        <div class="coverage-text">64% utilization</div>
+       </div>
+       
+       <!-- Week 3 -->
+       <div class="monthly-day">
+        <div class="text-sm font-medium mb-2">13</div>
+        <div class="coverage-bar"><div class="coverage-fill" style="width: 69%"></div></div>
+        <div class="coverage-text">69% utilization</div>
+        </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">14</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 83%"></div></div>
+       <div class="coverage-text">83% utilization</div>
+       </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">15</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 87%"></div></div>
+       <div class="coverage-text">87% utilization</div>
+      </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">16</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 91%"></div></div>
+       <div class="coverage-text">91% utilization</div>
+     </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">17</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 74%"></div></div>
+       <div class="coverage-text">74% utilization</div>
+    </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">18</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 96%"></div></div>
+       <div class="coverage-text">96% utilization</div>
+    </div>
+             <div class="monthly-day">
+        <div class="text-sm font-medium mb-2">19</div>
+        <div class="coverage-bar"><div class="coverage-fill" style="width: 62%"></div></div>
+        <div class="coverage-text">62% utilization</div>
+   </div>
+       
+       <!-- Week 4 -->
+       <div class="monthly-day">
+        <div class="text-sm font-medium mb-2">20</div>
+        <div class="coverage-bar"><div class="coverage-fill" style="width: 68%"></div></div>
+        <div class="coverage-text">68% utilization</div>
+       </div>
+      <div class="monthly-day current-day">
+       <div class="text-sm font-medium mb-2">21</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 85%"></div></div>
+       <div class="coverage-text">
+        <span class="hidden md:inline">85% utilization</span>
+        <span class="md:hidden">85%</span>
+       </div>
+      </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">22</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 89%"></div></div>
+       <div class="coverage-text">89% utilization</div>
+      </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">23</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 82%"></div></div>
+       <div class="coverage-text">82% utilization</div>
+      </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">24</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 94%"></div></div>
+       <div class="coverage-text">94% utilization</div>
+      </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">25</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 77%"></div></div>
+       <div class="coverage-text">77% utilization</div>
+      </div>
+             <div class="monthly-day">
+        <div class="text-sm font-medium mb-2">26</div>
+        <div class="coverage-bar"><div class="coverage-fill" style="width: 65%"></div></div>
+        <div class="coverage-text">65% utilization</div>
+       </div>
+       
+       <!-- Week 5 -->
+       <div class="monthly-day">
+        <div class="text-sm font-medium mb-2">27</div>
+        <div class="coverage-bar"><div class="coverage-fill" style="width: 71%"></div></div>
+        <div class="coverage-text">71% utilization</div>
+       </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">28</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 86%"></div></div>
+       <div class="coverage-text">86% utilization</div>
+      </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">29</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 90%"></div></div>
+       <div class="coverage-text">90% utilization</div>
+      </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">30</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 88%"></div></div>
+       <div class="coverage-text">88% utilization</div>
+      </div>
+      <div class="monthly-day">
+       <div class="text-sm font-medium mb-2">31</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 81%"></div></div>
+       <div class="coverage-text">81% utilization</div>
+      </div>
+      <div class="monthly-day other-month">
+       <div class="text-sm text-gray-400 mb-2">1</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 0%"></div></div>
+       <div class="coverage-text">No coaches</div>
+      </div>
+      <div class="monthly-day other-month">
+       <div class="text-sm text-gray-400 mb-2">2</div>
+       <div class="coverage-bar"><div class="coverage-fill" style="width: 0%"></div></div>
+       <div class="coverage-text">No coaches</div>
+      </div>
+     </div>
+     
+
+    </div>
+   </div>
+
+   <!-- Coach Action Popover -->
+   <div class="bg-white rounded-lg shadow-xl border w-48" id="coach-popover">
+    <div class="p-1">
+     <a class="block w-full text-left px-3 py-2 text-sm rounded-md hover:bg-gray-100" href="coach-profile-page.html" id="popover-profile-link">
+      View Profile
+     </a>
+     <button class="block w-full text-left px-3 py-2 text-sm rounded-md hover:bg-gray-100">
+      Send Nudge (Email)
+     </button>
+     <button class="block w-full text-left px-3 py-2 text-sm rounded-md hover:bg-gray-100">
+      Send Nudge (Text)
+     </button>
+     <div class="border-t my-1">
+     </div>
+     <button class="block w-full text-left px-3 py-2 text-sm rounded-md hover:bg-gray-100">
+      Reassign Members
+     </button>
+    </div>
+   </div>
+  </div></main>
+  <script>
+   document.addEventListener('DOMContentLoaded', function() {
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+    
+    // User Menu Toggle
+    const userMenuButton = document.getElementById('user-menu-button');
+    const userMenu = document.getElementById('user-menu');
+    userMenuButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => userMenu.classList.add('hidden'));
+
+    // View Toggles (Daily, Weekly, Monthly)
+    const viewButtons = document.querySelectorAll('.view-btn');
+    const calendarViews = document.querySelectorAll('.calendar-view');
+    
+    viewButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            viewButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            const view = button.dataset.view;
+            
+            // Hide all views first
+            calendarViews.forEach(v => v.classList.add('hidden'));
+            
+            // Show the selected view
+            const targetView = document.getElementById(`${view}-view`);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+            }
+            
+            // Update the date display for the current view
+            updateDateDisplayWithCurrentDate(view);
+            
+            // Show/hide filters based on view
+            updateFiltersVisibility(view);
+            });
+        });
+
+    // Initial view setup - start with weekly view
+    document.getElementById('weekly-view').classList.remove('hidden');
+    
+    // Navigation buttons
+    const prevBtn = document.getElementById('prev-period-btn');
+    const nextBtn = document.getElementById('next-period-btn');
+    let currentDate = new Date(2025, 6, 21); // July 21, 2025
+    
+    prevBtn.addEventListener('click', function() {
+        const currentView = document.querySelector('.view-btn.active').dataset.view;
+        navigateDate(currentView, -1);
+    });
+    
+    nextBtn.addEventListener('click', function() {
+        const currentView = document.querySelector('.view-btn.active').dataset.view;
+        navigateDate(currentView, 1);
+    });
+    
+    function navigateDate(view, direction) {
+        switch(view) {
+            case 'daily':
+                currentDate.setDate(currentDate.getDate() + direction);
+                break;
+            case 'weekly':
+                currentDate.setDate(currentDate.getDate() + (direction * 7));
+                break;
+            case 'monthly':
+                currentDate.setMonth(currentDate.getMonth() + direction);
+                break;
+        }
+        updateDateDisplayWithCurrentDate(view);
+    }
+    
+    function updateDateDisplayWithCurrentDate(view) {
+        const displayElement = document.getElementById('current-period-display');
+        
+        switch(view) {
+            case 'daily':
+                const dayOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                displayElement.textContent = currentDate.toLocaleDateString('en-US', dayOptions);
+                break;
+                
+            case 'weekly':
+                const startOfWeek = new Date(currentDate);
+                const endOfWeek = new Date(currentDate);
+                endOfWeek.setDate(currentDate.getDate() + 4);
+                
+                const startMonth = startOfWeek.toLocaleDateString('en-US', { month: 'long' });
+                const endMonth = endOfWeek.toLocaleDateString('en-US', { month: 'long' });
+                const year = currentDate.getFullYear();
+                
+                if (startMonth === endMonth) {
+                    displayElement.textContent = `${startMonth} ${startOfWeek.getDate()}-${endOfWeek.getDate()}, ${year}`;
+                } else {
+                    displayElement.textContent = `${startMonth} ${startOfWeek.getDate()} - ${endMonth} ${endOfWeek.getDate()}, ${year}`;
+                }
+                break;
+                
+            case 'monthly':
+                const monthOptions = { year: 'numeric', month: 'long' };
+                displayElement.textContent = currentDate.toLocaleDateString('en-US', monthOptions);
+                break;
+                 }
+     }
+     
+     // Set initial date display
+     updateDateDisplayWithCurrentDate('weekly');
+     
+     // Show/hide filters based on current view
+     function updateFiltersVisibility(view) {
+         const filtersContainer = document.querySelector('.daily-only-filters');
+         if (view === 'daily') {
+             filtersContainer.style.display = 'flex';
+         } else {
+             filtersContainer.style.display = 'none';
+         }
+     }
+     
+     // Set initial filters visibility
+     updateFiltersVisibility('weekly');
+     
+     // Filter functionality
+    const statusFilter = document.getElementById('status-filter');
+    const utilizationFilter = document.getElementById('utilization-filter');
+    const coachSearch = document.getElementById('coach-search');
+    const clearFiltersBtn = document.getElementById('clear-filters');
+    
+    function applyFilters() {
+        const statusValue = statusFilter.value;
+        const utilizationValue = utilizationFilter.value;
+        const searchValue = coachSearch.value.toLowerCase().trim();
+        
+        // Get current view
+        const currentView = document.querySelector('.view-btn.active').dataset.view;
+        
+        if (currentView === 'weekly') {
+            // Weekly view filtering
+            const cells = document.querySelectorAll('.calendar-day-cell');
+            
+            cells.forEach(cell => {
+                let shouldShow = true;
+                
+                // Get cell data
+                const checkedCount = parseInt(cell.querySelector('.status-dot.checked').textContent);
+                const notCheckedCount = parseInt(cell.querySelector('.status-dot.not-checked').textContent);
+                const totalCoaches = parseInt(cell.querySelector('.coaches-count').textContent.split(' ')[0]);
+                
+                // Apply status filter
+                if (statusValue) {
+                    switch(statusValue) {
+                        case 'checked-in':
+                            shouldShow = notCheckedCount === 0;
+                            break;
+                        case 'not-checked':
+                            shouldShow = notCheckedCount > 0;
+                            break;
+
+                    }
+                }
+                
+                
+                
+                // Show/hide the cell
+                cell.style.display = shouldShow ? 'block' : 'none';
+            });
+                 } else if (currentView === 'daily') {
+             // Daily view filtering - filter coach rows
+             const coachRows = document.querySelectorAll('.coach-row');
+             
+             coachRows.forEach(row => {
+                 let shouldShow = true;
+                 const rowStatus = row.dataset.status;
+                 const coachId = row.dataset.coachId;
+                 const coachName = row.querySelector('.coach-name').textContent.toLowerCase();
+                 const coachMeta = row.querySelector('.coach-meta').textContent;
+                 
+                 // Calculate utilization for this coach
+                 const coachData = getCoachData(coachId, coachName, rowStatus, coachMeta);
+                 const utilizationPercent = coachData.currentMonth;
+                 
+                 // Apply status filter
+                 if (statusValue) {
+                     switch(statusValue) {
+                         case 'checked-in':
+                             shouldShow = rowStatus === 'checked-in';
+                             break;
+                         case 'not-checked':
+                             shouldShow = rowStatus === 'not-checked';
+                             break;
+                     }
+                 }
+                 
+                 // Apply utilization filter
+                 if (utilizationValue && shouldShow) {
+                     switch(utilizationValue) {
+                         case 'low':
+                             shouldShow = utilizationPercent < 60;
+                             break;
+                         case 'medium':
+                             shouldShow = utilizationPercent >= 60 && utilizationPercent <= 85;
+                             break;
+                         case 'high':
+                             shouldShow = utilizationPercent > 85;
+                             break;
+                     }
+                 }
+                 
+                 // Apply search filter
+                 if (searchValue && shouldShow) {
+                     shouldShow = coachName.includes(searchValue);
+                 }
+                 
+                 // Show/hide the row
+                 row.style.display = shouldShow ? 'flex' : 'none';
+             });
+         }
+    }
+    
+    // Attach filter event listeners
+    statusFilter.addEventListener('change', applyFilters);
+    utilizationFilter.addEventListener('change', applyFilters);
+    coachSearch.addEventListener('input', applyFilters);
+    
+    // Clear filters functionality
+    clearFiltersBtn.addEventListener('click', function() {
+        statusFilter.value = '';
+        utilizationFilter.value = '';
+        coachSearch.value = '';
+        applyFilters();
+    });
+    
+    // Date display update function
+    function updateDateDisplay(view) {
+        const displayElement = document.getElementById('current-period-display');
+        const today = new Date(2025, 6, 21); // July 21, 2025 (month is 0-indexed)
+        
+        switch(view) {
+            case 'daily':
+                // Show specific day: "Monday, July 21, 2025"
+                const dayOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                displayElement.textContent = today.toLocaleDateString('en-US', dayOptions);
+                break;
+                
+            case 'weekly':
+                // Show week range: "July 21-25, 2025"
+                const startOfWeek = new Date(today);
+                const endOfWeek = new Date(today);
+                endOfWeek.setDate(today.getDate() + 4); // 5-day work week
+                
+                const startMonth = startOfWeek.toLocaleDateString('en-US', { month: 'long' });
+                const endMonth = endOfWeek.toLocaleDateString('en-US', { month: 'long' });
+                const year = today.getFullYear();
+                
+                if (startMonth === endMonth) {
+                    // Same month: "July 21-25, 2025"
+                    displayElement.textContent = `${startMonth} ${startOfWeek.getDate()}-${endOfWeek.getDate()}, ${year}`;
+                } else {
+                    // Different months: "July 28 - August 1, 2025"
+                    displayElement.textContent = `${startMonth} ${startOfWeek.getDate()} - ${endMonth} ${endOfWeek.getDate()}, ${year}`;
+                }
+                break;
+                
+            case 'monthly':
+                // Show month and year: "July 2025"
+                const monthOptions = { year: 'numeric', month: 'long' };
+                displayElement.textContent = today.toLocaleDateString('en-US', monthOptions);
+                break;
+        }
+    }
+    
+         // Clean coach row interactions
+     const coachRows = document.querySelectorAll('.coach-row');
+     coachRows.forEach(row => {
+         row.addEventListener('click', function(e) {
+            const coachId = this.dataset.coachId;
+             const coachName = this.querySelector('.coach-name').textContent;
+             const coachMeta = this.querySelector('.coach-meta').textContent;
+             const status = this.dataset.status;
+             
+             // Show coach stats modal
+             showCoachStatsModal(coachId, coachName, status, coachMeta);
+        });
+    });
+    
+     // Coach stats modal functions
+     function showCoachStatsModal(coachId, coachName, status, meta) {
+         const modal = document.getElementById('coach-stats-modal');
+         const coachData = getCoachData(coachId, coachName, status, meta);
+         
+         // Update modal content
+         document.getElementById('coach-avatar').textContent = coachName.charAt(0);
+         document.getElementById('coach-modal-name').textContent = coachName;
+         document.getElementById('coach-modal-status').textContent = getStatusText(status);
+         
+         // Update stats with realistic data
+         document.getElementById('current-month-stat').textContent = coachData.currentMonth + '%';
+         document.getElementById('current-month-bar').style.width = coachData.currentMonth + '%';
+         
+         document.getElementById('last-month-stat').textContent = coachData.lastMonth + '%';
+         document.getElementById('last-month-bar').style.width = coachData.lastMonth + '%';
+         
+         document.getElementById('total-checkins-stat').textContent = coachData.totalCheckins;
+         document.getElementById('total-checkins-bar').style.width = coachData.checkinPercentage + '%';
+         
+         document.getElementById('assigned-members').textContent = coachData.members + ' active members';
+         document.getElementById('last-activity').textContent = 'Last activity: ' + coachData.lastActivity;
+         
+         // Update utilization level display
+         updateUtilizationDisplay(coachData.currentMonth);
+         
+         // Show modal
+         modal.classList.remove('hidden');
+         
+         // Handle nudge button in modal
+         const modalNudgeBtn = document.getElementById('nudge-coach-modal');
+         modalNudgeBtn.onclick = function() {
+             alert(`Sending comprehensive nudge to ${coachName}...\n\n✓ SMS reminder sent\n✓ Email notification sent\n✓ Performance alert sent`);
+             closeCoachModal();
+         };
+     }
+     
+     function getCoachData(coachId, coachName, status, meta) {
+         // Generate realistic coach performance data
+         const memberCount = parseInt(meta.split(' ')[0]) || Math.floor(Math.random() * 6) + 2;
+         const basePerformance = status === 'checked-in' ? 75 : 45;
+         const variation = Math.floor(Math.random() * 20) - 10;
+         
+         const currentMonth = Math.max(30, Math.min(95, basePerformance + variation));
+         const lastMonth = Math.max(35, Math.min(90, currentMonth + Math.floor(Math.random() * 20) - 10));
+         const totalDays = 90;
+         const checkinDays = Math.floor((currentMonth / 100) * totalDays);
+         const checkinPercentage = Math.floor((checkinDays / totalDays) * 100);
+         
+         let lastActivity = 'Active 2h ago';
+         if (status === 'not-checked') {
+             const activities = ['Last seen yesterday', 'Last seen 2 days ago', 'Last seen this morning'];
+             lastActivity = activities[Math.floor(Math.random() * activities.length)];
+         }
+         
+         return {
+             currentMonth: currentMonth,
+             lastMonth: lastMonth,
+             totalCheckins: `${checkinDays}/${totalDays}`,
+             checkinPercentage: checkinPercentage,
+             members: memberCount,
+             lastActivity: lastActivity
+         };
+     }
+     
+     function updateUtilizationDisplay(utilizationPercent) {
+         const levelCard = document.getElementById('utilization-level-card');
+         const levelText = document.getElementById('utilization-level-text');
+         const levelBar = document.getElementById('utilization-level-bar');
+         
+         let level, color, bgColor, borderColor;
+         
+         if (utilizationPercent < 60) {
+             level = 'Low';
+             color = '#991b1b';
+             bgColor = '#fef2f2';
+             borderColor = '#ef4444';
+         } else if (utilizationPercent <= 85) {
+             level = 'Medium';
+             color = '#92400e';
+             bgColor = '#fffbeb';
+             borderColor = '#f59e0b';
+         } else {
+             level = 'High';
+             color = '#166534';
+             bgColor = '#f0fdf4';
+             borderColor = '#10b981';
+         }
+         
+         levelText.textContent = `${level} (${utilizationPercent}%)`;
+         levelText.style.color = color;
+         levelCard.style.backgroundColor = bgColor;
+         levelCard.style.borderColor = borderColor;
+         levelBar.style.backgroundColor = borderColor;
+         levelBar.style.width = utilizationPercent + '%';
+     }
+     
+     function getStatusText(status) {
+         switch(status) {
+             case 'checked-in': return '✓ Checked In';
+             case 'not-checked': return '✗ Needs Check-in';
+             default: return 'Unknown Status';
+         }
+     }
+     
+     window.closeCoachModal = function() {
+         document.getElementById('coach-stats-modal').classList.add('hidden');
+     };
+     
+     // Close modal when clicking outside
+     document.getElementById('coach-stats-modal').addEventListener('click', function(e) {
+         if (e.target === this) {
+             closeCoachModal();
+         }
+     });
+     
+    // Slot bulk actions
+    const nudgeSlotButtons = document.querySelectorAll('.bulk-action-btn.nudge-slot');
+    nudgeSlotButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const slot = this.dataset.slot;
+            const slotSection = this.closest('.time-slot-section');
+            const needNudgeCount = slotSection.querySelectorAll('.coach-status-card.not-checked').length;
+            
+            alert(`Sending bulk nudge to ${needNudgeCount} coaches in ${slot} slot who haven't checked in.`);
+            
+            // Visual feedback
+            const originalText = this.textContent;
+            this.innerHTML = '<i data-lucide="check"></i> Sent!';
+            this.style.background = '#10b981';
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.background = '#ef4444';
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            }, 2000);
+        });
+    });
+    
+    // Export slot functionality removed
+    
+    
+     
+     // Function to update unchecked coaches count
+     function updateUncheckedCount() {
+         const uncheckedCoaches = document.querySelectorAll('.coach-row[data-status="not-checked"]');
+         const count = uncheckedCoaches.length;
+         const countElement = document.querySelector('.text-gray-600 .text-red-600');
+         if (countElement) {
+             countElement.textContent = count;
+         }
+     }
+     
+     // Update count on page load
+     updateUncheckedCount();
+    
+    // Calendar day cell click handlers (weekly view)
+    const calendarDayCells = document.querySelectorAll('.calendar-day-cell');
+    calendarDayCells.forEach(cell => {
+        cell.addEventListener('click', function() {
+            const coachCount = this.querySelector('.coaches-count').textContent;
+            const checkedCount = this.querySelector('.status-dot.checked').textContent;
+            const notCheckedCount = this.querySelector('.status-dot.not-checked').textContent;
+
+            
+            // Find the time slot and day
+            const row = this.closest('.grid');
+            const timeSlot = row.querySelector('.p-4').textContent;
+            const cellIndex = Array.from(row.children).indexOf(this) - 1;
+            const dayHeaders = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const day = dayHeaders[cellIndex] || 'Unknown';
+            
+            alert(`${day} ${timeSlot}:\n\n${coachCount}\n✓ ${checkedCount} checked in\n✗ ${notCheckedCount} not checked in\n\nClick to view detailed coach list or send batch nudges.`);
+        });
+    });
+    
+    // Monthly view day click handlers
+    const monthlyDays = document.querySelectorAll('.monthly-day');
+    monthlyDays.forEach(day => {
+        day.addEventListener('click', function() {
+            if (this.classList.contains('other-month')) return;
+            
+            const dayNumber = parseInt(this.querySelector('.text-sm').textContent);
+            
+            // Switch to daily view for the selected date
+            switchToDailyView(dayNumber);
+        });
+    });
+    
+    function switchToDailyView(dayNumber) {
+        // Update current date to the selected day
+        currentDate = new Date(2025, 6, dayNumber); // July 2025, dayNumber
+        
+        // Switch to daily view
+        viewButtons.forEach(btn => btn.classList.remove('active'));
+        document.querySelector('[data-view="daily"]').classList.add('active');
+        
+        // Hide all views and show daily view
+        calendarViews.forEach(v => v.classList.add('hidden'));
+        document.getElementById('daily-view').classList.remove('hidden');
+        
+        // Update date display and filters
+        updateDateDisplayWithCurrentDate('daily');
+        updateFiltersVisibility('daily');
+        
+        // Update the daily view header to show the selected date
+        updateDailyViewHeader(currentDate);
+    }
+    
+    function updateDailyViewHeader(date) {
+        const dayOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const formattedDate = date.toLocaleDateString('en-US', dayOptions);
+        
+        // Update the "Today's Coaches" header
+        const dailyHeader = document.querySelector('#daily-view h3');
+        if (dailyHeader) {
+            dailyHeader.textContent = `Coaches for ${date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`;
+        }
+        
+        // Update the date subtitle
+        const dailySubtitle = document.querySelector('#daily-view p');
+        if (dailySubtitle) {
+            dailySubtitle.textContent = formattedDate;
+        }
+    }
+    
+    // Main daily action buttons
+    const nudgeAllBtn = document.getElementById('nudge-all-today');
+    if (nudgeAllBtn) {
+        nudgeAllBtn.addEventListener('click', function() {
+            alert('Sending nudge notifications to all 8 coaches who need check-in reminders.');
+        });
+    }
+    
+    // Export daily functionality removed
+    
+    const viewWeeklyBtn = document.getElementById('view-weekly');
+    if (viewWeeklyBtn) {
+        viewWeeklyBtn.addEventListener('click', function() {
+            // Switch to weekly view
+            viewButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-view="weekly"]').classList.add('active');
+            calendarViews.forEach(v => v.classList.add('hidden'));
+            document.getElementById('weekly-view').classList.remove('hidden');
+            updateDateDisplayWithCurrentDate('weekly');
+            updateFiltersVisibility('weekly');
+        });
+    }
+    
+    // Bulk nudge functionality removed
+    
+    // Export functionality removed
+
+    // Refresh icons after dynamic content changes
+    setTimeout(() => {
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    }, 100);
+});
+  </script>
+ 
+</body></html>
+                

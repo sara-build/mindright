@@ -1,0 +1,425 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Support
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+  --text: #28002d;
+  --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+  --primary: #28002d;
+  --font-body: Fraunces;
+  --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+  --background: #fdfdf0;
+  --font-header: Inter;
+  --border-radius: 8px;
+}
+
+.rounded-default {
+  border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+  border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-header);
+}
+
+a {
+  color: var(--secondary);
+}
+
+a:hover {
+  color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn:focus-visible {
+  outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+  border-radius: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--primary) h s calc(l * 0.9));
+  border-radius: 8px;
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border-radius: 8px;
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+  border-radius: 8px;
+}
+
+.btn-ghost {
+  color: var(--text);
+  background-color: transparent;
+  border-radius: 8px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: hsl(from var(--text) h s l / 0.05);
+  border-radius: 8px;
+}
+
+.card {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: calc(var(--border-radius) * 2);
+  background-color: #ffffff;
+}
+
+.form-control {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.navbar {
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--secondary);
+}
+
+.alert-success {
+  color: hsl(from var(--primary) h s 20%);
+  border-color: hsl(from var(--primary) h s 85%);
+  background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+  color: hsl(from var(--primary) calc(h - 88) s 25%);
+  border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+  background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+  color: hsl(from var(--secondary) h s 20%);
+  border-color: hsl(from var(--secondary) h s 85%);
+  background-color: hsl(from var(--secondary) h s 92%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   .faq-item {
+  border-bottom: 1px solid hsl(from var(--text) h s l / 0.1);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-item summary {
+  padding: 1.25rem 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary .chevron {
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary .chevron {
+  transform: rotate(180deg);
+}
+
+.faq-item .faq-content {
+  padding: 0 0.5rem 1.25rem;
+  color: hsl(from var(--text) h s l / 0.8);
+}
+  </style>
+ </head>
+ <body class="bg-background min-h-screen">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a class="flex items-center" href="landing-page.html">
+     <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+    </a>
+    <!-- User Menu -->
+    <div class="relative">
+     <button class="flex items-center space-x-2 focus:outline-none" id="user-menu-button">
+      <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+       <i class="h-5 w-5 text-primary" data-lucide="user">
+       </i>
+      </div>
+      <span class="hidden md:inline-block font-medium">
+       Sarah Johnson
+      </span>
+      <i class="h-4 w-4 text-gray-500" data-lucide="chevron-down">
+      </i>
+     </button>
+     <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden z-50" id="user-menu">
+      <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="/">
+       <i class="h-4 w-4 inline mr-2" data-lucide="log-out">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-6">
+   <!-- Main Tab Navigation -->
+   <div class="mb-6 border-b border-gray-200">
+    <nav aria-label="Tabs" class="-mb-px flex space-x-8">
+     <a class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="member-dashboard.html">
+      Dashboard
+     </a>
+     <a class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="billing-page.html">
+      Billing
+     </a>
+     <a class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="account-settings-page.html">
+      Settings
+     </a>
+     <a class="border-primary text-primary whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" href="support-page.html">
+      Support
+     </a>
+    </nav>
+   </div>
+   <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+     <h1 class="text-3xl font-bold font-header mb-2">
+      Support &amp; Help Center
+     </h1>
+     <p class="text-lg text-gray-600">
+      We're here to help. Find answers to your questions or get in touch with our team.
+     </p>
+    </div>
+    <!-- Contact Options -->
+    <div class="mb-12">
+     <h2 class="text-2xl font-bold font-header mb-6 text-center">
+      Contact Us
+     </h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="card p-6 text-center hover:shadow-lg transition-shadow flex flex-col h-full">
+       <i class="h-10 w-10 mx-auto text-primary mb-4" data-lucide="mail">
+       </i>
+       <h3 class="text-xl font-semibold mb-2">
+        Email Support
+       </h3>
+       <p class="text-gray-600 mb-4">
+        Get in touch with our support team for any questions.
+       </p>
+       <div class="mt-auto">
+        <a class="btn btn-primary py-2 px-6" href="mailto:support@mindright.com">
+         Email Us
+        </a>
+       </div>
+      </div>
+      <div class="card p-6 text-center hover:shadow-lg transition-shadow flex flex-col h-full">
+       <i class="h-10 w-10 mx-auto text-primary mb-4" data-lucide="phone">
+       </i>
+       <h3 class="text-xl font-semibold mb-2">
+        Phone Support
+       </h3>
+       <p class="text-gray-600 mb-4">
+        Speak directly with a support agent.
+       </p>
+       <div class="mt-auto">
+        <a class="btn btn-primary py-2 px-6" href="tel:555-123-4567">
+         Call (555) 123-4567
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- FAQs -->
+    <div>
+     <h2 class="text-2xl font-bold font-header mb-6 text-center">
+      Frequently Asked Questions
+     </h2>
+     <div class="card p-6 md:p-8">
+      <details class="faq-item" open="">
+       <summary>
+        How do I change my subscription plan?
+        <i class="chevron h-5 w-5" data-lucide="chevron-down">
+        </i>
+       </summary>
+       <div class="faq-content">
+        <p>
+         You can easily change your subscription plan at any time from the
+         <a class="font-semibold underline" href="billing-page.html">
+          Billing
+         </a>
+         page. Navigate to the 'Manage Subscription' tab to view your current plan and select a new one. Changes will take effect on your next billing cycle.
+        </p>
+       </div>
+      </details>
+      <details class="faq-item">
+       <summary>
+        What are MindRight Moments?
+        <i class="chevron h-5 w-5" data-lucide="chevron-down">
+        </i>
+       </summary>
+       <div class="faq-content">
+        <p>
+         MindRight Moments are credits that represent the number of text messages you can send to your coach each month. You are only billed for the messages you send, not for your coach's replies. You can track your remaining moments on your dashboard.
+        </p>
+       </div>
+      </details>
+      <details class="faq-item">
+       <summary>
+        How do I request a schedule change?
+        <i class="chevron h-5 w-5" data-lucide="chevron-down">
+        </i>
+       </summary>
+       <div class="faq-content">
+        <p>
+         On your main
+         <a class="font-semibold underline" href="member-dashboard.html">
+          Dashboard
+         </a>
+         , find the 'Coaching Schedule' card and click the 'Request Change' button. You will be taken to a page where you can select new preferred time slots and days.
+        </p>
+       </div>
+      </details>
+      <details class="faq-item">
+       <summary>
+        What if I have a technical issue?
+        <i class="chevron h-5 w-5" data-lucide="chevron-down">
+        </i>
+       </summary>
+       <div class="faq-content">
+        <p>
+         If you encounter any technical problems with the portal, please contact our support team immediately by emailing us at
+         <a class="font-semibold underline" href="mailto:support@mindright.com">
+          support@mindright.com
+         </a>
+         . We're here to help you resolve any issues as quickly as possible.
+        </p>
+       </div>
+      </details>
+     </div>
+    </div>
+   </div>
+  </main>
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+  const userMenuButton = document.getElementById('user-menu-button');
+  const userMenu = document.getElementById('user-menu');
+  userMenuButton.addEventListener('click', (e) => {
+    e.stopPropagation();
+    userMenu.classList.toggle('hidden');
+  });
+  document.addEventListener('click', () => userMenu.classList.add('hidden'));
+
+  // FAQ Accordion
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    item.addEventListener('toggle', (event) => {
+      if (item.open) {
+        // Optional: Close other open accordions
+        faqItems.forEach(otherItem => {
+          if (otherItem !== item && otherItem.open) {
+            otherItem.open = false;
+          }
+        });
+      }
+    });
+  });
+});
+  </script>
+ 
+
+</body></html>
+                

@@ -1,0 +1,797 @@
+                    <!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   MindRight - Mental Health Support, Right at Your Fingertips
+  </title>
+  <!-- Import Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Import Tailwind Config -->
+  <script>
+   // Tailwind CSS configuration file
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "hsl(from var(--primary) h s l)", // main color for buttons, links, etc
+        secondary: "hsl(from var(--secondary) h s l)", // secondary color for buttons, links, etc
+        accent: "hsl(from var(--accent) h s l)", // accent color
+        background: "hsl(from var(--background) h s l)", // body background color
+        foreground: "hsl(from var(--text) h s l)", // text color
+      },
+      fontFamily: {
+        header: ["var(--font-header)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+      },
+      borderRadius: {
+        default: 'var(--border-radius)',
+      },
+    },
+  },
+};
+  </script>
+  <!-- Import Theme CSS -->
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&display=swap');
+
+:root {
+  --text: #28002d;
+  --accent: hsl(from var(--primary) calc(h - 252) s calc(l * 5.7));
+  --primary: #28002d;
+  --font-body: Fraunces;
+  --secondary: hsl(from var(--primary) calc(h + 4) s calc(l * 2.5));
+  --background: #fdfdf0;
+  --font-header: Inter;
+  --border-radius: 8px;
+}
+
+.rounded-default {
+  border-radius: var(--border-radius);
+}
+
+.rounded-lg {
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+.rounded-md {
+  border-radius: calc(var(--border-radius) + 2px);
+}
+
+.rounded-sm {
+  border-radius: calc(var(--border-radius) - 2px);
+}
+  </style>
+  <!-- Import Styles CSS -->
+  <style>
+   body {
+  color: var(--text);
+  font-family: var(--font-body);
+  background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-header);
+}
+
+/* Ensure hero section h1 is white */
+.hero-gradient h1 {
+  color: white !important;
+}
+
+a {
+  color: var(--secondary);
+}
+
+a:hover {
+  color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: var(--border-radius);
+}
+
+.btn:focus-visible {
+  outline-color: hsl(from var(--secondary) h s l);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--primary) h s calc(l * 0.9));
+}
+
+.btn-secondary {
+  color: #ffffff;
+  border-radius: 9999px;
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: hsl(from var(--secondary) h s calc(l * 0.8));
+}
+
+.btn-ghost {
+  color: var(--text);
+  background-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: hsl(from var(--text) h s l / 0.05);
+}
+
+.card {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: calc(var(--border-radius) * 2);
+  background-color: #ffffff;
+}
+
+.form-control {
+  border: 1px solid hsl(from var(--text) h s l / 0.1);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px hsl(from var(--secondary) h s l / 0.25);
+  border-color: var(--secondary);
+}
+
+.navbar {
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: var(--text);
+}
+
+.nav-link:hover {
+  color: var(--secondary);
+}
+
+.alert-success {
+  color: hsl(from var(--primary) h s 20%);
+  border-color: hsl(from var(--primary) h s 85%);
+  background-color: hsl(from var(--primary) h s 92%);
+}
+
+.alert-error {
+  color: hsl(from var(--primary) calc(h - 88) s 25%);
+  border-color: hsl(from var(--primary) calc(h - 88) s 85%);
+  background-color: hsl(from var(--primary) calc(h - 88) s 92%);
+}
+
+.alert-info {
+  color: hsl(from var(--secondary) h s 20%);
+  border-color: hsl(from var(--secondary) h s 85%);
+  background-color: hsl(from var(--secondary) h s 92%);
+}
+  </style>
+  <!-- Import Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   .hero-gradient {
+  background-image: linear-gradient(to bottom,
+      rgba(40, 0, 45, 0.7),
+      rgba(40, 0, 45, 0.4)),
+    url('https://images.unsplash.com/photo-1617818118199-eca81dc4b579?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3MTE1MTF8MHwxfHNlYXJjaHwyfHxtaW5kZnVsbmVzcyUyMHdlbGxuZXNzfGVufDB8fHx8MTc1Mzc0MjkwNXww&ixlib=rb-4.1.0&q=80&w=1080');
+  background-size: cover;
+  background-position: center;
+}
+
+.feature-icon-bg {
+  background-image: linear-gradient(to bottom right,
+      hsl(from var(--primary) h s l),
+      hsl(from var(--primary) h s calc(l * 1.5)));
+}
+
+.testimonial-bg {
+  background-color: hsl(from var(--background) h s calc(l * 0.97));
+}
+
+/* Fix for star icons */
+.star-icon {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* Improved mobile menu */
+@media (max-width: 768px) {
+  .mobile-menu {
+    transition: all 0.3s ease;
+    max-height: 0;
+    overflow: hidden;
+  }
+
+  .mobile-menu.open {
+    max-height: 300px;
+  }
+}
+  </style>
+ </head>
+ <body>
+  <!-- Error State Template -->
+  <template id="error_state">
+   <div class="fixed inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm z-50">
+    <div class="bg-white p-8 rounded-lg shadow-lg max-w-md text-center">
+     <i class="mx-auto mb-4 text-red-500 h-16 w-16" data-lucide="alert-triangle">
+     </i>
+     <h2 class="text-2xl font-bold mb-2">
+      Oops! Something went wrong
+     </h2>
+     <p class="text-gray-600 mb-6">
+      We're having trouble loading the page. Please try again.
+     </p>
+     <button class="btn btn-primary px-6 py-2">
+      Retry
+     </button>
+    </div>
+   </div>
+  </template>
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+   <div class="container mx-auto px-4 py-3">
+    <div class="flex items-center justify-between">
+     <!-- Logo -->
+     <a class="flex items-center" href="/">
+      <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+     </a>
+     <!-- Desktop Navigation - Centered -->
+     <div class="hidden md:flex items-center space-x-8 absolute left-1/2 transform -translate-x-1/2">
+      <a class="nav-link font-medium" href="#features">
+       Features
+      </a>
+      <a class="nav-link font-medium" href="#how-it-works">
+       How It Works
+      </a>
+      <a class="nav-link font-medium" href="#pricing">
+       Pricing
+      </a>
+     </div>
+     <!-- Login Buttons -->
+     <div class="flex items-center">
+      <div class="relative hidden md:flex items-center space-x-2">
+       <div class="relative" id="login-dropdown-container">
+        <button class="btn btn-ghost px-5 py-2" id="login-dropdown-button">
+         Login
+        </button>
+        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden z-50" id="login-dropdown">
+                       <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="member-login-page.html">
+               Member Login
+              </a>
+              <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="coach-login-page.html">
+               Coach Login
+              </a>
+              <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="admin-login-page.html">
+               Admin Login
+              </a>
+             </div>
+            </div>
+            <a class="btn btn-primary px-5 py-2" href="member-login-page.html">
+        Sign Up
+       </a>
+      </div>
+      <!-- Mobile Menu Button -->
+      <button aria-label="Toggle menu" class="md:hidden btn btn-ghost p-2" id="mobile-menu-button">
+       <i class="h-6 w-6" data-lucide="menu">
+       </i>
+      </button>
+     </div>
+    </div>
+    <!-- Mobile Navigation -->
+    <div class="md:hidden mobile-menu" id="mobile-menu">
+     <div class="px-4 py-3 space-y-3 bg-white shadow-md">
+      <a class="block nav-link py-2" href="#features">
+       Features
+      </a>
+      <a class="block nav-link py-2" href="#how-it-works">
+       How It Works
+      </a>
+      <a class="block nav-link py-2" href="#pricing">
+       Pricing
+      </a>
+      <div class="border-t pt-3 space-y-2">
+       <a class="block btn btn-primary w-full text-center" href="member-login-page.html">
+        Sign Up
+       </a>
+       <a class="block btn btn-ghost w-full text-center" href="member-login-page.html">
+        Member Login
+       </a>
+       <a class="block btn btn-ghost w-full text-center" href="coach-login-page.html">
+        Coach Login
+       </a>
+       <a class="block btn btn-ghost w-full text-center" href="admin-login-page.html">
+        Admin Login
+       </a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center bg-background overflow-hidden">
+   <!-- Corner Detail Assets -->
+   <div class="absolute top-0 left-0 w-64 h-64 opacity-60">
+    <img alt="Corner Detail 1" class="w-full h-full object-contain" src="https://turbo-studio-bucket.s3.amazonaws.com/media/assets/MindRight_Corner_Detail_01.png"/>
+   </div>
+   <div class="absolute bottom-0 right-0 w-64 h-64 opacity-60">
+    <img alt="Corner Detail 3" class="w-full h-full object-contain transform rotate-180" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight_Corner_Detail_03.png"/>
+   </div>
+   <div class="container mx-auto px-4 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+     <!-- Left Side - Text Content -->
+     <div class="text-center lg:text-left">
+      <h1 class="font-header text-4xl md:text-6xl font-bold mb-6 text-primary">
+       Mental Health Support, Right at Your Fingertips
+      </h1>
+      <p class="text-lg mb-8 text-gray-700 max-w-lg mx-auto lg:mx-0">
+       Access professional mental health coaching via SMS. MindRight provides nonclinical support when you need it most, all through the convenience of text messaging.
+      </p>
+      <a class="btn rounded-full text-lg px-8 py-3 shadow-lg hover:shadow-xl transition-all inline-block bg-[#fe4700] hover:bg-[#e63d00] text-white" href="member-login-page.html">
+       Get Started
+      </a>
+     </div>
+     <!-- Right Side - Organic Shape with Masked Image -->
+     <div class="relative flex justify-center lg:justify-end">
+      <div class="relative w-80 h-96 lg:w-96 lg:h-[500px]">
+       <img alt="MindRight Member" class="w-full h-full object-contain" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/Mask_group.png"/>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- Features Section -->
+  <section class="py-20 bg-white" id="features">
+   <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-header font-bold text-center mb-16">
+     Why Choose MindRight
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <!-- Feature 1 -->
+     <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
+      <div class="feature-icon-bg w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+       <i class="h-8 w-8 text-white" data-lucide="message-circle">
+       </i>
+      </div>
+      <h3 class="text-xl font-bold mb-3 text-center">
+       SMS Coaching
+      </h3>
+      <p class="text-gray-600 text-center">
+       Connect with licensed mental health coaches through convenient text messaging that fits your schedule.
+      </p>
+     </div>
+     <!-- Feature 2 -->
+     <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
+      <div class="feature-icon-bg w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+       <i class="h-8 w-8 text-white" data-lucide="calendar">
+       </i>
+      </div>
+      <h3 class="text-xl font-bold mb-3 text-center">
+       Flexible Scheduling
+      </h3>
+      <p class="text-gray-600 text-center">
+       Choose coaching sessions that work for you with evening time slots Monday through Friday.
+      </p>
+     </div>
+     <!-- Feature 3 -->
+     <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
+      <div class="feature-icon-bg w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+       <i class="h-8 w-8 text-white" data-lucide="gift">
+       </i>
+      </div>
+      <h3 class="text-xl font-bold mb-3 text-center">
+       Refer &amp; Earn
+      </h3>
+      <p class="text-gray-600 text-center">
+       Share MindRight with friends and both of you receive discounts on your subscription plans.
+      </p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- How It Works Section -->
+  <section class="py-20 bg-background" id="how-it-works">
+   <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-header font-bold text-center mb-16">
+     How MindRight Works
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+     <!-- Step 1 -->
+     <div class="text-center">
+      <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto shadow-md">
+       <span class="text-2xl font-bold text-primary">
+        1
+       </span>
+      </div>
+      <h3 class="text-xl font-bold mb-2">
+       Sign Up
+      </h3>
+      <p class="text-gray-600">
+       Create your account and select a subscription plan that fits your needs.
+      </p>
+     </div>
+     <!-- Step 2 -->
+     <div class="text-center">
+      <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto shadow-md">
+       <span class="text-2xl font-bold text-primary">
+        2
+       </span>
+      </div>
+      <h3 class="text-xl font-bold mb-2">
+       Choose Schedule
+      </h3>
+      <p class="text-gray-600">
+       Select your preferred coaching time slots from available evening hours.
+      </p>
+     </div>
+     <!-- Step 3 -->
+     <div class="text-center">
+      <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto shadow-md">
+       <span class="text-2xl font-bold text-primary">
+        3
+       </span>
+      </div>
+      <h3 class="text-xl font-bold mb-2">
+       Start Texting
+      </h3>
+      <p class="text-gray-600">
+       Begin your coaching sessions via SMS with a licensed mental health professional.
+      </p>
+     </div>
+    </div>
+    <div class="mt-16 text-center">
+     <a class="btn btn-primary rounded-full px-8 py-3" href="member-login-page.html">
+      Get Started Today
+      <style>
+       .btn.btn-primary.rounded-full.px-8.py-3 {
+  background-color: #fe4700 !important;
+  border-color: #fe4700 !important;
+}
+      </style>
+     </a>
+    </div>
+   </div>
+  </section>
+  <!-- Pricing Section -->
+  <section class="py-20 bg-white" id="pricing">
+   <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-header font-bold text-center mb-6">
+     Simple, Transparent Pricing
+    </h2>
+    <p class="text-center text-gray-600 max-w-2xl mx-auto mb-16">
+     Choose the plan that works best for you with our flexible subscription options. All plans include access to licensed mental health coaches.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+     <!-- Basic Plan -->
+     <div class="bg-white rounded-lg border border-gray-200 p-8 hover:shadow-lg transition-shadow h-full">
+      <h3 class="text-xl font-bold mb-2">
+       Basic
+      </h3>
+      <div class="text-4xl font-bold mb-4">
+       $50
+       <span class="text-lg text-gray-500">
+        /month
+       </span>
+      </div>
+      <p class="text-gray-600 mb-6">
+       Perfect for those just starting their mental health journey.
+      </p>
+      <ul class="space-y-3 mb-8">
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         20 MindRight Moments
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         SMS Coaching Support
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         Weekly Schedule Selection
+        </span>
+       </li>
+      </ul>
+     </div>
+     <!-- Recommended Plan -->
+     <div class="bg-white rounded-lg border-2 border-primary p-8 shadow-lg relative h-full">
+      <div class="absolute top-0 right-0 bg-primary text-white text-sm font-bold py-1 px-3 rounded-bl-lg rounded-tr-lg">
+       RECOMMENDED
+      </div>
+      <h3 class="text-xl font-bold mb-2">
+       Standard
+      </h3>
+      <div class="text-4xl font-bold mb-4">
+       $100
+       <span class="text-lg text-gray-500">
+        /month
+       </span>
+      </div>
+      <p class="text-gray-600 mb-6">
+       Our most popular plan with enhanced support options.
+      </p>
+      <ul class="space-y-3 mb-8">
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         50 MindRight Moments
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         Enhanced SMS Coaching
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         Priority Schedule Selection
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         Referral Program Benefits
+        </span>
+       </li>
+      </ul>
+     </div>
+     <!-- Premium Plan -->
+     <div class="bg-white rounded-lg border border-gray-200 p-8 hover:shadow-lg transition-shadow h-full">
+      <h3 class="text-xl font-bold mb-2">
+       Premium
+      </h3>
+      <div class="text-4xl font-bold mb-4">
+       $150
+       <span class="text-lg text-gray-500">
+        /month
+       </span>
+      </div>
+      <p class="text-gray-600 mb-6">
+       Comprehensive support for those seeking maximum benefits.
+      </p>
+      <ul class="space-y-3 mb-8">
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         100 MindRight Moments
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         Premium SMS Coaching
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         VIP Schedule Selection
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         Enhanced Referral Benefits
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-green-500 mr-2 mt-0.5" data-lucide="check">
+        </i>
+        <span>
+         Priority Support
+        </span>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- CTA Section -->
+  <section class="py-20 text-white" style="background-color: #760071;">
+   <div class="container mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-header font-bold mb-6 text-white">
+     Ready to Prioritize Your Mental Health?
+    </h2>
+    <p class="text-lg mb-8 max-w-2xl mx-auto">
+     Join thousands of members who have improved their mental wellbeing with MindRight's SMS coaching service.
+    </p>
+   </div>
+  </section>
+  <!-- Footer -->
+  <footer class="bg-gray-100 pt-16 pb-8">
+   <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+     <!-- Company Info -->
+     <div>
+      <div class="flex items-center mb-4">
+       <img alt="MindRight Logo" class="h-8 w-auto" src="https://turbo-studio-bucket.s3.us-west-2.amazonaws.com/media/assets/MindRight-Logo-RGB_Aubergine1.webp"/>
+      </div>
+      <p class="text-gray-600 mb-4">
+       Accessible mental health support through SMS coaching.
+      </p>
+      <div class="flex space-x-4">
+       <a aria-label="Twitter" class="text-gray-500 hover:text-primary transition-colors" href="#">
+        <i class="h-5 w-5" data-lucide="twitter">
+        </i>
+       </a>
+       <a aria-label="Facebook" class="text-gray-500 hover:text-primary transition-colors" href="#">
+        <i class="h-5 w-5" data-lucide="facebook">
+        </i>
+       </a>
+       <a aria-label="Instagram" class="text-gray-500 hover:text-primary transition-colors" href="#">
+        <i class="h-5 w-5" data-lucide="instagram">
+        </i>
+       </a>
+       <a aria-label="LinkedIn" class="text-gray-500 hover:text-primary transition-colors" href="#">
+        <i class="h-5 w-5" data-lucide="linkedin">
+        </i>
+       </a>
+      </div>
+     </div>
+     <!-- Quick Links -->
+     <div>
+      <h3 class="text-lg font-bold mb-4">
+       Quick Links
+      </h3>
+      <ul class="space-y-2">
+       <li>
+        <a class="text-gray-600 hover:text-primary transition-colors" href="#features">
+         Features
+        </a>
+       </li>
+       <li>
+        <a class="text-gray-600 hover:text-primary transition-colors" href="#how-it-works">
+         How It Works
+        </a>
+       </li>
+       <li>
+        <a class="text-gray-600 hover:text-primary transition-colors" href="#pricing">
+         Pricing
+        </a>
+       </li>
+      </ul>
+     </div>
+     <!-- Contact -->
+     <div>
+      <h3 class="text-lg font-bold mb-4">
+       Contact Us
+      </h3>
+      <ul class="space-y-2">
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-primary mr-2 mt-0.5" data-lucide="mail">
+        </i>
+        <span class="text-gray-600">
+         support@mindright.com
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-primary mr-2 mt-0.5" data-lucide="phone">
+        </i>
+        <span class="text-gray-600">
+         (555) 123-4567
+        </span>
+       </li>
+       <li class="flex items-start">
+        <i class="h-5 w-5 text-primary mr-2 mt-0.5" data-lucide="map-pin">
+        </i>
+        <span class="text-gray-600">
+         123 Wellness Ave, Suite 100
+         <br/>
+         San Francisco, CA 94103
+        </span>
+       </li>
+      </ul>
+     </div>
+    </div>
+    <div class="border-t border-gray-200 pt-8 text-center text-gray-500 text-sm">
+     <p>
+      © 2024 MindRight Health. All rights reserved.
+     </p>
+     <div class="mt-2 space-x-4">
+      <a class="hover:text-primary transition-colors" href="#">
+       Privacy Policy
+      </a>
+      <a class="hover:text-primary transition-colors" href="#">
+       Terms of Service
+      </a>
+      <a class="hover:text-primary transition-colors" href="#">
+       Cookie Policy
+      </a>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <!-- Image Fallback Script -->
+  <script>
+   // Add fallback for hero background if needed
+const heroSection = document.querySelector('.hero-gradient');
+const fallbackBg = "linear-gradient(to bottom, rgba(40, 0, 45, 0.7), rgba(40, 0, 45, 0.4))";
+
+window.addEventListener('error', function (e) {
+  if (e.target.tagName === 'IMG') {
+    e.target.onerror = null;
+    e.target.src = 'https://placehold.co/200x200';
+  }
+}, true);
+  </script>
+  <!-- Mobile Menu & Dropdown Toggle Script -->
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const loginDropdownButton = document.getElementById('login-dropdown-button');
+  const loginDropdown = document.getElementById('login-dropdown');
+
+  if (mobileMenuButton && mobileMenu) {
+    mobileMenuButton.addEventListener('click', function () {
+      mobileMenu.classList.toggle('open');
+    });
+  }
+
+  if (loginDropdownButton && loginDropdown) {
+    loginDropdownButton.addEventListener('click', function (event) {
+      event.stopPropagation();
+      loginDropdown.classList.toggle('hidden');
+    });
+  }
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', function (event) {
+    if (loginDropdown && !loginDropdown.classList.contains('hidden')) {
+      const container = document.getElementById('login-dropdown-container');
+      if (!container.contains(event.target)) {
+        loginDropdown.classList.add('hidden');
+      }
+    }
+  });
+
+  // Initialize Lucide icons
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  } else {
+    console.warn('Lucide icons library not loaded');
+    // Fallback for icon initialization
+    document.querySelectorAll('[data-lucide]').forEach(icon => {
+      const iconName = icon.getAttribute('data-lucide');
+      icon.innerHTML = `<span>${iconName}</span>`;
+    });
+  }
+});
+  </script>
+ 
+
+</body></html>
+                
